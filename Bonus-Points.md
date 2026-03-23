@@ -130,3 +130,4 @@ All bonus settings in one place:
 | Perfect Week Bonus Points | `50` | Points awarded per perfect week |
 | Streak Reset Mode | `reset` | `reset` or `pause` |
 | History Days to Keep | `90` | Completion history retention: 30–365 days |
+| Notification Service | *(empty)* | HA notify service for approval alerts e.g. `notify.mobile_app_your_phone` |
