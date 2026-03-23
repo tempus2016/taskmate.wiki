@@ -116,8 +116,19 @@ header_color: "#27ae60"
 type: custom:taskmate-points-card
 entity: sensor.taskmate_overview
 title: Manage Points
+quick_add_amounts: [1, 5, 10]      # configurable add buttons
+quick_remove_amounts: [1, 5, 10]   # configurable remove buttons
+show_dialog: true                  # show ⋯ button for custom amount + reason
 header_color: "#2980b9"
 ```
+ 
+**Behaviour:**
+- Each child shows two rows of quick-tap buttons — add row and remove row
+- Tapping a button applies immediately with no confirmation dialog
+- The `⋯` button at the end of each row opens the full dialog for a custom amount with an optional reason
+- `show_dialog: false` hides the `⋯` buttons entirely if you only want fixed amounts
+- All amounts are configurable in the card editor — enter comma-separated values e.g. `1, 2, 5, 10, 25`
+- Quick buttons fire without a reason — use `⋯` when you want to log a reason
  
 ---
  
@@ -182,10 +193,12 @@ header_color: "#8e44ad"
 ```
  
 **Shows per child:**
-- Today's chore progress bar (approved completions / total chores)
+- Today's chore progress bar (approved completions / chores due today)
 - Current points balance
 - Pending approval chip (if any)
 - Footer totals: children count, done today, total points
+ 
+> **Note:** Progress counts only chores due today. Chores with `due_days` set are excluded from the denominator on days they are not scheduled. Chores with no `due_days` set are always included.
  
 ---
  
