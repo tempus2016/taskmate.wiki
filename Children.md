@@ -1,5 +1,3 @@
-# Children
- 
 ## Managing Children
  
 Access via **Settings → Integrations → TaskMate → Configure → Manage Children**.
