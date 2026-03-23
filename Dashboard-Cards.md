@@ -1,5 +1,3 @@
-# Dashboard Cards
- 
 TaskMate includes 13 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
