@@ -1,0 +1,157 @@
+## Cards Show "Custom element doesn't exist"
+ 
+The Lovelace resources haven't loaded yet.
+ 
+**Fix:**
+1. Hard refresh the browser: **Cmd+Shift+R** (Mac) or **Ctrl+Shift+R** (Windows/Linux)
+2. If that doesn't work, check **Settings → Dashboards → Resources** — the `/taskmate/*.js` entries should be listed
+3. If the resources are missing, restart Home Assistant — they are registered automatically on startup
+ 
+---
+ 
+## Cards Show "Entity not found: sensor.taskmate_overview"
+ 
+The entity name is wrong or the integration isn't loaded.
+ 
+**Fix:**
+1. Go to **Developer Tools → States** and search for `taskmate` — verify the entity exists
+2. Make sure you're using `sensor.taskmate_overview` (not `sensor.pending_approvals`)
+3. If the entity doesn't exist, check **Settings → Devices & Services** — is TaskMate listed?
+4. If TaskMate is listed but entities are missing, try reloading the integration
+ 
+---
+ 
+## Cards Render as Empty Boxes
+ 
+JavaScript is failing to parse. Usually caused by a corrupted or outdated JS file.
+ 
+**Fix:**
+1. Open browser DevTools (F12) → Console tab — look for errors mentioning `taskmate-*.js`
+2. Check the error message — `Unexpected token '}'` indicates a JS syntax error
+3. Hard refresh after deploying new card files
+4. Verify the file sizes are correct — files under ~1KB are likely corrupted
+ 
+---
+ 
+## Resources Keep Disappearing After Restart
+ 
+Was an issue before v1.1.2. The resource manager was accidentally deleting entries it couldn't match.
+ 
+**Fix:** Update to v1.1.2 or later. The delete logic was removed — the resource manager now only ever adds or updates, never deletes.
+ 
+If you're already on v1.1.2+ and resources are still disappearing, check the HA logs (`Settings → System → Logs`, filter by `taskmate`) for error messages from the resource manager.
+ 
+---
+ 
+## Chore Description Not Showing
+ 
+**Checklist:**
+1. The chore must have a description set — go to **Manage Chores**, edit the chore, check the Description field
+2. **Show chore description** must be enabled in the child card editor (it's off by default)
+ 
+---
+ 
+## Points Not Updating After Completing a Chore
+ 
+If the chore has **Requires Approval** turned on:
+- Points are held as "pending" until a parent approves
+- The child card header shows a "Pending" section with the held points
+- Approve the completion from the Parent Dashboard card or Approvals card
+ 
+If the chore does **not** require approval and points still aren't updating:
+- Check Developer Tools → States → `sensor.taskmate_overview` → `children` array — is the child's `points` value changing?
+- The sensor updates every 30 seconds — wait a moment and refresh
+ 
+---
+ 
+## Streak Not Incrementing
+ 
+**Things to check:**
+- Streaks are updated at **midnight** — if you complete chores and check before midnight, the streak won't have incremented yet
+- The streak increments the next day when the overnight check confirms yesterday had a completion
+- If **Streak Reset Mode** is `reset` and a day was missed, the streak resets to 0
+ 
+---
+ 
+## Streak Reset to Zero Unexpectedly
+ 
+- Check the **Streak Reset Mode** in Settings — if set to `reset`, any missed day resets the streak
+- Change to `pause` if you want streaks to be preserved across missed days
+- Streaks are based on the child's `last_completion_date` compared to today's date in the HA timezone — timezone issues can cause false resets
+ 
+---
+ 
+## Wrong Timezone on Chore Completions
+ 
+TaskMate uses the Home Assistant configured timezone for all date comparisons.
+ 
+**Fix:**
+1. Check your HA timezone: **Settings → System → General → Time Zone**
+2. Ensure it matches your actual timezone
+3. The `today_day_of_week` attribute on `sensor.taskmate_overview` shows the current day in HA timezone — verify it's correct
+ 
+---
+ 
+## Reward Cost Seems Wrong
+ 
+Dynamic reward pricing is based on:
+- The chores assigned to the child
+- Each chore's `completion_percentage_per_month` setting
+- The reward's `days_to_goal` setting
+ 
+**Common causes:**
+- `completion_percentage_per_month` is set to 100 for a chore that isn't done every day — this inflates expected daily points and makes the reward cost higher than expected
+- The child has no chores assigned, so daily expected points = 0 and the cost can't be calculated
+ 
+**Fix:** Review each chore's completion percentage and set it to accurately reflect how often it's actually completed.
+ 
+---
+ 
+## Fart Sounds Not Playing
+ 
+**Checklist:**
+1. The `.mp3` files must be in `/config/www/taskmate/`
+2. Files must be named exactly `fart1.mp3` through `fart10.mp3`
+3. Try `taskmate.preview_sound` with `sound: fart1` in Developer Tools to test
+4. Browser autoplay policies may block audio until the user has interacted with the page — tap something first
+ 
+---
+ 
+## Integration Fails to Load
+ 
+**Check the logs:**
+ 
+Settings → System → Logs → search for `taskmate`
+ 
+Common errors:
+- `ImportError` — a dependency is missing. Try restarting HA or reinstalling the integration
+- `ValueError` in storage — storage data may be corrupted. Check `/config/.storage/taskmate.storage.*`
+- `Lovelace not available` — the lovelace integration hasn't loaded yet. Usually resolves on next restart
+ 
+---
+ 
+## Getting More Debug Information
+ 
+Enable debug logging for TaskMate:
+ 
+```yaml
+# configuration.yaml
+logger:
+  logs:
+    custom_components.taskmate: debug
+```
+ 
+Restart HA and check **Settings → System → Logs** for detailed output from the coordinator, storage, and resource manager.
+ 
+---
+ 
+## Reporting a Bug
+ 
+If you've confirmed it's a TaskMate bug, open an issue at:
+**https://github.com/tempus2016/taskmate/issues**
+ 
+Include:
+- TaskMate version (visible in Settings → Devices & Services → TaskMate)
+- Home Assistant version
+- Relevant log output with debug logging enabled
+- Steps to reproduce
