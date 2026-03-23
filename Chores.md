@@ -1,5 +1,3 @@
-# Chores
- 
 ## Managing Chores
  
 Access via **Settings → Integrations → TaskMate → Configure → Manage Chores**.
