@@ -4,6 +4,8 @@ Examples of useful automations using TaskMate sensors and services.
  
 ## Notify Parents When Approvals Are Pending
  
+> **Note:** TaskMate v1.1.3+ has built-in notification support. Configure a notify service in **Settings → Integrations → TaskMate → Configure → Settings → Notification Service** for simple per-chore alerts. Use the automation below for more control — multiple recipients, conditions, custom messages, scheduling.
+ 
 Send a push notification to the parent's phone when a chore is waiting for approval.
  
 ```yaml
