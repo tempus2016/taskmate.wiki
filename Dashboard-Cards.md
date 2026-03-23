@@ -81,7 +81,7 @@ header_color: "#e67e22"
 - Jackpot rewards show a colour-coded multi-segment bar with each child's contribution
 - Claim button appears when the child can afford the reward
 - After claiming: shows "Awaiting parent approval" until approved
-- If no `child_id` set, the card shows all rewards in display-only mode
+- If no `child_id` set, a **Viewing as** dropdown appears below the header — select a child to activate claim buttons for them
  
 ---
  
