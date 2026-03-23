@@ -1,5 +1,3 @@
-# Installation
- 
 ## Via HACS (Recommended)
  
 TaskMate is not currently in the HACS default store. Add it as a custom repository:
