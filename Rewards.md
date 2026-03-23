@@ -1,5 +1,3 @@
-# Rewards
- 
 ## Managing Rewards
  
 Access via **Settings → Integrations → TaskMate → Configure → Manage Rewards**.
