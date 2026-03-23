@@ -1,0 +1,344 @@
+# Dashboard Cards
+ 
+TaskMate includes 13 Lovelace cards. They are automatically registered as resources when the integration loads.
+ 
+All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
+ 
+---
+ 
+## Adding Cards
+ 
+1. Edit your dashboard → **+ Add Card**
+2. Search "taskmate" or scroll to Custom
+3. Select a card and configure via the visual editor, or use YAML
+ 
+All cards require `entity: sensor.taskmate_overview`.
+ 
+---
+ 
+## Child Card
+ 
+**Purpose:** The primary card for kids — displays their chores with big colourful buttons, completion sounds, and celebrations.
+ 
+**Default header colour:** Purple `#9b59b6`
+ 
+```yaml
+type: custom:taskmate-child-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # required
+time_category: anytime        # morning | afternoon | evening | night | anytime | all
+due_days_mode: hide           # hide | dim | show
+show_countdown: true          # show midnight reset countdown
+show_description: false       # show chore description below name
+default_sound: coin           # default completion sound
+undo_sound: undo              # sound when undoing
+header_color: "#9b59b6"
+```
+ 
+**Behaviour:**
+- Tap a chore row to complete it (the whole row is a button — no small target)
+- Tap a completed chore to undo it
+- Chores requiring approval show as ticked but pending until approved
+- If `daily_limit > 1`, a counter `(0/3)` appears beside the points
+- When all chores are done, an animated "All Done!" state is shown
+- A confetti and celebration popup appears on completion
+ 
+**`time_category` values:**
+ 
+| Value | Shows |
+|-------|-------|
+| `morning` | Chores with time_category = morning or anytime |
+| `afternoon` | Chores with time_category = afternoon or anytime |
+| `evening` | Chores with time_category = evening or anytime |
+| `night` | Chores with time_category = night or anytime |
+| `anytime` | Chores with time_category = anytime only |
+| `all` | All chores regardless of time_category |
+ 
+**`due_days_mode` values:**
+ 
+| Value | Behaviour |
+|-------|-----------|
+| `hide` | Chores not due today are hidden |
+| `dim` | Chores not due today shown greyed out, non-interactive |
+| `show` | All chores shown regardless of schedule |
+ 
+---
+ 
+## Rewards Card
+ 
+**Purpose:** Shows available rewards with progress bars. Children can claim rewards from this card.
+ 
+**Default header colour:** Orange `#e67e22`
+ 
+```yaml
+type: custom:taskmate-rewards-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # optional — filter to one child
+show_child_badges: true       # show assigned children on each reward
+header_color: "#e67e22"
+```
+ 
+**Behaviour:**
+- Progress bar shows current points vs reward cost
+- Jackpot rewards show a colour-coded multi-segment bar with each child's contribution
+- Claim button appears when the child can afford the reward
+- After claiming: shows "Awaiting parent approval" until approved
+- If no `child_id` set, the card shows all rewards in display-only mode
+ 
+---
+ 
+## Approvals Card
+ 
+**Purpose:** Review and approve or reject pending chore completions.
+ 
+**Default header colour:** Green `#27ae60`
+ 
+```yaml
+type: custom:taskmate-approvals-card
+entity: sensor.taskmate_overview
+title: Pending Approvals
+child_id: a8c8376a            # optional — filter to one child
+header_color: "#27ae60"
+```
+ 
+**Behaviour:**
+- Items grouped by date (Today / Yesterday / date) and time of day
+- ✗ button on the left to reject, ✓ button on the right to approve
+- Pulsing red badge in header shows count when items are pending
+ 
+---
+ 
+## Points Card
+ 
+**Purpose:** Manually add or remove points from a child.
+ 
+**Default header colour:** Blue `#2980b9`
+ 
+```yaml
+type: custom:taskmate-points-card
+entity: sensor.taskmate_overview
+title: Manage Points
+header_color: "#2980b9"
+```
+ 
+---
+ 
+## Reorder Card
+ 
+**Purpose:** Drag-and-drop interface to set the display order of chores for each child.
+ 
+**Default header colour:** Teal `#16a085`
+ 
+```yaml
+type: custom:taskmate-reorder-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a
+title: Reorder Chores
+header_color: "#16a085"
+```
+ 
+**Behaviour:**
+- Drag chore rows up and down within each time category group
+- Click **Save Order** to apply — the order is stored per-child
+- Shows unsaved changes indicator when you have moved items
+ 
+---
+ 
+## Parent Dashboard Card
+ 
+**Purpose:** All-in-one parent control centre with four tabs.
+ 
+**Default header colour:** Crimson `#c0392b`
+ 
+```yaml
+type: custom:taskmate-parent-dashboard-card
+entity: sensor.taskmate_overview
+title: Parent Dashboard
+quick_points_amount: 5        # points per +/- button press
+show_claims: true             # show the Claims tab
+header_color: "#c0392b"
+```
+ 
+**Tabs:**
+ 
+| Tab | Content |
+|-----|---------|
+| **Overview** | All children's today progress bars and points |
+| **Approvals** | Pending chore completions with approve/reject |
+| **Claims** | Pending reward claims with approve/reject |
+| **Points** | Quick +/- buttons per child |
+ 
+---
+ 
+## Overview Card
+ 
+**Purpose:** At-a-glance parent summary of all children.
+ 
+**Default header colour:** Violet `#8e44ad`
+ 
+```yaml
+type: custom:taskmate-overview-card
+entity: sensor.taskmate_overview
+title: TaskMate
+header_color: "#8e44ad"
+```
+ 
+**Shows per child:**
+- Today's chore progress bar (approved completions / total chores)
+- Current points balance
+- Pending approval chip (if any)
+- Footer totals: children count, done today, total points
+ 
+---
+ 
+## Activity Card
+ 
+**Purpose:** Scrollable timeline of all activity.
+ 
+**Default header colour:** Steel Blue `#2471a3`
+ 
+```yaml
+type: custom:taskmate-activity-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # optional — filter to one child
+max_items: 30
+header_color: "#2471a3"
+```
+ 
+**Shows:**
+- Chore completions (approved and pending)
+- Manual point adjustments (add/remove)
+- Bonus point events (weekend multiplier, streak milestones, perfect week)
+- Reward claim events
+ 
+Grouped by Today / Yesterday / date.
+ 
+---
+ 
+## Streak Card
+ 
+**Purpose:** Shows streak history and achievement badges.
+ 
+**Default header colour:** Red `#e74c3c`
+ 
+```yaml
+type: custom:taskmate-streak-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # optional — filter to one child
+streak_days_shown: 14         # dot history length
+header_color: "#e74c3c"
+```
+ 
+**Shows:**
+- Current and best streak numbers
+- Dot history grid (green = completed, grey = missed)
+- Achievement badges for milestones (First!, 3 days, 7 days, 14 days, 30 days, etc.)
+ 
+---
+ 
+## Weekly Card
+ 
+**Purpose:** Monday–Sunday view with bar chart.
+ 
+**Default header colour:** Green `#27ae60`
+ 
+```yaml
+type: custom:taskmate-weekly-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # optional — filter to one child
+header_color: "#27ae60"
+```
+ 
+**Shows:**
+- Daily bar chart (approved completions only)
+- Headline stats: chores, points, days active
+- Per-child breakdown
+- Week date range
+ 
+---
+ 
+## Points Graph Card
+ 
+**Purpose:** Line graph of points over time.
+ 
+**Default header colour:** Burnt Orange `#d35400`
+ 
+```yaml
+type: custom:taskmate-graph-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # optional — filter to one child
+days: 14                      # date range: 3–90
+header_color: "#d35400"
+```
+ 
+**Features:**
+- Canvas-based (works on mobile HA app)
+- Multiple children shown as colour-coded lines
+- Hover/touch tooltip showing values per day
+ 
+---
+ 
+## Reward Progress Card
+ 
+**Purpose:** Full-screen motivational display for a single reward. Designed for wall-mounted tablets.
+ 
+**Default header colour:** Deep Purple `#7d3c98`
+ 
+```yaml
+type: custom:taskmate-reward-progress-card
+entity: sensor.taskmate_overview
+reward_id: abc123             # required — see Finding IDs in Getting Started
+child_id: a8c8376a            # optional
+title: Reward Goal
+header_color: "#7d3c98"
+```
+ 
+**Shows:**
+- Large reward icon with animated progress bar
+- Points progress and percentage
+- Pulsing "Ready to claim!" badge when affordable
+ 
+---
+ 
+## Leaderboard Card
+ 
+**Purpose:** Competitive ranking of all children.
+ 
+**Default header colour:** Gold `#b7950b`
+ 
+```yaml
+type: custom:taskmate-leaderboard-card
+entity: sensor.taskmate_overview
+sort_by: points               # points | streak | weekly
+show_streak: true
+show_weekly: true
+header_color: "#b7950b"
+```
+ 
+**Behaviour:**
+- Top 3 get gold/silver/bronze styling
+- For single-child households: automatically shows personal bests (best streak, total chores, weekly points, total earned) instead of a ranking
+ 
+---
+ 
+## Completion Sounds
+ 
+The child card plays a sound when a chore is ticked off. All synth sounds use the Web Audio API — no external files needed.
+ 
+| Sound | Type | Description |
+|-------|------|-------------|
+| `coin` | Synth | Classic video game coin collect |
+| `levelup` | Synth | Triumphant ascending arpeggio |
+| `fanfare` | Synth | Celebratory trumpet fanfare |
+| `chime` | Synth | Pleasant bell chime |
+| `powerup` | Synth | Ascending sweep with sparkle |
+| `undo` | Synth | Sad descending "womp womp" (played on undo) |
+| `fart1`–`fart10` | Audio file | Real fart sounds (CC0, BigSoundBank.com) |
+| `fart_random` | Audio file | Random fart sound 1–10 |
+| `none` | — | No sound |
+ 
+**Fart sounds** require audio files at `/config/www/taskmate/fart1.mp3` through `fart10.mp3`.
+ 
+**Priority:** chore-level `completion_sound` → card `default_sound` → `coin`
+ 
+You can preview sounds using the `taskmate.preview_sound` service from Developer Tools.
