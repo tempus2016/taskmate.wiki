@@ -35,11 +35,13 @@ JavaScript is failing to parse. Usually caused by a corrupted or outdated JS fil
  
 ## Resources Keep Disappearing After Restart
  
-Was an issue before v1.1.2. The resource manager was accidentally deleting entries it couldn't match.
+This was a known issue that has been fixed across two releases:
  
-**Fix:** Update to v1.1.2 or later. The delete logic was removed — the resource manager now only ever adds or updates, never deletes.
+**v1.1.2** — The resource manager was accidentally deleting entries it couldn't match. The delete logic was removed entirely — the manager now only ever adds or updates, never deletes.
  
-If you're already on v1.1.2+ and resources are still disappearing, check the HA logs (`Settings → System → Logs`, filter by `taskmate`) for error messages from the resource manager.
+**v1.1.6** — A deeper root cause was identified. `ResourceStorageCollection` is lazy and doesn't load from disk until forced. TaskMate was reading resources before the storage had loaded, getting an empty list, writing all 13 entries, and then having them wiped when Lovelace loaded its own storage file shortly after. The fix forces the storage to load before TaskMate touches anything — the same approach used by the WebRTC and Browser Mod integrations.
+ 
+**Fix:** Update to v1.1.6 or later. If you are already on v1.1.6+ and resources are still disappearing, check `Settings → System → Logs` (filter by `taskmate`) for error messages from the resource manager.
  
 ---
  
