@@ -12,6 +12,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Chores](Chores) | Creating and configuring chores |
 | [Rewards](Rewards) | Smart pricing, jackpots, and claim flow |
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
+| [Notifications](Notifications) | Push notifications when chores need approval |
 | [Dashboard Cards](Dashboard-Cards) | All 13 Lovelace cards |
 | [Services](Services) | All callable services with examples |
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
