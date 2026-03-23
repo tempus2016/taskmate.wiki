@@ -145,6 +145,21 @@ Restart HA and check **Settings → System → Logs** for detailed output from t
  
 ---
  
+## Notifications Not Working
+ 
+**Persistent notifications not appearing:**
+- Check **Settings → System → Logs** for `TaskMate: failed to send notification` errors
+- Verify the chore has **Requires Approval** turned on — notifications only fire for approval-required chores
+- Chores that auto-approve (Requires Approval = off) never trigger a notification
+ 
+**Push notifications not arriving:**
+- Go to **Settings → Integrations → TaskMate → Configure → Settings** and verify the Notification Service is set correctly
+- The format must be `notify.service_name` e.g. `notify.mobile_app_johns_phone`
+- Test the service directly: **Developer Tools → Services** → call `notify.mobile_app_johns_phone` with a test message
+- If you want to notify multiple people, create a notify group in `configuration.yaml` and use `notify.group_name`
+ 
+---
+ 
 ## Reporting a Bug
  
 If you've confirmed it's a TaskMate bug, open an issue at:
