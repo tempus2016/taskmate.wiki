@@ -1,5 +1,3 @@
-# TaskMate Wiki
- 
 Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration that turns household chores into a gamified reward system for children.
  
 ---
