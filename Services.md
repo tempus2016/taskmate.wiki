@@ -1,5 +1,3 @@
-# Services
- 
 TaskMate exposes services that can be called from automations, scripts, the Developer Tools, or the HA mobile app.
  
 All services are under the `taskmate` domain.
