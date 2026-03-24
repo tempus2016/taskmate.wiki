@@ -14,11 +14,11 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Description** | `""` | Optional subtitle shown below the name when enabled on the card |
 | **Points** | `10` | Stars earned when the chore is completed and approved |
 | **Time of Day** | `anytime` | Groups the chore into a time slot — controls which child card instance shows it |
+| **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window. |
 | **Due Days** | none | Days of the week this chore is scheduled — see below |
 | **Assigned To** | all children | Which children this chore belongs to — leave empty for all |
 | **Requires Approval** | `true` | If on, completion is pending until a parent approves it |
 | **Daily Limit** | `1` | How many times per day this chore can be completed |
-| **Completion % Per Month** | `100` | Expected completion rate — used for [smart reward pricing](Rewards#smart-pricing) |
 | **Completion Sound** | `coin` | Sound played when ticked off on the child card |
  
 ---
@@ -92,8 +92,6 @@ The child card shows `(0/5)` style progress when `daily_limit > 1`.
 ---
  
 ## Completion % Per Month
- 
-This field is used in [smart reward pricing](Rewards#smart-pricing) calculations. It represents the expected completion rate:
  
 | Value | Meaning |
 |-------|---------|
