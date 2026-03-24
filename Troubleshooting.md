@@ -162,6 +162,23 @@ Restart HA and check **Settings → System → Logs** for detailed output from t
  
 ---
  
+## Recurring Chore Not Appearing / Still Locked
+ 
+**Chore shows as dimmed or hidden after completing it:**
+- This is correct behaviour for recurring chores — the window hasn't reset yet
+- The `recurrence_done_mode` on the child card controls whether it's dimmed or hidden
+- Check `sensor.taskmate_overview` → `chores` → find the chore → check `is_available` for your child's ID
+ 
+**Chore never becomes available:**
+- If **Wait for First Scheduled Occurrence** is set, the chore is locked until the first scheduled day arrives
+- For Every 2 Days with a future start date, the chore is locked until that date
+ 
+**Window reset earlier than expected:**
+- Check if the chore was completed and then undone — undo restores the previous completion as the anchor
+- The `history_days` setting does not affect recurrence — the `last_completed` store is separate and never pruned
+ 
+---
+ 
 ## Reporting a Bug
  
 If you've confirmed it's a TaskMate bug, open an issue at:
