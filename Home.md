@@ -18,6 +18,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
 | [Automations](Automations) | Example automations and notification templates |
 | [Troubleshooting](Troubleshooting) | Common issues and fixes |
+| [Penalties](Penalties) | Penalty system |
  
 ---
  
