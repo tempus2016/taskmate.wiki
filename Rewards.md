@@ -14,7 +14,7 @@ Access via **Settings → Integrations → TaskMate → Configure → Manage Rew
 | **Icon** | `mdi:gift` | Icon shown on the rewards card |
 | **Assigned To** | all | Which children can earn this reward — leave empty for all children |
 | **Is Jackpot** | `false` | Pool points from all assigned children toward this reward |
-| **Days to Goal** | `30` | Target number of days to earn this reward — used for dynamic pricing |
+ 
 | **Override Point Value** | `false` | Use the manual Cost instead of calculating dynamically |
  
 ---
@@ -26,11 +26,6 @@ Access via **Settings → Integrations → TaskMate → Configure → Manage Rew
 Leave **Override Point Value** off. Set **Days to Goal** — the number of days of consistent chore completion it should take to earn this reward.
  
 TaskMate calculates the cost automatically:
- 
-```
-Daily Expected Points = Sum of (chore.points × chore.completion_percentage / 100)
-Reward Cost = Daily Expected Points × Days to Goal
-```
  
 This is calculated **per child** based on their assigned chores. Two children assigned the same reward will have different costs if they have different chores assigned to them.
  
@@ -90,18 +85,7 @@ Any valid MDI icon can be entered manually.
  
 ---
  
-## Smart Pricing in Practice
- 
 The key insight: **completion rate matters**.
- 
-| Child behaviour | Effect on reward cost |
-|----------------|----------------------|
-| Completes all chores every day | Earns reward in exactly `days_to_goal` days |
-| Completes harder/extra chores | Earns reward faster |
-| Skips difficult chores | Takes longer than `days_to_goal` |
-| Only does easy chores | Falls behind the target pace |
- 
-Setting `completion_percentage_per_month` accurately on each chore is essential for the pricing to reflect reality. A chore done twice a week should be set to ~28%, not 100%.
  
 ---
  
@@ -114,3 +98,4 @@ Developer Tools → States → `sensor.taskmate_overview` → expand attributes 
 The ID is used in:
 - The `reward_progress` card (`reward_id` config option)
 - Service calls (`taskmate.claim_reward`, `taskmate.approve_reward`, `taskmate.reject_reward`)
+ 
