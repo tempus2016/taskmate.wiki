@@ -52,7 +52,7 @@ header_color: "#9b59b6"
 | `anytime` | Chores with time_category = anytime only |
 | `all` | All chores regardless of time_category |
  
-**`due_days_mode` values:**
+**`due_days_mode` values** (Mode A — Specific Days chores):
  
 | Value | Behaviour |
 |-------|-----------|
@@ -353,3 +353,4 @@ The child card plays a sound when a chore is ticked off. All synth sounds use th
 **Priority:** chore-level `completion_sound` → card `default_sound` → `coin`
  
 You can preview sounds using the `taskmate.preview_sound` service from Developer Tools.
+ 
