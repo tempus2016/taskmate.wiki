@@ -66,7 +66,6 @@ Each entry in the `chores` array:
 | `daily_limit` | int | Max completions per day |
 | `assigned_to` | list | List of child IDs (empty = all children) |
 | `completion_sound` | string | Sound name |
-| `completion_percentage_per_month` | int | Expected completion rate |
 | `due_days` | list | Scheduled days (empty = any day) |
 | `requires_approval` | bool | Whether parent approval is needed |
  
@@ -79,12 +78,10 @@ Each entry in the `rewards` array:
 | `id` | string | Reward's unique ID |
 | `name` | string | Display name |
 | `description` | string | Optional description |
-| `cost` | int | Manual cost (used if override_point_value is true) |
+| `cost` | int | Fixed point cost set by the parent |
 | `icon` | string | MDI icon |
 | `assigned_to` | list | Child IDs (empty = all children) |
 | `is_jackpot` | bool | Whether this is a pooled jackpot reward |
-| `override_point_value` | bool | Whether to use manual cost |
-| `days_to_goal` | int | Target days for dynamic pricing |
 | `calculated_costs` | dict | Per-child dynamic cost {child_id: cost} |
 | `child_daily_points` | dict | Per-child expected daily points (jackpot meters) |
  
