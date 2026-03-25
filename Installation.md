@@ -105,4 +105,3 @@ HACS will show a notification when a new version is available. Click **Update** 
 Replace the contents of `/config/custom_components/taskmate/` with the new release files and restart.
  
 Resource version strings are updated automatically on restart — no manual editing of Lovelace resources is needed.
- 
