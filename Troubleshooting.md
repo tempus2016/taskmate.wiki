@@ -96,16 +96,12 @@ TaskMate uses the Home Assistant configured timezone for all date comparisons.
  
 ## Reward Cost Seems Wrong
  
-Dynamic reward pricing is based on:
-- The chores assigned to the child
-- Each chore's `completion_percentage_per_month` setting
-- The reward's `days_to_goal` setting
+All reward costs are fixed values set by the parent — there is no dynamic calculation.
  
-**Common causes:**
-- `completion_percentage_per_month` is set to 100 for a chore that isn't done every day — this inflates expected daily points and makes the reward cost higher than expected
-- The child has no chores assigned, so daily expected points = 0 and the cost can't be calculated
- 
-**Fix:** Review each chore's completion percentage and set it to accurately reflect how often it's actually completed.
+**Checklist:**
+1. Go to **Manage Rewards** → edit the reward → check the **Points Cost** field
+2. Verify the child has enough points — check `sensor.taskmate_overview` → `children` → `points` for that child
+3. If the child has a pending reward claim, those points are committed and shown as `committed_points` — they can't be used for another claim until the first is approved or rejected
  
 ---
  
