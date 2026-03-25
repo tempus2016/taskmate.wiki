@@ -213,3 +213,47 @@ TaskMate also creates HA Button entities for common actions that don't need para
 - `button.{child_name}_claim_{reward_name}` — one button per child/reward combination
  
 These appear in **Settings → Devices & Services → TaskMate → Entities** and can be used in dashboards or automations without needing to know the IDs.
+ 
+---
+ 
+## Penalty Services
+ 
+### `taskmate.add_penalty`
+ 
+Create a new penalty definition.
+ 
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `name` | Yes | Display name |
+| `points` | Yes | Points to deduct when applied |
+| `description` | No | Optional explanation |
+| `icon` | No | MDI icon slug |
+ 
+### `taskmate.update_penalty`
+ 
+Update an existing penalty.
+ 
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `penalty_id` | Yes | ID of the penalty |
+| `name` | No | New name |
+| `points` | No | New point value |
+| `description` | No | New description |
+| `icon` | No | New MDI icon |
+ 
+### `taskmate.remove_penalty`
+ 
+Delete a penalty definition.
+ 
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `penalty_id` | Yes | ID of the penalty |
+ 
+### `taskmate.apply_penalty`
+ 
+Apply a penalty to a child — points deducted immediately.
+ 
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `penalty_id` | Yes | ID of the penalty |
+| `child_id` | Yes | ID of the child |
