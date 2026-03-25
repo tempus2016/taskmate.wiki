@@ -1,55 +1,76 @@
-The penalty system is the flip side of rewards — deduct points from a child for unwanted behaviour without guessing an amount each time.
-
-Penalties are named, reusable definitions (e.g. "Not going to bed — 10 points") that a parent can apply to any child in one tap.
-
+The Penalties card lets parents apply named point deductions to children for unwanted behaviour — consistently and in one tap.
+ 
+Unlike the remove_points service which requires entering an amount each time, penalties are **named reusable definitions** (e.g. "Not going to bed — 10 Stars") that can be applied instantly without guessing an amount.
+ 
 ---
-
-## How It Works
-
-1. **Create penalties** — give each one a name, a point value, and optionally an icon and description
-2. **Apply a penalty** — open the Penalties Card, select the child, tap **Apply** next to the penalty
-3. **Points are deducted immediately** and logged in the activity feed as `Penalty: <name>`
-
----
-
+ 
 ## Penalties Card
-
-Add the card to your parent dashboard:
-
+ 
 ```yaml
 type: custom:taskmate-penalties-card
 entity: sensor.taskmate_overview
 title: Penalties
-header_color: "#e74c3c"
 ```
-
-### Using the Card
-
-- **Child selector tabs** appear at the top when there are multiple children — tap to switch
-- Each penalty row shows its icon, name, and point cost in a red badge
-- Tap **Apply** → points are deducted instantly, the tile briefly flashes red, and a toast confirms the action
-- Tap the **pencil icon** (top-right) to enter **edit mode**:
-  - **Add** a new penalty with the `+` button
-  - **Edit** a penalty's name, points, icon, or description inline
-  - **Delete** a penalty with the trash icon
-
+ 
+**Config options:**
+ 
+| Option | Default | Description |
+|--------|---------|-------------|
+| `entity` | required | `sensor.taskmate_overview` |
+| `title` | `Penalties` | Card header title |
+ 
 ---
-
-## Managing Penalties via Services
-
-Penalties can also be created and applied from automations, scripts, or Developer Tools.
-
+ 
+## Using the Card
+ 
+### Applying a Penalty
+ 
+1. If there are multiple children, tap the child's name tab at the top to select who to apply the penalty to
+2. Each penalty row shows its icon, name, description, and point cost
+3. Tap **Apply** — points are deducted immediately and a toast confirms the action
+4. The bottom of the card shows which child is currently selected
+ 
+> Penalties respect `assigned_to` — if a penalty is assigned to specific children, it only appears for those children's tabs.
+ 
+### Managing Penalties (Edit Mode)
+ 
+Tap the **pencil icon** (top right) to enter edit mode:
+ 
+- **Add** — tap **New Penalty** to open an inline form with name, points, description, and icon fields
+- **Edit** — tap the edit icon on any penalty row to edit it inline
+- **Delete** — tap the trash icon to remove a penalty definition
+ 
+Changes are saved to the integration immediately — no separate save step.
+ 
+---
+ 
+## Penalty Fields
+ 
+| Field | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `name` | Yes | — | Display name shown on the card |
+| `points` | Yes | — | Points to deduct when applied |
+| `description` | No | — | Optional explanation shown below the name |
+| `icon` | No | `mdi:alert-circle-outline` | MDI icon slug |
+| `assigned_to` | No | All children | List of child IDs — leave empty to show for all children |
+ 
+---
+ 
+## Services
+ 
+Penalties can also be managed and applied from automations, scripts, or Developer Tools.
+ 
 ### `taskmate.add_penalty`
-
+ 
 Create a new penalty definition.
-
+ 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
-| `name` | Yes | Display name shown on the card |
+| `name` | Yes | Display name |
 | `points` | Yes | Points to deduct when applied |
-| `description` | No | Optional explanation shown in edit mode |
-| `icon` | No | Any MDI icon slug (e.g. `mdi:bed-clock`) |
-
+| `description` | No | Optional explanation |
+| `icon` | No | MDI icon slug (e.g. `mdi:bed-clock`) |
+ 
 ```yaml
 service: taskmate.add_penalty
 data:
@@ -58,13 +79,13 @@ data:
   description: "Refused bedtime after two warnings"
   icon: mdi:bed-clock
 ```
-
+ 
 ---
-
+ 
 ### `taskmate.update_penalty`
-
-Update an existing penalty. Only the fields you provide are changed.
-
+ 
+Update an existing penalty. Only provided fields are changed.
+ 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
 | `penalty_id` | Yes | ID of the penalty to update |
@@ -72,78 +93,74 @@ Update an existing penalty. Only the fields you provide are changed.
 | `points` | No | New point value |
 | `description` | No | New description |
 | `icon` | No | New MDI icon |
-
+ 
 ```yaml
 service: taskmate.update_penalty
 data:
   penalty_id: abc12345
   points: 15
 ```
-
+ 
 ---
-
+ 
 ### `taskmate.remove_penalty`
-
+ 
 Delete a penalty definition.
-
+ 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
 | `penalty_id` | Yes | ID of the penalty to delete |
-
+ 
 ```yaml
 service: taskmate.remove_penalty
 data:
   penalty_id: abc12345
 ```
-
+ 
 ---
-
+ 
 ### `taskmate.apply_penalty`
-
-Apply a penalty to a child. Points are deducted immediately and logged.
-
+ 
+Apply a penalty to a child. Points are deducted immediately and logged in the activity feed.
+ 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
 | `penalty_id` | Yes | ID of the penalty to apply |
 | `child_id` | Yes | ID of the child to deduct from |
-
+ 
 ```yaml
 service: taskmate.apply_penalty
 data:
   penalty_id: abc12345
   child_id: a8c8376a
 ```
-
+ 
 ---
-
+ 
 ## Finding Penalty IDs
-
-Penalty IDs are visible in `sensor.taskmate_overview` attributes under the `penalties` array:
-
+ 
+Penalty IDs are in `sensor.taskmate_overview` under the `penalties` attribute:
+ 
 1. Go to **Developer Tools → States**
 2. Find `sensor.taskmate_overview`
 3. Expand the attributes and look for `penalties`
-
+4. Each entry has an `id` field — 8-character alphanumeric string
+ 
 ---
-
+ 
 ## Activity Log
-
-Every penalty application is logged in the activity feed with the entry type `penalty`:
-
+ 
+Every penalty application appears in the Activity Card with:
 - **Icon:** red shield
-- **Label:** `Penalty: <name>`
+- **Label:** Penalty name
 - **Points:** shown as a negative value (e.g. `−10`)
-- Visible in the **Activity Card** and the **Parent Dashboard → Overview** tab
-
+ 
 ---
-
-## Tips
-
-- **Keep penalties consistent** — having named penalties means the same misbehaviour always costs the same, which feels fairer to kids
-- **Use descriptions** — add context like "After three warnings" so there's no ambiguity about when the penalty applies
-- **Pair with the Parent Dashboard** — add the Penalties Card as a tab in your parent dashboard so it's always one tap away
-- **Automation example** — apply a penalty automatically when a binary sensor triggers (e.g. a door sensor for a room that's off-limits):
-
+ 
+## Automation Example
+ 
+Apply a penalty automatically — for example when a motion sensor triggers after bedtime:
+ 
 ```yaml
 automation:
   trigger:
@@ -159,3 +176,11 @@ automation:
       penalty_id: abc12345
       child_id: a8c8376a
 ```
+ 
+---
+ 
+## Tips
+ 
+- **Keep penalties consistent** — named penalties mean the same behaviour always costs the same, which feels fairer to kids
+- **Use descriptions** — add context like "After three warnings" so there's no ambiguity about when the penalty applies
+- **Use `assigned_to`** — if you have children of different ages, assign age-appropriate penalties to specific children rather than showing all penalties for all children
