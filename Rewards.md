@@ -7,45 +7,27 @@ Access via **Settings → Integrations → TaskMate → Configure → Manage Rew
 ## Reward Fields
  
 | Field | Default | Description |
-|-------|---------|-------------|
+| --- | --- | --- |
 | **Name** | — | Display name shown on the rewards card |
 | **Description** | `""` | Optional subtitle |
-| **Cost** | `50` | Points cost — used if Override Point Value is on, otherwise calculated |
+| **Cost** | `50` | Fixed point cost — set by the parent |
 | **Icon** | `mdi:gift` | Icon shown on the rewards card |
 | **Assigned To** | all | Which children can earn this reward — leave empty for all children |
 | **Is Jackpot** | `false` | Pool points from all assigned children toward this reward |
- 
-| **Override Point Value** | `false` | Use the manual Cost instead of calculating dynamically |
  
 ---
  
 ## Reward Types
  
-### Dynamic Pricing (Default)
+### Standard
  
-Leave **Override Point Value** off. Set **Days to Goal** — the number of days of consistent chore completion it should take to earn this reward.
- 
-TaskMate calculates the cost automatically:
- 
-This is calculated **per child** based on their assigned chores. Two children assigned the same reward will have different costs if they have different chores assigned to them.
- 
-**Example:**
-- Child has two chores: "Homework" (5pts, 100%) and "Make Bed" (5pts, 100%)
-- Daily expected = (5 × 1.0) + (5 × 1.0) = 10 pts/day
-- Reward set to 14 days → cost = 10 × 14 = **140 points**
- 
-If you add a new chore or change point values, the reward cost recalculates automatically.
- 
-### Fixed Pricing
- 
-Enable **Override Point Value** and set a manual **Cost**. The cost will not change regardless of chores.
+Set a **Cost** — a fixed number of points the child needs to earn this reward. That's it. The cost never changes automatically.
  
 ### Jackpot Rewards
  
 Enable **Is Jackpot**. All assigned children's points pool together toward one shared goal.
  
 - The rewards card shows a colour-coded contribution bar — each segment represents one child's contribution
-- The breakdown shows each child's points contributed and their percentage of the target
 - Any child can claim the jackpot reward once the pool reaches the goal
 - Great for big family goals: holidays, day trips, expensive treats
  
@@ -85,17 +67,13 @@ Any valid MDI icon can be entered manually.
  
 ---
  
-The key insight: **completion rate matters**.
- 
----
- 
 ## Reward IDs
  
 Each reward has an auto-generated 8-character ID. To find it:
  
-Developer Tools → States → `sensor.taskmate_overview` → expand attributes → look in the `rewards` array.
+**Developer Tools → States → `sensor.taskmate_overview`** → expand attributes → look in the `rewards` array.
  
 The ID is used in:
+ 
 - The `reward_progress` card (`reward_id` config option)
 - Service calls (`taskmate.claim_reward`, `taskmate.approve_reward`, `taskmate.reject_reward`)
- 
