@@ -10,7 +10,8 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Getting Started](Getting-Started) | First-time setup walkthrough |
 | [Children](Children) | Managing children and avatars |
 | [Chores](Chores) | Creating and configuring chores |
-| [Rewards](Rewards) | Smart pricing, jackpots, and claim flow |
+| [Chore Scheduling](Chore-Scheduling) | Specific days and recurring recurrence modes |
+| [Rewards](Rewards) | Fixed costs, jackpots, and claim flow |
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
 | [Notifications](Notifications) | Push notifications when chores need approval |
 | [Dashboard Cards](Dashboard-Cards) | All 13 Lovelace cards |
@@ -18,7 +19,6 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
 | [Automations](Automations) | Example automations and notification templates |
 | [Troubleshooting](Troubleshooting) | Common issues and fixes |
-| [Penalties](Penalties) | Penalty system |
  
 ---
  
@@ -44,7 +44,7 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
  
 **Chores** — Tasks assigned to one or more children. Can require parent approval before points are awarded.
  
-**Rewards** — Goals children save up for. Costs can be fixed or calculated dynamically based on how long the reward should take to earn.
+**Rewards** — Goals children save up for. You set a fixed point cost — children work toward it at their own pace.
  
 **Streaks** — How many consecutive days a child has completed at least one chore. Bonus points are awarded at configurable milestones.
  
@@ -53,7 +53,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
  
 ## Version
- 
-Current version: **1.1.3**  
+  
 Requires: Home Assistant 2025.1+  
 License: MIT
