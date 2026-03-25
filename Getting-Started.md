@@ -53,8 +53,9 @@ Repeat for each child. Each child gets their own:
    - **Name** — e.g. "Make Bed"
    - **Points** — how many points completing this chore earns
    - **Time of Day** — Morning, Afternoon, Evening, Night, or Anytime
+   - **Scheduling Mode** — Specific Days (choose which days it appears) or Recurring (set a repeating interval)
    - **Requires Approval** — whether a parent must approve before points are awarded
-3. Click **Submit**
+3. Click **Submit** — if you selected a scheduling mode, a second page appears to configure the days or recurrence interval
  
 > **Tip:** Start with 3–5 chores. You can add more any time.
  
@@ -66,11 +67,11 @@ See [Chores](Chores) for a full explanation of every field.
  
 1. Click **Manage Rewards** → **Add New Reward**
 2. Enter a name, description, and choose an icon
-3. Set **Days to Goal** — how many days of consistent chore completion it should take to earn this reward
-4. Leave **Override Point Value** off to use dynamic pricing (recommended)
+3. Set **Points Cost** — how many points the reward costs to claim
+4. Optionally enable **Is Jackpot** to pool all assigned children's points together toward a shared goal
 5. Click **Submit**
  
-See [Rewards](Rewards) for full details on dynamic pricing and jackpot rewards.
+See [Rewards](Rewards) for full details on jackpot rewards and the claim approval flow.
  
 ---
  
@@ -115,18 +116,17 @@ IDs are 8-character alphanumeric strings, e.g. `a8c8376a`.
  
 ## Recommended Dashboard Layout
  
-### Kids' Dashboard
-| Card | Purpose |
-|------|---------|
-| Child Card (Morning) | Morning chores |
-| Child Card (Anytime) | Any-time chores |
-| Rewards Card | Show available rewards and progress |
-| Streak Card | Show streak and achievements |
+### Kids' Dashboard (Sections View)
+| Section | Cards |
+|---------|-------|
+| Chores | Child Card (Morning), Child Card (Afternoon), Child Card (Evening) |
+| Rewards & Progress | Rewards Card, Streak Card |
  
-### Parents' Dashboard
-| Card | Purpose |
-|------|---------|
-| Parent Dashboard Card | Approvals, claims, overview, points |
-| Overview Card | At-a-glance all children |
-| Activity Card | Full history |
-| Weekly Card | This week's stats |
+### Parents' Dashboard (Sections View)
+| Section | Cards |
+|---------|-------|
+| At a Glance | Overview Card, Parent Dashboard Card |
+| Points Management | Points Card, Approvals Card |
+| History & Stats | Activity Card, Weekly Card, Leaderboard Card |
+ 
+> **Tip:** Use Section view for both dashboards — it groups related cards visually and handles responsive layout automatically.
