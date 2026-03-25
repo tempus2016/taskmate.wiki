@@ -14,6 +14,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Rewards](Rewards) | Fixed costs, jackpots, and claim flow |
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
 | [Notifications](Notifications) | Push notifications when chores need approval |
+| [Penalties](Penalties) | Named point deductions for unwanted behaviour |
 | [Dashboard Cards](Dashboard-Cards) | All 13 Lovelace cards |
 | [Services](Services) | All callable services with examples |
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
@@ -52,7 +53,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
  
 ---
  
-## Version
-  
+## Version 
 Requires: Home Assistant 2025.1+  
 License: MIT
