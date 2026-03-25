@@ -25,7 +25,8 @@ type: custom:taskmate-child-card
 entity: sensor.taskmate_overview
 child_id: a8c8376a            # required
 time_category: anytime        # morning | afternoon | evening | night | anytime | all
-due_days_mode: hide           # hide | dim | show
+due_days_mode: hide           # hide | dim | show — for specific-day chores not due today
+recurrence_done_mode: dim     # dim | hide | show — for recurring chores already completed
 show_countdown: true          # show midnight reset countdown
 show_description: false       # show chore description below name
 default_sound: coin           # default completion sound
@@ -353,4 +354,3 @@ The child card plays a sound when a chore is ticked off. All synth sounds use th
 **Priority:** chore-level `completion_sound` → card `default_sound` → `coin`
  
 You can preview sounds using the `taskmate.preview_sound` service from Developer Tools.
- 
