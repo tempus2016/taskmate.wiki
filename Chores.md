@@ -14,7 +14,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Description** | `""` | Optional subtitle shown below the name when enabled on the card |
 | **Points** | `10` | Stars earned when the chore is completed and approved |
 | **Time of Day** | `anytime` | Groups the chore into a time slot — controls which child card instance shows it |
-| **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window. |
+| **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window. `one_shot` — single-use task, valid for one day only. See [Chore Scheduling](Chore-Scheduling). |
 | **Due Days** | none | Days of the week this chore is scheduled — see below |
 | **Assigned To** | all children | Which children this chore belongs to — leave empty for all |
 | **Requires Approval** | `true` | If on, completion is pending until a parent approves it |
