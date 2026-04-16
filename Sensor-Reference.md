@@ -68,6 +68,10 @@ Each entry in the `chores` array:
 | `completion_sound` | string | Sound name |
 | `due_days` | list | Scheduled days (empty = any day) |
 | `requires_approval` | bool | Whether parent approval is needed |
+| `enabled` | bool | Whether the chore is active (`false` for soft-disabled one-shot chores) |
+| `disabled_for` | list | Child IDs for whom this chore is individually disabled |
+| `created_date` | string | ISO date for one-shot chore expiry (e.g. `"2026-04-16"`) |
+
  
 ### `rewards` Array
  
