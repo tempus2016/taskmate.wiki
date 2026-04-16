@@ -178,18 +178,23 @@ The parent dashboard applies the same filters.
  
 ---
  
+---
+
 ## Sensor Attributes
- 
+
 Each chore in `sensor.taskmate_overview` → `chores` exposes:
- 
+
 | Attribute | Description |
-|---|---|
-| `schedule_mode` | `specific_days` or `recurring` |
+|-----------|-------------|
+| `schedule_mode` | `specific_days`, `recurring`, or `one_shot` |
 | `recurrence` | e.g. `weekly`, `every_2_weeks` |
 | `recurrence_day` | e.g. `tuesday` (if pinned) |
 | `recurrence_start` | ISO date anchor (Every 2 Days) |
 | `first_occurrence_mode` | `available_immediately` or `wait_for_first_occurrence` |
+| `enabled` | `true` / `false` — whether the chore is active (one-shot soft-disable) |
+| `disabled_for` | List of child IDs this chore is individually disabled for |
+| `created_date` | ISO date — creation date used for one-shot expiry |
 | `is_available` | `{ child_id: bool }` — pre-calculated availability per child |
 | `last_completed_at` | `{ child_id: ISO datetime }` — most recent completion per child |
- 
-The `is_available` attribute is pre-calculated by the backend so cards don't need to implement window logic themselves.
+
+The `is_available` attribute is pre-calculated by the backend so cards don't need to implement window logic themselves. For one-shot chores, `is_available` accounts for `enabled`, `disabled_for`, and `created_date`.
