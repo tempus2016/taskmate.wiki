@@ -77,6 +77,104 @@ If a child undoes a recurring chore completion, the **previous** completion beco
 Recurrence windows are tracked in a dedicated store separate from the prunable completion history. This means:
 - The `history_days` setting does not affect recurrence — a 6-month chore will still be correctly locked even if history is set to 90 days
 - The store keeps only the two most recent completions per chore per child — current and previous (for undo)
+
+---
+
+## Mode C — One-Shot (Non-Recurring)
+
+A one-shot chore is a single-use task that is valid only for the day it is created. Once completed and approved (or once midnight passes), the chore soft-disables itself. This is ideal for non-routine tasks that deserve a reward but don't happen on a schedule.
+
+**Use cases:**
+- "Help wash the car" — sunny Saturday task
+- "Big bedroom declutter" — one-time project
+- "Help with groceries" — spontaneous reward opportunity
+
+### Setup
+
+1. Go to **Manage Chores → Add Single Chore**
+2. Fill in the chore details (name, points, etc.)
+3. For **Schedule Mode**, select **"One-time task (single day)"**
+4. The chore is created immediately — no second scheduling step is needed
+
+> **Note:** `daily_limit` is automatically forced to `1` for one-shot chores.
+
+### Lifecycle
+
+```
+Creation (today)
+  │
+  ├─ Child completes it
+  │   ├─ requires_approval = off → points awarded, chore disables for this child
+  │   └─ requires_approval = on  → pending approval
+  │       ├─ Parent approves → points awarded, chore disables for this child
+  │       └─ Parent rejects  → chore re-enables for this child (they get another shot)
+  │
+  └─ Midnight arrives (00:00:05)
+      └─ Chore auto-disables if still enabled (not completed)
+```
+
+
+### Soft-Disable Behaviour
+
+One-shot chores use **soft-disabling** rather than deletion:
+
+| Field | Purpose |
+|-------|---------|
+| `enabled` | `false` when the chore is globally disabled (all children done or expired) |
+| `disabled_for` | List of child IDs for whom this chore is individually disabled |
+| `created_date` | ISO date (e.g. `2026-04-16`) — the chore is only available on this date |
+
+Disabled chores remain in storage for history and audit purposes. Points and completion records are preserved.
+
+### Multi-Child Behaviour
+
+When a one-shot chore is assigned to multiple children:
+
+- Each child gets their **own independent shot** at completing it
+- When child A completes and gets approved, the chore disables **only for child A**
+- Child B can still see and complete the chore
+- The chore becomes **globally disabled** (`enabled = false`) only when **all** assigned children have completed it
+- If `assigned_to` is empty (all children), the system checks against all children in the system
+
+### Re-Enabling a One-Shot Chore
+
+Parents can re-use a one-shot chore at a later date:
+
+1. Go to **Manage Chores** — disabled chores show **(disabled)** next to their name
+2. Select the disabled chore
+3. Choose the **"Re-enable Chore"** action
+4. The chore re-enables with today's date as the new `created_date`
+
+This effectively gives the chore a fresh 1-day window. The same chore definition (name, points, assignment) is reused without creating a duplicate.
+
+### Midnight Expiry
+
+One-shot chores that are not completed by end of day are automatically soft-disabled at **00:00:05** by the same midnight callback that handles streak checks. This ensures the active chore list stays clean without manual intervention.
+
+- Already-disabled chores are skipped (no double-processing)
+- Non-one-shot chores are unaffected
+- A log entry is written: `One-shot chore '<name>' expired (created <date>, today <date>)`
+
+### Rejection Handling
+
+When a parent rejects a one-shot completion:
+
+1. The child is removed from `disabled_for`
+2. The chore's `enabled` flag is set back to `true`
+3. Points are reversed (same as any other rejection)
+4. The chore reappears on the child's card — they can try again (as long as it's still the same day)
+
+### Child Card Display
+
+One-shot chores follow the same filtering as other chores:
+
+- If `enabled = false` → hidden for all children
+- If child's ID is in `disabled_for` → hidden for that child
+- If `created_date ≠ today` → hidden (expired)
+- Otherwise → shown normally
+
+The parent dashboard applies the same filters.
+
  
 ---
  
