@@ -1,0 +1,122 @@
+TaskMate exposes one primary overview sensor and a set of per-child sensors. Automations, templates, and custom cards can read from these.
+
+## `sensor.taskmate_overview`
+
+**State**: number of children.
+
+This is the main sensor. Its `extra_state_attributes` contain everything most cards and automations need.
+
+### Top-level attributes
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `total_children` | int | Number of children |
+| `total_chores` | int | Number of defined chores |
+| `total_rewards` | int | Number of defined rewards |
+| `total_points_available` | int | Sum of all children's points |
+| `total_chores_completed` | int | Lifetime chore completions |
+| `total_completions_all_time` | int | Lifetime chore completion records |
+| `total_pending_completions` | int | Chore completions awaiting approval |
+| `today_day_of_week` | string | Lowercase day name, e.g. `"friday"` |
+| `points_name` | string | Customisable points currency name |
+| `points_icon` | string | MDI icon string |
+| `children` | list | Per-child objects (see below) |
+| `chores` | list | Per-chore objects |
+| `rewards` | list | Per-reward objects (see below) |
+| `todays_completions` | list | Chore completions logged today |
+| `pending_reward_claims` | list | Reward claims awaiting approval |
+| `pool_allocations` | list | (v3.0+) Raw `PoolAllocation` records |
+| `recent_completions` | list | Recent chore completion events |
+| Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus`, etc. |
+
+### `children[]` entries
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Stable child ID |
+| `name` | string | Display name |
+| `avatar` | string | MDI icon |
+| `points` | int | Gross balance (after pool deposits have been subtracted) |
+| `pending_points` | int | Points earned from approved chores not yet applied |
+| `committed_points` | int | Points tied up in pending reward claims |
+| `spendable_balance` | int | (v3.0+) `points − committed_points` — what the child can spend or deposit now |
+| `allocated_points` | int | (v3.0+) Total points the child has deposited across all pools |
+| `total_points_earned` | int | Lifetime points earned |
+| `total_chores_completed` | int | Lifetime chores completed |
+| `current_streak` | int | Current consecutive-day streak |
+| `best_streak` | int | Highest streak achieved |
+| `last_completion_date` | string \| null | ISO date of last completion |
+| `streak_paused` | bool | `true` if streak is currently paused |
+| `streak_milestones_achieved` | list[int] | Streak milestones unlocked |
+| `awarded_perfect_weeks` | list[string] | ISO Monday dates of perfect weeks |
+| `chore_order` | list[string] | Custom ordering of chore IDs |
+
+### `rewards[]` entries
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Stable reward ID |
+| `name` | string | Display name |
+| `description` | string | Optional description |
+| `icon` | string | MDI icon |
+| `cost` | int | Points cost |
+| `assigned_to` | list[string] | Child IDs the reward applies to (empty = all) |
+| `is_jackpot` | bool | Community goal — pools across all assigned children |
+| `pool_enabled` | bool | (v3.0+) When `true`, this reward uses savings-jar semantics |
+| `calculated_costs` | `{child_id: int}` | Per-child cost (currently static; all equal `cost`) |
+| `pool_allocations` | `{child_id: int}` | (v3.0+) Points each assigned child has deposited |
+| `jackpot_pool_total` | int \| null | (v3.0+) Combined pool for jackpot rewards; `null` otherwise |
+
+### `chores[]` entries
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Stable chore ID |
+| `name`, `description` | string | Display |
+| `points` | int | Base points awarded on approval |
+| `assigned_to` | list[string] | Child IDs (empty = all) |
+| `time_category` | string | `morning` / `afternoon` / `evening` / `night` / `anytime` |
+| `daily_limit` | int | Max completions per child per day |
+| `completion_sound` | string | Sound identifier |
+| `schedule_mode` | string | `specific_days` or `recurring` |
+| `due_days` | list[string] | Used in `specific_days` mode |
+| `recurrence` / `recurrence_day` / `recurrence_start` | — | Used in `recurring` mode |
+| `first_occurrence_mode` | string | `available_immediately` / `wait_for_first_occurrence` |
+| `visibility_entity` / `visibility_state` / `visibility_operator` | — | Optional dynamic visibility guard |
+| `enabled` | bool | False = soft-disabled (one-shot completed or expired) |
+| `disabled_for` | list[string] | Child IDs this chore is disabled for |
+| `created_date` | string | ISO date for one-shot chore expiry |
+| `last_completed_at` | `{child_id: iso}` | Most recent completion per child |
+| `is_available` | `{child_id: bool}` | Whether chore shows for each child today |
+
+### `pending_reward_claims[]` entries
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `claim_id` | string | Claim ID |
+| `reward_id` | string | Reward ID |
+| `child_id` | string | Child ID |
+| `child_name` | string | Display name |
+| `child_avatar` | string | MDI icon |
+| `reward_name` | string | Display name |
+| `reward_icon` | string | MDI icon |
+| `cost` | int | Points cost |
+| `claimed_at` | string | ISO datetime |
+
+## `sensor.pending_approvals`
+
+**State**: total pending (chores + claims).
+
+Attributes include `pending_chore_completions`, `pending_reward_claims`, `chore_completions` (enriched list), and `reward_claims` (enriched list).
+
+## Per-child sensors
+
+Each child gets two sensors created at onboarding:
+
+- **`sensor.<child_name>_points`** — state is current gross balance; attributes include streak info
+- **`sensor.<child_name>_stats`** — state is total chores completed; attributes include lifetime stats
+
+## Related
+
+- [Services](Services) — services that modify these attributes
+- [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for the v3.0 pool attributes
