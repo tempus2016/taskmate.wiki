@@ -1,493 +1,153 @@
+TaskMate exposes a set of Home Assistant services for automations, scripts, and custom frontend integrations.
 
-# Services
+Every service is in the `taskmate.*` namespace and accepts parameters via the standard `service_data` / `data` key.
 
-TaskMate provides a comprehensive set of services that can be called from Home Assistant automations, scripts, and other integrations. All services are under the `taskmate` domain.
+## Chore services
 
-## Chore Management
-
-### taskmate.complete_chore
+### `taskmate.complete_chore`
 Mark a chore as completed by a child.
 
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `chore_id` | String | Yes | The ID of the chore to complete |
-| `child_id` | String | Yes | The ID of the child completing the chore |
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the chore |
+| `child_id` | ✅ | ID of the child |
+
+### `taskmate.approve_chore`
+Approve a completed chore and award points.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `completion_id` | ✅ | ID of the pending chore completion |
+
+### `taskmate.reject_chore`
+Reject a completed chore. No points awarded.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `completion_id` | ✅ | ID of the pending chore completion |
+
+### `taskmate.add_chore`
+Create a chore dynamically (for automations).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `name` | ✅ | Chore title |
+| `description` |  | Optional details |
+| `points` |  | Point value (default 10) |
+| `assigned_to` |  | List of child IDs (empty = all) |
+| `time_category` |  | `morning` / `afternoon` / `evening` / `night` / `anytime` |
+| `one_shot` |  | Single-day auto-expiring chore (boolean) |
+| `requires_approval` |  | Parent approval required (boolean, default true) |
+
+## Reward services
+
+### `taskmate.claim_reward`
+A child claims a reward. Creates a pending claim awaiting parent approval.
+
+For **wallet-mode** rewards: child's balance must cover the cost.
+For **pool-mode** rewards: the child's pool allocation must equal or exceed the cost (i.e. the pool is full).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `reward_id` | ✅ | ID of the reward |
+| `child_id` | ✅ | ID of the claiming child |
+
+### `taskmate.approve_reward`
+Approve a pending reward claim. For wallet rewards, deducts cost from the child's balance. For pool rewards, clears the allocation (points were already deducted at deposit time).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `claim_id` | ✅ | ID of the pending reward claim |
+
+### `taskmate.reject_reward`
+Reject a pending reward claim. For wallet rewards, no action (points were never deducted). For pool rewards, allocation stays in place — child can Redeem again.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `claim_id` | ✅ | ID of the pending reward claim |
+
+### `taskmate.allocate_points_to_pool` (v3.0+)
+Move points from a child's spendable balance into a specific reward's pool.
+
+Allocations are **locked** — there is no matching withdraw service. The requested amount is silently capped at whichever is lowest:
+- The requested `points`
+- The child's current spendable balance
+- The pool's remaining capacity (`reward.cost − already_allocated`)
+
+Logs a negative `PointsTransaction` for audit.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child making the deposit |
+| `reward_id` | ✅ | ID of the reward pool |
+| `points` | ✅ | Points to allocate (integer ≥ 1) |
 
 **Example:**
 ```yaml
-service: taskmate.complete_chore
+service: taskmate.allocate_points_to_pool
 data:
-  chore_id: "chore_123"
-  child_id: "child_456"
-```
-
-**Notes:** Points are held until approved if approval is required. The chore will enter a pending state awaiting parent review.
-
----
-
-### taskmate.approve_chore
-Approve a completed chore and award points to the child.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `completion_id` | String | Yes | The ID of the chore completion to approve |
-
-**Example:**
-```yaml
-service: taskmate.approve_chore
-data:
-  completion_id: "completion_789"
-```
-
----
-
-### taskmate.reject_chore
-Reject a completed chore without awarding points.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `completion_id` | String | Yes | The ID of the chore completion to reject |
-
-**Example:**
-```yaml
-service: taskmate.reject_chore
-data:
-  completion_id: "completion_789"
-```
-
----
-
-## Reward System
-
-### taskmate.claim_reward
-Allow a child to claim a reward using their points.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `reward_id` | String | Yes | The ID of the reward to claim |
-| `child_id` | String | Yes | The ID of the child claiming the reward |
-
-**Example:**
-```yaml
-service: taskmate.claim_reward
-data:
-  reward_id: "reward_123"
-  child_id: "child_456"
-```
-
-**Notes:** Points are not deducted until the claim is approved by a parent.
-
----
-
-### taskmate.approve_reward
-Approve a pending reward claim and deduct points from the child.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `claim_id` | String | Yes | The ID of the reward claim to approve |
-
-**Example:**
-```yaml
-service: taskmate.approve_reward
-data:
-  claim_id: "claim_789"
-```
-
----
-
-### taskmate.reject_reward
-Reject a pending reward claim without deducting points.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `claim_id` | String | Yes | The ID of the reward claim to reject |
-
-**Example:**
-```yaml
-service: taskmate.reject_reward
-data:
-  claim_id: "claim_789"
-```
-
----
-
-## Point Adjustments
-
-### taskmate.add_points
-Award bonus points to a child.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `child_id` | String | Yes | The ID of the child to add points to |
-| `points` | Number | Yes | The number of points to add (1-10000) |
-| `reason` | String | No | Optional reason for the bonus |
-
-**Example:**
-```yaml
-service: taskmate.add_points
-data:
-  child_id: "child_456"
-  points: 25
-  reason: "Helped with yard work"
-```
-
----
-
-### taskmate.remove_points
-Remove points from a child (penalty).
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `child_id` | String | Yes | The ID of the child to remove points from |
-| `points` | Number | Yes | The number of points to remove (1-10000) |
-| `reason` | String | No | Optional reason for the penalty |
-
-**Example:**
-```yaml
-service: taskmate.remove_points
-data:
-  child_id: "child_456"
-  points: 10
-  reason: "Did not complete chore on time"
-```
-
----
-
-## Chore Display Configuration
-
-### taskmate.set_chore_order
-Set the display order of chores for a specific child.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `child_id` | String | Yes | The ID of the child to set chore order for |
-| `chore_order` | Object | Yes | Ordered list of chore IDs |
-
-**Example:**
-```yaml
-service: taskmate.set_chore_order
-data:
-  child_id: "child_456"
-  chore_order:
-    - "chore_001"
-    - "chore_002"
-    - "chore_003"
-```
-
----
-
-## Audio Preview
-
-### taskmate.preview_sound
-Preview a completion sound effect in the browser (useful for testing sounds).
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `sound` | Select | Yes | The sound effect to preview |
-
-**Available Sounds:**
-- `none` - No sound
-- `coin` - Coin collection sound
-- `levelup` - Level up sound
-- `fanfare` - Fanfare trumpet sound
-- `chime` - Bell chime sound
-- `powerup` - Power-up sound
-- `undo` - Undo/retract sound
-- `fart1` through `fart10` - Various fart sound effects
-- `fart_random` - Random fart sound
-
-**Example:**
-```yaml
-service: taskmate.preview_sound
-data:
-  sound: "coin"
-```
-
----
-
-## Penalty Management
-
-### taskmate.add_penalty
-Create a new penalty definition.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | String | Yes | The name of the penalty |
-| `points` | Number | Yes | Points deducted when applied (1-10000) |
-| `description` | String | No | Optional description of the penalty |
-| `icon` | String | No | MDI icon for the penalty |
-| `assigned_to` | Object | No | List of child IDs this penalty applies to (empty for all) |
-
-**Example:**
-```yaml
-service: taskmate.add_penalty
-data:
-  name: "Backtalk"
+  child_id: 8a3b2c1d4e5f6789
+  reward_id: 1f2e3d4c5b6a7890
   points: 5
-  description: "Talking back to parent"
-  icon: "mdi:close-circle"
-  assigned_to:
-    - "child_001"
-    - "child_002"
 ```
 
----
+**Errors:**
+- `ValueError: No spendable points available` — child has no uncommitted points
+- `ValueError: Pool for reward 'X' is already full`
+- `ValueError: Points to allocate must be at least 1`
 
-### taskmate.update_penalty
-Update an existing penalty definition.
+## Points services
 
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `penalty_id` | String | Yes | The ID of the penalty to update |
-| `name` | String | No | New name for the penalty |
-| `points` | Number | No | New points value |
-| `description` | String | No | New description |
-| `icon` | String | No | New icon |
-| `assigned_to` | Object | No | New list of assigned child IDs |
+### `taskmate.add_points`
+Add bonus points to a child.
 
-**Example:**
-```yaml
-service: taskmate.update_penalty
-data:
-  penalty_id: "penalty_123"
-  points: 10
-  description: "Updated description for backtalk penalty"
-```
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+| `points` | ✅ | Points to add |
+| `reason` |  | Optional reason logged to activity |
 
----
+### `taskmate.remove_points`
+Remove points from a child.
 
-### taskmate.remove_penalty
-Remove a penalty definition.
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+| `points` | ✅ | Points to remove |
+| `reason` |  | Optional reason |
 
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `penalty_id` | String | Yes | The ID of the penalty to remove |
+## Penalty services
 
-**Example:**
-```yaml
-service: taskmate.remove_penalty
-data:
-  penalty_id: "penalty_123"
-```
+- `taskmate.add_penalty` — create a reusable penalty template
+- `taskmate.update_penalty` — edit an existing penalty
+- `taskmate.remove_penalty` — delete a penalty
+- `taskmate.apply_penalty` — apply an existing penalty to a child (deducts points)
 
----
+## Bonus services
 
-### taskmate.apply_penalty
-Apply a penalty to a child, deducting points.
+- `taskmate.add_bonus` — create a reusable bonus template
+- `taskmate.update_bonus` — edit a bonus
+- `taskmate.remove_bonus` — delete a bonus
+- `taskmate.apply_bonus` — apply an existing bonus to a child (awards points)
 
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `penalty_id` | String | Yes | The ID of the penalty to apply |
-| `child_id` | String | Yes | The ID of the child to apply the penalty to |
+## Miscellaneous
 
-**Example:**
-```yaml
-service: taskmate.apply_penalty
-data:
-  penalty_id: "penalty_123"
-  child_id: "child_456"
-```
+### `taskmate.set_chore_order`
+Set the per-child display order of chores.
 
----
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+| `chore_order` | ✅ | Ordered list of chore IDs |
 
-## Bonus Management
+### `taskmate.preview_sound`
+Preview a completion sound in the browser.
 
-### taskmate.add_bonus
-Create a new bonus definition.
+| Field | Required | Description |
+| --- | --- | --- |
+| `sound` | ✅ | Sound identifier (coin, levelup, fanfare, chime, powerup, etc.) |
 
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | String | Yes | The name of the bonus |
-| `points` | Number | Yes | Points awarded when applied (1-10000) |
-| `description` | String | No | Optional description of the bonus |
-| `icon` | String | No | MDI icon for the bonus |
-| `assigned_to` | Object | No | List of child IDs this bonus applies to (empty for all) |
+## Related
 
-**Example:**
-```yaml
-service: taskmate.add_bonus
-data:
-  name: "Perfect Week"
-  points: 25
-  description: "Completed all chores for the week"
-  icon: "mdi:star"
-  assigned_to:
-    - "child_001"
-    - "child_002"
-```
-
----
-
-### taskmate.update_bonus
-Update an existing bonus definition.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `bonus_id` | String | Yes | The ID of the bonus to update |
-| `name` | String | No | New name for the bonus |
-| `points` | Number | No | New points value |
-| `description` | String | No | New description |
-| `icon` | String | No | New icon |
-| `assigned_to` | Object | No | New list of assigned child IDs |
-
-**Example:**
-```yaml
-service: taskmate.update_bonus
-data:
-  bonus_id: "bonus_123"
-  points: 50
-  description: "Updated to higher reward"
-```
-
----
-
-### taskmate.remove_bonus
-Remove a bonus definition.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `bonus_id` | String | Yes | The ID of the bonus to remove |
-
-**Example:**
-```yaml
-service: taskmate.remove_bonus
-data:
-  bonus_id: "bonus_123"
-```
-
----
-
-### taskmate.apply_bonus
-Apply a bonus to a child, awarding points.
-
-**Parameters:**
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `bonus_id` | String | Yes | The ID of the bonus to apply |
-| `child_id` | String | Yes | The ID of the child to apply the bonus to |
-
-**Example:**
-```yaml
-service: taskmate.apply_bonus
-data:
-  bonus_id: "bonus_123"
-  child_id: "child_456"
-```
-
----
-
-## Dynamic Chore Creation
-
-### taskmate.add_chore
-Create a new chore dynamically from an automation or script. This is useful for creating just-in-time chores in response to Home Assistant events.
-
-**Parameters:**
-| Field | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `name` | String | Yes | - | The name of the chore |
-| `description` | String | No | - | Optional description of the chore |
-| `points` | Number | No | 10 | Points awarded when completed (1-10000) |
-| `assigned_to` | Object | No | - | List of child IDs to assign to (empty assigns to all) |
-| `time_category` | Select | No | anytime | When the chore should be completed: `morning`, `afternoon`, `evening`, `night`, `anytime` |
-| `one_shot` | Boolean | No | false | If true, this is a one-time chore that expires after completion or at end of day |
-| `requires_approval` | Boolean | No | true | If true, a parent must approve completion before points are awarded |
-
-**Example - Simple Chore:**
-```yaml
-service: taskmate.add_chore
-data:
-  name: "Water the plants"
-  points: 15
-```
-
-**Example - One-Shot Chore:**
-```yaml
-service: taskmate.add_chore
-data:
-  name: "Pick up package at front door"
-  description: "Amazon delivery has arrived"
-  points: 20
-  one_shot: true
-  requires_approval: false
-  assigned_to:
-    - "child_001"
-```
-
-**Example - Time-Specific Chore:**
-```yaml
-service: taskmate.add_chore
-data:
-  name: "Pack lunch for school"
-  time_category: "morning"
-  points: 10
-  requires_approval: false
-```
-
-**Use Cases:**
-- Create a chore when a door sensor opens (packages have arrived)
-- Dynamic chores based on weather (water lawn only when temperature is moderate)
-- Time-limited chores for appointments or events
-- Chores triggered by presence changes (someone left home)
-- One-time urgent tasks as they arise
-
----
-
-## Accessing Services
-
-### Home Assistant Developer Tools
-
-1. Go to **Developer Tools** > **Services** in Home Assistant
-2. Search for a service starting with `taskmate.`
-3. Fill in the parameters using the form or YAML editor
-4. Click **Call Service**
-
-### Automations and Scripts
-
-Include service calls in your automations or scripts:
-
-```yaml
-automation:
-  - alias: "Award bonus for early completion"
-    trigger:
-      platform: template
-      value_template: "{{ states('sensor.chore_completion_time') | int < 300 }}"
-    action:
-      service: taskmate.apply_bonus
-      data:
-        bonus_id: "bonus_speed"
-        child_id: "{{ states('input_select.current_child') }}"
-```
-
-### Button Entities
-
-Create automation-triggering buttons in Home Assistant for quick service calls:
-
-```yaml
-button:
-  - platform: template
-    buttons:
-      award_perfect_week:
-        friendly_name: "Award Perfect Week Bonus"
-        press:
-          service: taskmate.apply_bonus
-          data:
-            bonus_id: "bonus_perfect_week"
-            child_id: "{{ states('input_select.selected_child') }}"
-```
+- [Sensor Attributes](Sensor-Attributes) — where to find IDs for automations
+- [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — feature context for the pool service
