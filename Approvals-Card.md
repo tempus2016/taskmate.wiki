@@ -1,0 +1,89 @@
+The TaskMate Approvals Card shows every pending action that needs a parent's sign-off — completed chores waiting for approval and, from v3.0, reward claims waiting for approval.
+
+## Adding the card
+
+**Edit dashboard → + Add Card → Custom: TaskMate Approvals Card**
+
+Or via YAML:
+
+```yaml
+type: custom:taskmate-approvals-card
+entity: sensor.taskmate_overview
+```
+
+The card works with either:
+- `sensor.taskmate_overview` (reads `todays_completions` filtered to unapproved + `pending_reward_claims`)
+- `sensor.pending_approvals` (reads `chore_completions` + `reward_claims`)
+
+## Configuration
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `entity` | string | **required** | TaskMate overview or pending_approvals sensor |
+| `title` | string | `"Pending Approvals"` | Card header title |
+| `child_id` | string | _none_ | If set, filter approvals to this child only |
+| `header_color` | string | `#27ae60` | Card header background colour |
+
+## Display
+
+### Header
+- Title on the left
+- Combined **pending count** badge on the right (chores + reward claims)
+
+### Reward claims section (v3.0+)
+If any reward claims are pending, they appear at the top of the content, under a header labelled **"Reward claims"**. Each row shows:
+- Red ✗ button (reject) on the left
+- Reward icon + name
+- Child name
+- Points cost
+- Green ✓ button (approve) on the right
+
+Tapping ✓ calls `taskmate.approve_reward`. Tapping ✗ calls `taskmate.reject_reward`.
+
+### Chore approvals section
+Chores awaiting approval appear below, grouped by **day** (Today, Yesterday, or the date) and by **time category** within each day. Each row has the same approve / reject UX.
+
+Tapping ✓ calls `taskmate.approve_chore`. Tapping ✗ calls `taskmate.reject_chore`.
+
+### Empty state
+When nothing is pending, the card shows *"All caught up!"* with a check icon.
+
+## Notifications (v3.0+)
+
+When a child completes a chore or claims/redeems a reward, TaskMate fires:
+
+- A `persistent_notification` with a descriptive message — *"{child} claimed '{reward}' ({cost} {points_name}) and is waiting for your approval."*
+- The configured `notify.*` service, if one is set in TaskMate settings (e.g. a mobile notification)
+
+This applies to both wallet-mode claims and pool-mode Redeems, putting them on parity with chore approvals.
+
+## Examples
+
+### Show approvals for everybody
+
+```yaml
+type: custom:taskmate-approvals-card
+entity: sensor.taskmate_overview
+```
+
+### Filter to one child
+
+```yaml
+type: custom:taskmate-approvals-card
+entity: sensor.taskmate_overview
+child_id: 8a3b2c1d4e5f6789
+title: "Alice's Approvals"
+```
+
+### Custom header colour
+
+```yaml
+type: custom:taskmate-approvals-card
+entity: sensor.taskmate_overview
+header_color: "#3498db"
+```
+
+## Related
+
+- [Services](Services) — `approve_chore`, `reject_chore`, `approve_reward`, `reject_reward`
+- [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for pool-mode Redeem claims
