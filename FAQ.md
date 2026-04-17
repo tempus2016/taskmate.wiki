@@ -1,0 +1,92 @@
+Common questions about TaskMate. If yours isn't answered here, please open an [issue](https://github.com/tempus2016/taskmate/issues).
+
+## General
+
+### Does TaskMate send my data anywhere?
+No. TaskMate is fully local-first. All child, chore, reward, and points data is stored inside your Home Assistant instance under `.storage/`. Nothing leaves your network.
+
+### What HA version do I need?
+Home Assistant 2024.1 or newer (matches the value in `hacs.json`).
+
+### How do I back up my TaskMate data?
+Your normal Home Assistant backups include the `.storage/` directory, which is where TaskMate keeps everything. Nothing extra required.
+
+## Chores
+
+### What's the difference between "specific days" and "recurring" chore modes?
+- **Specific days**: show this chore on the selected days of the week (e.g. Monday / Wednesday / Friday).
+- **Recurring**: rolling window — show again every 2 days / weekly / every 2 weeks / monthly / every 3 months / every 6 months after the last completion.
+
+### Can I create a chore that only shows once?
+Yes — use **one-shot** chores (added in v2.4.1). A one-shot chore is available the day it's created and automatically expires at midnight. Each assigned child has their own chance to complete it.
+
+### Can chores be conditional on a sensor?
+Yes. Set `visibility_entity`, `visibility_state`, and `visibility_operator` on a chore. For example: show *"Feed the cat"* only when `binary_sensor.cat_food_bowl` is `off`.
+
+## Rewards
+
+### What happens if a child tries to claim a reward they can't afford?
+In wallet mode, the Claim button is disabled and shows *"Not enough points"* on hover. In pool mode, the Redeem button only appears once the pool is full.
+
+### Can I mix wallet rewards and pool rewards on the same card?
+Yes — this is the main use case for the per-reward `pool_enabled` toggle. Short-term treats stay as wallet rewards (instant claim); long-term goals become pool rewards (savings jars).
+
+### What happens when I delete a reward?
+Any pending claims for it are removed, any pool allocations are cleared (points are not refunded to children), and the reward disappears from every rewards card.
+
+## Pool Mode (v3.0+)
+
+### Do I have to use Pool Mode?
+No. It's entirely opt-in — both per-reward (admin toggle) and per-card (`enable_pool_mode: true`). Existing v2.x installs continue to work unchanged.
+
+### Can my child move points back out of a pool?
+No — by design. Allocated points are locked to teach commitment. If you need to reset a pool as a parent, delete the reward (which clears allocations) and recreate it.
+
+### What happens if I reject a pool-mode claim?
+The claim is removed but **the allocation stays full**. The child can hit Redeem again immediately. Rejection in pool mode means *"not this time, ask me again later"*. To permanently cancel a pool, delete the reward.
+
+### Why didn't the LEGO bar move when my child earned 10 points?
+In Pool Mode, earning points grows the **spendable balance** (shown at the top of the card). The LEGO bar only grows when the child taps a deposit button for that specific reward.
+
+### How do jackpots work with Pool Mode?
+Each assigned child has their own deposit buttons on their own card. The combined jackpot pool fills as children contribute. Any assigned child can tap Redeem when it's full; on approval each contributing child loses only their own share.
+
+### The deposit button says "Select a child to deposit" — why?
+The card has no `child_id` set, so TaskMate doesn't know which child is making the deposit. Either set `child_id:` in the card YAML, or use one card per child.
+
+## Streaks & bonuses
+
+### What's the difference between "reset" and "pause" streak modes?
+- **Reset** (default): miss a day, your streak goes back to 0
+- **Pause**: miss a day, your streak is frozen until you complete again, then resumes
+
+### How do perfect week bonuses work?
+If a child completes at least one chore on every day of a week (Monday to Sunday), they receive the perfect-week bonus the following Monday at midnight. The bonus amount is configurable in Settings.
+
+### What are streak milestones?
+Configurable point bonuses awarded when a streak reaches certain day counts. Default: `3:5, 7:10, 14:20, 30:50, 60:100, 100:200` — meaning +5 points at 3 days, +10 at 7 days, etc. Format is `days:points` CSV.
+
+## Notifications
+
+### Do I get notified when a child does something?
+Yes, by default a `persistent_notification` is created for every pending chore approval and (from v3.0) every pending reward claim.
+
+You can also configure a `notify.*` service — typically a mobile notification integration — in TaskMate settings to also send those notifications to your phone.
+
+## Troubleshooting
+
+### The rewards card shows "Entity not found"
+Make sure the `entity` config points to an existing sensor. The default is `sensor.taskmate_overview` — check Developer Tools → States to confirm it exists.
+
+### My changes don't show up after updating
+Hard-refresh your Lovelace dashboard with `Ctrl/Cmd + Shift + R`. Home Assistant caches frontend assets aggressively.
+
+### Pool allocations aren't deducting from the child's balance
+This was a bug in v3.0.0-beta1 — upgrade to v3.0.0 (stable) or later. An automatic migration adjusts existing allocations on first load.
+
+## Related
+
+- [Managing Rewards](Managing-Rewards)
+- [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars))
+- [Services](Services)
+- [Sensor Attributes](Sensor-Attributes)
