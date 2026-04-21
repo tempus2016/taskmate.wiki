@@ -110,6 +110,16 @@ For `alternating` and `random` modes, an **Assignment Rotation Anchor** date is 
 
 > **Note:** When a child's availability entity is unavailable and **Require Availability** is on, they are skipped in the rotation.
 
+### Real-time reassignment
+
+For chores using `alternating`, `random`, or `balanced` modes with **Require Availability** enabled, TaskMate monitors the availability entity in real time. When a child's availability state changes (e.g. they leave the house and a presence sensor flips to `off`), TaskMate automatically reassigns the chore to the next available child in the pool.
+
+- Reassignment only applies to chores that have **not** already been completed today — a chore a child has already ticked off will not move
+- In `everyone` mode, availability is resolved at display time instead — unavailable children simply don't see the chore on their card
+- Reassignment happens silently with no notification. The chore will appear on the newly assigned child's dashboard on next refresh (within 30 seconds)
+
+**Recognised "available" states:** `on`, `home`, `available`, `present`, `true`. Any other state is treated as unavailable.
+
 ---
 
 ## Claim Allowance
