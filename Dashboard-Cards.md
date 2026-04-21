@@ -29,6 +29,7 @@ due_days_mode: hide           # hide | dim | show — for specific-day chores no
 recurrence_done_mode: dim     # dim | hide | show — for recurring chores already completed
 show_countdown: true          # show midnight reset countdown
 show_description: false       # show chore description below name
+show_due_days_only: false     # only show chores due today (ignore time_category filter)
 default_sound: coin           # default completion sound
 undo_sound: undo              # sound when undoing
 header_color: "#9b59b6"
@@ -74,6 +75,7 @@ type: custom:taskmate-rewards-card
 entity: sensor.taskmate_overview
 child_id: a8c8376a            # optional — filter to one child
 show_child_badges: true       # show assigned children on each reward
+enable_pool_mode: false       # force all rewards on this card into pool/savings-jar mode
 header_color: "#e67e22"
 ```
  
@@ -190,6 +192,7 @@ header_color: "#c0392b"
 type: custom:taskmate-overview-card
 entity: sensor.taskmate_overview
 title: TaskMate
+approvals_entity: sensor.pending_approvals  # optional — override for pending approvals count
 header_color: "#8e44ad"
 ```
  
@@ -342,7 +345,7 @@ header_color: "#b7950b"
 ```yaml
 type: custom:taskmate-penalties-card
 entity: sensor.taskmate_overview
-title: Penalties
+title: Penalties                # optional — custom card title
 header_color: "#e74c3c"
 ```
 
@@ -365,7 +368,7 @@ See [Penalties](Penalties) for service call details and automation examples.
 ```yaml
 type: custom:taskmate-bonuses-card
 entity: sensor.taskmate_overview
-title: Bonuses
+title: Bonuses                  # optional — custom card title
 header_color: "#2e7d32"
 ```
 

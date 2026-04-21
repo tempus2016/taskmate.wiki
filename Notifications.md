@@ -1,17 +1,23 @@
-TaskMate can notify parents when a chore requiring approval has been completed by a child.
- 
+TaskMate can notify parents when a chore or reward claim needs approval.
+
 ---
- 
+
 ## How It Works
- 
+
+### Chore completions
 When a child completes a chore that has **Requires Approval** turned on, TaskMate:
- 
+
 1. Always creates a **persistent notification** in Home Assistant — visible in the notification bell in the sidebar
 2. Optionally calls a configured **notify service** to send a push notification to your phone or device
- 
+
 The notification message format is:
- 
+
 > **Malia** completed 'Homework' (+5 Stars) and is waiting for your approval.
+
+### Reward claims
+When a child claims a reward (wallet or pool mode), TaskMate sends the same types of notification:
+
+> **Malia** claimed 'Movie Night' (50 Stars) and is waiting for your approval.
  
 ---
  
@@ -45,7 +51,7 @@ Even without a notify service configured, TaskMate always creates a persistent n
 - The notification bell (🔔) in the HA sidebar
 - The **Notifications** section in Settings
  
-Persistent notifications are automatically dismissed once you approve or reject the chore from the Parent Dashboard card or Approvals card.
+Persistent notifications are automatically dismissed once you approve or reject the chore or reward claim from the Parent Dashboard card or Approvals card.
  
 ---
  

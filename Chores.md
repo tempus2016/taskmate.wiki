@@ -155,6 +155,8 @@ Put Shoes Away
 ```
  
 All created chores will share the same points, time of day, assignment, and other settings. You can edit them individually afterwards.
+
+> **Note:** Bulk add does not support **Assignment Mode**, **Rotation Anchor**, **Require Availability**, or **Calendar Entities**. These must be configured individually after creation by editing each chore.
  
 ---
  

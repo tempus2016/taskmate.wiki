@@ -1,7 +1,53 @@
 Examples of useful automations using TaskMate sensors and services.
- 
+
 ---
- 
+
+## Internal Scheduled Tasks
+
+TaskMate runs several automatic tasks on a schedule. These are **not** HA automations — they run inside the integration.
+
+### Midnight tasks (00:00:05)
+
+| Task | Description |
+|------|-------------|
+| **Streak check** | Updates each child's streak. In `reset` mode: missed days reset the streak to 0. In `pause` mode: missed days freeze the streak until the next completion. |
+| **One-shot chore expiry** | Disables any one-shot chores created on the previous day. |
+| **Assignment rotation** | Recomputes `assignment_current_child_id` for chores using `alternating`, `random`, or `balanced` modes. |
+| **Calendar publishing** | Publishes chore assignment events to configured HA calendar entities, projected ahead by the configured number of days. |
+| **Perfect week check** | Runs on **Mondays only**. Awards the perfect week bonus to any child who completed at least one chore every day the previous week (Mon–Sun). |
+
+### History pruning (00:01:00)
+
+Trims old completion records to the configured **History Days** setting (default: 90 days, range: 30–365).
+
+### Availability monitoring (real-time)
+
+TaskMate listens for `state_changed` events on all entities configured as a child's **Availability Entity**. When a tracked entity changes state:
+
+1. TaskMate re-evaluates which children are available
+2. Chores with **Require Availability** enabled recompute their assignments
+3. Unavailable children are skipped in `alternating`, `random`, and `balanced` rotation
+
+**Recognised "available" states:** `on`, `home`, `available`, `present`, `true`. Any other state (including `unavailable`, `off`, `unknown`) is treated as unavailable.
+
+### Assignment rotation algorithms
+
+| Mode | Algorithm |
+|------|-----------|
+| `alternating` | Round-robin using `(today - anchor_date) mod pool_size` to pick the child index |
+| `random` | Deterministic daily pick using `SHA256(chore_id + date)` — stable within a day, changes at midnight |
+| `balanced` | Groups all balanced-mode chores sharing the same child pool, sorts by ID, and distributes evenly via round-robin so no child gets more than one extra chore |
+
+### Automatic reward expiry & refunds
+
+At midnight, rewards past their **expiration date** are marked expired. Pool allocations for expired rewards are **automatically refunded** to each child's spendable balance. The same refund logic runs when a reward's cost is reduced below a child's current allocation.
+
+---
+
+## Example Automations
+
+---
+
 ## Notify Parents When Approvals Are Pending
  
 > **Note:** TaskMate v1.1.3+ has built-in notification support. Configure a notify service in **Settings → Integrations → TaskMate → Configure → Settings → Notification Service** for simple per-chore alerts. Use the automation below for more control — multiple recipients, conditions, custom messages, scheduling.

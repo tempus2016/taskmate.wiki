@@ -30,7 +30,7 @@ config/
         ├── sensor.py
         ├── www/
         │   ├── taskmate-child-card.js
-        │   └── ... (all 13 card files)
+        │   └── ... (all 17 card files)
         └── ...
 ```
  
@@ -51,7 +51,7 @@ After restarting, add the integration:
  
 ## Lovelace Resources
  
-TaskMate automatically registers all 13 Lovelace card resources when it loads. You do **not** need to add them manually in storage mode.
+TaskMate automatically registers all 17 Lovelace card resources when it loads. You do **not** need to add them manually in storage mode.
  
 On every restart, TaskMate will:
 - Add any missing card resources
@@ -90,7 +90,17 @@ lovelace:
       type: module
     - url: /taskmate/taskmate-parent-dashboard-card.js
       type: module
+    - url: /taskmate/taskmate-penalties-card.js
+      type: module
+    - url: /taskmate/taskmate-bonuses-card.js
+      type: module
+    - url: /taskmate/taskmate-points-display-card.js
+      type: module
+    - url: /taskmate/taskmate-calendar-card.js
+      type: module
 ```
+
+> **Note:** Three global support modules (`taskmate-localize.js`, `taskmate-config-sounds.js`, `taskmate-attr-resolver.js`) are registered automatically via `add_extra_js_url()` and do not need to be listed as Lovelace resources.
  
 ---
  
