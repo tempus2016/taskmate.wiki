@@ -16,7 +16,9 @@ The menu lists all existing rewards plus an **Add New Reward** option.
 | **Icon** |  | An MDI icon (dropdown picker) |
 | **Assigned to** |  | Which children can earn this reward. Leave empty = all children |
 | **Is Jackpot** |  | If enabled, pools points from all assigned children toward one shared reward |
-| **Pool Reward (Savings Jar)** | (v3.0+) | If enabled, children deposit points into this reward's dedicated pool rather than spending from their global balance. See below. |
+| **Quantity** |  | Limited stock count. Each approved claim decreases it by 1. When it reaches 0 the reward shows as **Sold Out**. Leave empty for unlimited. |
+| **Expiration Date** |  | ISO date after which the reward is no longer available. Expired rewards are hidden from claim buttons. Pool allocations for expired rewards are refunded automatically at midnight. Leave empty for no expiry. |
+| **Pool Reward (Savings Jar)** |  | If enabled, children deposit points into this reward's dedicated pool rather than spending from their global balance. See below. |
 
 ### Pool Reward toggle (v3.0+)
 

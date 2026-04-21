@@ -32,6 +32,8 @@ Each reward row shows:
 - **Reward name and optional description**
 - **Progress bar** — for wallet rewards: child's points / cost. For pool rewards: allocated / cost.
 - **Child badges** (if `show_child_badges: true` and not a jackpot): small chips showing which children this reward is assigned to
+- **Quantity badge** (if limited stock): shows remaining count. Displays **Sold Out** when 0.
+- **Expiry indicator** (if expiration date set): shows days remaining or **Expired**.
 - **Action area** (right): Claim button (wallet) or deposit buttons `[+1] [+5] [+10]` (pool). When a pool fills, an animated green **Redeem** button replaces the deposits.
 
 ### Spendable balance banner (Pool Mode)
