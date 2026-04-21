@@ -352,6 +352,22 @@ When using comparison operators (`≥`, `≤`, `>`, `<`), TaskMate converts stat
 
 ---
 
+## Embedded Operator Shorthand
+
+You can embed the operator directly in the **State** field instead of selecting a separate operator. This is useful for quick configuration or automations:
+
+| State field | Equivalent to |
+|-------------|---------------|
+| `>=10` | Operator: `≥`, State: `10` |
+| `<=30` | Operator: `≤`, State: `30` |
+| `>25` | Operator: `>`, State: `25` |
+| `<0` | Operator: `<`, State: `0` |
+| `!=off` | Operator: `≠`, State: `off` |
+
+When an embedded operator is detected, it **overrides** the selected operator dropdown. This means if you set Operator to `Equals` but the State field contains `>=50`, the chore will use `≥ 50`.
+
+---
+
 ## Tips & Tricks
 
 ### Tip 1: Combine with Input Booleans

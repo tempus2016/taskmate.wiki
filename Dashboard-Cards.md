@@ -4,6 +4,35 @@ All cards support a `header_color` config option — a hex colour for the card h
  
 ---
  
+## Which Cards Do I Need?
+
+For a first-time setup, you only need **three cards**:
+
+| Card | Who sees it | Purpose |
+|------|-------------|---------|
+| **Child Card** | Kids | Complete chores, hear sounds, see celebrations |
+| **Rewards Card** | Kids | Browse and claim rewards |
+| **Parent Dashboard Card** | Parents | Approve chores, manage points, see overview |
+
+Everything else is optional and can be added later as you explore:
+
+| Card | Best for |
+|------|----------|
+| Approvals Card | Dedicated approval screen (instead of the tab in Parent Dashboard) |
+| Points Card | Quick +/- point adjustments with custom amounts |
+| Penalties / Bonuses Cards | Reusable named deductions and awards |
+| Streak Card | Motivating kids with streak history and badges |
+| Leaderboard Card | Competitive households with multiple children |
+| Weekly Card | Reviewing the week's activity |
+| Points Graph Card | Tracking points trends over time |
+| Points Display Card | Wall-mounted tablet showing points |
+| Reward Progress Card | Wall-mounted tablet showing progress toward a single reward |
+| Calendar Card | Day-by-day view of chore assignments |
+| Overview Card | At-a-glance summary for parents |
+| Reorder Card | Customising chore display order per child |
+
+---
+
 ## Adding Cards
  
 1. Edit your dashboard → **+ Add Card**

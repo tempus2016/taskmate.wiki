@@ -62,10 +62,10 @@ How the child card handles chores not due today is controlled by the `due_days_m
 ---
  
 ## Assigned To
- 
-By default, chores are assigned to all children. To assign a chore to specific children, select the child names during chore creation/editing.
- 
-When assigned to specific children, only those children will see the chore on their child card.
+
+By default, chores are assigned to **all children** — including any children you add later. To assign a chore to specific children only, select the child names during chore creation/editing.
+
+When assigned to specific children, only those children will see the chore on their child card. New children added after the chore was created will **not** automatically see it unless you edit the chore to include them.
  
 ---
  
@@ -127,6 +127,8 @@ For chores using `alternating`, `random`, or `balanced` modes with **Require Ava
 The claim allowance is a grace period (in minutes) after the chore's time window ends. For example, if a chore is set to `morning` and the claim allowance is `15`, the child has 15 extra minutes past the morning window to complete it.
 
 Default: `0` (no grace period).
+
+> **Note:** This field is stored in the chore configuration but is not yet enforced by the backend. It is reserved for a future update.
 
 ---
 

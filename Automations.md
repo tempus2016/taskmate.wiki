@@ -38,6 +38,25 @@ TaskMate listens for `state_changed` events on all entities configured as a chil
 | `random` | Deterministic daily pick using `SHA256(chore_id + date)` — stable within a day, changes at midnight |
 | `balanced` | Groups all balanced-mode chores sharing the same child pool, sorts by ID, and distributes evenly via round-robin so no child gets more than one extra chore |
 
+### Calendar event format
+
+When chores are published to a calendar, the events look like this:
+
+- **Title:** `Wash Dishes — Tommy` (chore name + assigned child)
+- **Time-based chores** create timed events matching the time category:
+
+| Time category | Event window |
+|---------------|-------------|
+| `morning` | 06:00–12:00 |
+| `afternoon` | 12:00–17:00 |
+| `evening` | 17:00–21:00 |
+| `night` | 21:00–23:59 |
+| `anytime` | All-day event |
+
+- **Description** contains an internal marker (`taskmate:chore:<id>`) used for cleanup — do not edit it manually
+- Events are only published for dates not already in the calendar (idempotent)
+- When a chore is deleted or edited, old calendar events are automatically cleaned up
+
 ### Automatic reward expiry & refunds
 
 At midnight, rewards past their **expiration date** are marked expired. Pool allocations for expired rewards are **automatically refunded** to each child's spendable balance. The same refund logic runs when a reward's cost is reduced below a child's current allocation.

@@ -15,10 +15,12 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
 | [Notifications](Notifications) | Push notifications when chores need approval |
 | [Penalties](Penalties) | Named point deductions for unwanted behaviour |
+| [Settings](Settings) | All configurable settings in one place |
 | [Dashboard Cards](Dashboard-Cards) | All 17 Lovelace cards |
 | [Services](Services) | All callable services with examples |
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
-| [Automations](Automations) | Example automations and notification templates |
+| [Automations](Automations) | Internal tasks, example automations, and templates |
+| [Localization](Localization) | Supported languages and translation |
 | [Troubleshooting](Troubleshooting) | Common issues and fixes |
  
 ---
