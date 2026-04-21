@@ -1,4 +1,4 @@
-TaskMate includes 13 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 17 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -332,7 +332,103 @@ header_color: "#b7950b"
 - For single-child households: automatically shows personal bests (best streak, total chores, weekly points, total earned) instead of a ranking
  
 ---
- 
+
+## Penalties Card
+
+**Purpose:** Create, manage, and apply point penalties to children.
+
+**Default header colour:** Red `#e74c3c`
+
+```yaml
+type: custom:taskmate-penalties-card
+entity: sensor.taskmate_overview
+title: Penalties
+header_color: "#e74c3c"
+```
+
+**Behaviour:**
+- View all defined penalties with name, points, icon, and assigned children
+- Toggle **Edit Mode** to add, edit, or delete penalty definitions
+- Apply a penalty to a child with one tap — points are deducted immediately
+- Penalties appear in the Activity Card timeline
+
+See [Penalties](Penalties) for service call details and automation examples.
+
+---
+
+## Bonuses Card
+
+**Purpose:** Create, manage, and apply point bonuses to children.
+
+**Default header colour:** Green `#2e7d32`
+
+```yaml
+type: custom:taskmate-bonuses-card
+entity: sensor.taskmate_overview
+title: Bonuses
+header_color: "#2e7d32"
+```
+
+**Behaviour:**
+- View all defined bonuses with name, points, icon, and assigned children
+- Toggle **Edit Mode** to add, edit, or delete bonus definitions
+- Apply a bonus to a child with one tap — points are awarded immediately
+- Bonuses appear in the Activity Card timeline
+
+See [Bonuses](Bonuses) for service call details and use cases.
+
+---
+
+## Points Display Card
+
+**Purpose:** Visual points display with three display modes — single child, multi-child grid, or cumulative family total.
+
+**Default header colour:** Purple `#9b59b6`
+
+```yaml
+type: custom:taskmate-points-display-card
+entity: sensor.taskmate_overview
+mode: single                    # single | multi | cumulative
+child_id: a8c8376a              # required for single mode
+show_streak: true               # show streak info
+show_weekly: true               # show weekly stats
+show_rank: true                 # show rank medal in multi/cumulative modes
+header_color: "#9b59b6"
+```
+
+**Modes:**
+
+| Mode | Description |
+|------|-------------|
+| `single` | Large display for one child — shows avatar, points balance, streak, and weekly stats |
+| `multi` | Grid of all children with points and optional rank medals |
+| `cumulative` | Family total — combined points across all children |
+
+---
+
+## Calendar Card
+
+**Purpose:** Calendar view showing chore assignments and completions across days. Navigate with Prev/Next/Today buttons.
+
+**Default header colour:** Blue `#3498db`
+
+```yaml
+type: custom:taskmate-calendar-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a              # optional — filter to one child
+title: Task Calendar
+header_color: "#3498db"
+```
+
+**Behaviour:**
+- Shows a day-by-day view of chore assignments based on scheduling rules
+- Colour-codes chores by completion state (done / pending / not yet)
+- Respects all schedule modes: specific days, recurring, and one-shot
+- Handles assignment modes (alternating/random/balanced) — only shows the assigned child for that day
+- Navigate between days with Prev / Next / Today buttons
+
+---
+
 ## Completion Sounds
  
 The child card plays a sound when a chore is ticked off. All synth sounds use the Web Audio API — no external files needed.

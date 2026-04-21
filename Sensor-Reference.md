@@ -1,25 +1,29 @@
 TaskMate creates the following entities in Home Assistant.
- 
+
+> **Architecture note:** The overview sensor's attributes have been split across companion sensors (`sensor.taskmate_chores`, `sensor.taskmate_rewards`, etc.) to stay under the 16KB recorder limit. Cards use the `__taskmate_attrs` helper to transparently merge data from all sensors.
+
 ---
- 
+
 ## sensor.taskmate_overview
- 
-The main data sensor. All 13 Lovelace cards read from this entity.
- 
+
+The main overview sensor. Carries scalar stats and the compact per-child summary.
+
 | Property | Value |
 |----------|-------|
 | State | Number of children |
-| State class | `measurement` |
-| Icon | `mdi:home-heart` |
- 
+| Icon | `mdi:clipboard-check-multiple` |
+
 ### Top-Level Attributes
- 
+
 | Attribute | Type | Description |
 |-----------|------|-------------|
 | `total_children` | int | Number of children |
-| `total_points` | int | Sum of all children's current points |
+| `total_chores` | int | Number of defined chores |
+| `total_rewards` | int | Number of defined rewards |
+| `total_points_available` | int | Sum of all children's current points |
 | `total_chores_completed` | int | Sum of all-time chore completions across all children |
-| `pending_approvals` | int | Total pending items (chore completions + reward claims) |
+| `total_completions_all_time` | int | Lifetime chore completion records |
+| `total_pending_completions` | int | Chore completions awaiting approval |
 | `points_name` | string | Currency name (e.g. "Stars") |
 | `points_icon` | string | Currency MDI icon (e.g. "mdi:star") |
 | `today_day_of_week` | string | Current day in HA timezone (e.g. "monday") |
@@ -39,7 +43,11 @@ Each entry in the `children` array:
 | `id` | string | Child's unique ID |
 | `name` | string | Child's display name |
 | `avatar` | string | MDI icon |
-| `points` | int | Current spendable points balance |
+| `points` | int | Current gross points balance (after pool deposits deducted) |
+| `pending_points` | int | Points held by pending chore approvals |
+| `committed_points` | int | Points reserved by pending reward claims |
+| `spendable_balance` | int | `points − committed_points` — what the child can spend or deposit now |
+| `allocated_points` | int | Total points deposited across all reward pools |
 | `total_points_earned` | int | All-time points earned |
 | `total_chores_completed` | int | All-time completions |
 | `current_streak` | int | Current consecutive day streak |
@@ -52,9 +60,11 @@ Each entry in the `children` array:
 | `streak_milestones_achieved` | list | Milestone day counts already awarded this streak |
 | `awarded_perfect_weeks` | list | Monday ISO dates of awarded perfect weeks |
  
+> **Note:** The following arrays (`chores`, `rewards`, `todays_completions`, `recent_completions`, `recent_transactions`, `pending_completions`, `pending_reward_claims`) are served by companion sensors (see below). Cards merge them transparently via the `__taskmate_attrs` helper.
+
 ### `chores` Array
- 
-Each entry in the `chores` array:
+
+Each entry in the `chores` array (from `sensor.taskmate_chores`):
  
 | Field | Type | Description |
 |-------|------|-------------|
@@ -67,7 +77,9 @@ Each entry in the `chores` array:
 | `assigned_to` | list | List of child IDs (empty = all children) |
 | `completion_sound` | string | Sound name |
 | `due_days` | list | Scheduled days (empty = any day) |
-| `requires_approval` | bool | Whether parent approval is needed |
+| `requires_approval` | bool | Whether parent approval is needed (omitted when `true` — default) |
+| `assignment_mode` | string | `everyone` / `alternating` / `random` / `balanced` |
+| `assignment_current_child_id` | string | Child ID assigned today (for alternating/random/balanced modes; omitted when empty) |
 | `enabled` | bool | Whether the chore is active (`false` for soft-disabled one-shot chores) |
 | `disabled_for` | list | Child IDs for whom this chore is individually disabled |
 | `created_date` | string | ISO date for one-shot chore expiry (e.g. `"2026-04-16"`) |
@@ -86,8 +98,16 @@ Each entry in the `rewards` array:
 | `icon` | string | MDI icon |
 | `assigned_to` | list | Child IDs (empty = all children) |
 | `is_jackpot` | bool | Whether this is a pooled jackpot reward |
-| `calculated_costs` | dict | Per-child dynamic cost {child_id: cost} |
-| `child_daily_points` | dict | Per-child expected daily points (jackpot meters) |
+| `pool_enabled` | bool | Whether this reward uses savings-jar (pool) semantics |
+| `calculated_costs` | dict | Per-child cost `{child_id: cost}` |
+| `pool_allocations` | dict | Per-child pool deposits `{child_id: points}` |
+| `jackpot_pool_total` | int\|null | Combined pool total for jackpot rewards; `null` otherwise |
+| `quantity` | int\|null | Remaining stock (null = unlimited) |
+| `expires_at` | string\|null | ISO date expiry deadline (null = never) |
+| `is_sold_out` | bool | `true` when quantity has reached 0 |
+| `is_expired` | bool | `true` when past the expiry date |
+| `is_available` | bool | `true` when not sold out and not expired |
+| `days_until_expiry` | int\|null | Days remaining until expiry (null if no expiry set) |
  
 ### `todays_completions` Array
  
@@ -105,8 +125,8 @@ Completions from today (both approved and pending):
 | `completed_at` | string | ISO datetime |
  
 ### `recent_completions` Array
- 
-Up to 200 most recent completions across all time.
+
+Up to 35 most recent completions across all time (capped to stay under the 16KB recorder limit).
  
 Same fields as `todays_completions`.
  
@@ -140,8 +160,8 @@ Unapproved reward claims waiting for parent action:
 | `claimed_at` | string | ISO datetime |
  
 ### `recent_transactions` Array
- 
-Up to 200 most recent points transactions (manual add/remove + bonus events):
+
+Up to 20 most recent points transactions and reward claim events:
  
 | Field | Type | Description |
 |-------|------|-------------|
@@ -200,7 +220,130 @@ Numeric count of total pending items.
 | `claimed_at` | ISO datetime |
  
 ---
- 
+
+## sensor.taskmate_chores
+
+Chore definitions and today's completions.
+
+| Property | Value |
+|----------|-------|
+| State | Number of defined chores |
+| Icon | `mdi:format-list-checks` |
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `chores` | list | Full chore definitions (see `chores` array above) |
+| `todays_completions` | list | Completions logged today (see `todays_completions` array above) |
+
+---
+
+## sensor.taskmate_chore_availability
+
+Per-chore per-child availability matrix. Split from the chores sensor to keep payloads compact.
+
+| Property | Value |
+|----------|-------|
+| State | Count of available chore/child combinations |
+| Icon | `mdi:calendar-check` |
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `chore_availability` | dict | `{chore_id: {child_id: bool}}` — whether each chore is available for each child today |
+
+---
+
+## sensor.taskmate_rewards
+
+Rewards catalogue, pending claims, and pool allocations.
+
+| Property | Value |
+|----------|-------|
+| State | Number of defined rewards |
+| Icon | `mdi:gift-outline` |
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `rewards` | list | Full reward definitions (see `rewards` array above) |
+| `pending_reward_claims` | list | Pending reward claims (see `pending_reward_claims` array above) |
+| `pool_allocations` | list | Raw pool allocation records |
+
+---
+
+## sensor.taskmate_activity
+
+Recent completion and transaction history.
+
+| Property | Value |
+|----------|-------|
+| State | Total number of all-time completions |
+| Icon | `mdi:history` |
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `recent_completions` | list | Up to 35 most recent completions (see `recent_completions` array above) |
+| `recent_transactions` | list | Up to 20 most recent point adjustments and reward events (see `recent_transactions` array above) |
+
+---
+
+## sensor.taskmate_incentives
+
+Penalties and bonuses catalogue.
+
+| Property | Value |
+|----------|-------|
+| State | Total number of penalties + bonuses |
+| Icon | `mdi:scale-balance` |
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `penalties` | list | Penalty definitions — each has `id`, `name`, `points`, `description`, `icon`, `assigned_to` |
+| `bonuses` | list | Bonus definitions — each has `id`, `name`, `points`, `description`, `icon`, `assigned_to` |
+
+---
+
+## Per-Child Sensors
+
+Each child gets two sensors:
+
+**`sensor.{child_name}_points`** — State: current gross points balance. State class: `total`.
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `child_id` | string | Child ID |
+| `child_name` | string | Display name |
+| `avatar` | string | MDI icon |
+| `total_points_earned` | int | Lifetime points earned |
+| `total_chores_completed` | int | Lifetime completions |
+| `current_streak` | int | Current consecutive day streak |
+| `best_streak` | int | Best streak ever |
+
+**`sensor.{child_name}_stats`** — State: total chores completed. State class: `total`.
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `child_id` | string | Child ID |
+| `child_name` | string | Display name |
+| `avatar` | string | MDI icon |
+| `points` | int | Current points balance |
+| `total_points_earned` | int | Lifetime points earned |
+| `total_chores_completed` | int | Lifetime completions |
+| `current_streak` | int | Current streak |
+| `best_streak` | int | Best streak |
+| `assigned_chores` | list | Chores assigned to this child today (each has `id`, `name`, `points`, `time_category`) |
+| `chore_order` | list | Custom chore display order |
+
+---
+
 ## binary_sensor.taskmate_has_pending_approvals
  
 Simple on/off sensor for use in automations and notifications.

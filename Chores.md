@@ -20,6 +20,10 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Requires Approval** | `true` | If on, completion is pending until a parent approves it |
 | **Daily Limit** | `1` | How many times per day this chore can be completed |
 | **Completion Sound** | `coin` | Sound played when ticked off on the child card |
+| **Claim Allowance** | `0` min | Grace period (in minutes) after the time window ends during which the chore can still be completed |
+| **Assignment Mode** | `everyone` | How the chore is distributed among assigned children — see [Assignment Modes](#assignment-modes) below |
+| **Require Availability** | `false` | Skip children whose availability entity indicates they are unavailable |
+| **Calendar Entities** | none | HA calendar entities to publish this chore's assignments to — see [Calendar Integration](#calendar-integration) below |
  
 ---
  
@@ -88,22 +92,47 @@ Controls how many times a chore can be completed in a single day. Useful for:
 - Preventing accidental double-completions
  
 The child card shows `(0/5)` style progress when `daily_limit > 1`.
- 
+
 ---
- 
-## Completion % Per Month
- 
-| Value | Meaning |
-|-------|---------|
-| `100` | Expected every day (daily chore) |
-| `50` | Expected every other day |
-| `25` | Expected about weekly |
-| `14` | Expected roughly twice a month |
- 
-Set this accurately for rewards to take the expected number of days to reach.
- 
+
+## Assignment Modes
+
+Controls how a chore is distributed when assigned to multiple children.
+
+| Mode | Behaviour |
+|------|-----------|
+| `everyone` | All assigned children see the chore every day (default) |
+| `alternating` | Round-robin through assigned children, one child per day. Uses the rotation anchor date to determine whose turn it is. |
+| `random` | Deterministic per-day random pick from the assigned pool. Stable within a day — refreshing won't change the pick. Each chore rolls independently. |
+| `balanced` | Splits today's balanced-mode chores evenly across the pool so no single child gets swamped. |
+
+For `alternating` and `random` modes, an **Assignment Rotation Anchor** date is used as the starting reference point for the rotation/randomisation algorithm.
+
+> **Note:** When a child's availability entity is unavailable and **Require Availability** is on, they are skipped in the rotation.
+
 ---
- 
+
+## Claim Allowance
+
+The claim allowance is a grace period (in minutes) after the chore's time window ends. For example, if a chore is set to `morning` and the claim allowance is `15`, the child has 15 extra minutes past the morning window to complete it.
+
+Default: `0` (no grace period).
+
+---
+
+## Calendar Integration
+
+Chores can be published to one or more Home Assistant calendar entities. When configured:
+
+- All-day events are created for each assigned child on their scheduled days
+- Events are projected ahead by the configured number of days (default: **14 days**, configurable 1–90 in Settings)
+- Calendar entries are idempotent — duplicates are prevented automatically
+- Old entries are cleaned up before each projection
+
+To configure: select one or more calendar entities in the chore's **Calendar Entities** field. Set the projection horizon in **Settings → Calendar Projection Days**.
+
+---
+
 ## Completion Sound
  
 Each chore can have its own sound that plays when it's ticked off on the child card. This overrides the card's `default_sound` setting.

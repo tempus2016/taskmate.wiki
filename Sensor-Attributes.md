@@ -26,8 +26,9 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `todays_completions` | list | Chore completions logged today |
 | `pending_reward_claims` | list | Reward claims awaiting approval |
 | `pool_allocations` | list | (v3.0+) Raw `PoolAllocation` records |
-| `recent_completions` | list | Recent chore completion events |
-| Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus`, etc. |
+| Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus` |
+
+> **Note:** Heavy lists (`chores`, `rewards`, `todays_completions`, `recent_completions`, `recent_transactions`, `pending_reward_claims`, `pool_allocations`) have been moved to companion sensors (`sensor.taskmate_chores`, `sensor.taskmate_rewards`, `sensor.taskmate_activity`). Cards merge them transparently via the `__taskmate_attrs` helper. See [Sensor Reference](Sensor-Reference) for full details.
 
 ### `children[]` entries
 
@@ -66,6 +67,12 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `calculated_costs` | `{child_id: int}` | Per-child cost (currently static; all equal `cost`) |
 | `pool_allocations` | `{child_id: int}` | (v3.0+) Points each assigned child has deposited |
 | `jackpot_pool_total` | int \| null | (v3.0+) Combined pool for jackpot rewards; `null` otherwise |
+| `quantity` | int \| null | Remaining stock (`null` = unlimited) |
+| `expires_at` | string \| null | ISO date expiry deadline (`null` = never) |
+| `is_sold_out` | bool | `true` when quantity has reached 0 |
+| `is_expired` | bool | `true` when past the expiry date |
+| `is_available` | bool | `true` when not sold out and not expired |
+| `days_until_expiry` | int \| null | Days remaining until expiry (`null` if no expiry set) |
 
 ### `chores[]` entries
 
@@ -78,7 +85,8 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `time_category` | string | `morning` / `afternoon` / `evening` / `night` / `anytime` |
 | `daily_limit` | int | Max completions per child per day |
 | `completion_sound` | string | Sound identifier |
-| `schedule_mode` | string | `specific_days` or `recurring` |
+| `schedule_mode` | string | `specific_days`, `recurring`, or `one_shot` |
+| `assignment_mode` | string | `everyone` / `alternating` / `random` / `balanced` |
 | `due_days` | list[string] | Used in `specific_days` mode |
 | `recurrence` / `recurrence_day` / `recurrence_start` | — | Used in `recurring` mode |
 | `first_occurrence_mode` | string | `available_immediately` / `wait_for_first_occurrence` |
@@ -113,8 +121,22 @@ Attributes include `pending_chore_completions`, `pending_reward_claims`, `chore_
 
 Each child gets two sensors created at onboarding:
 
-- **`sensor.<child_name>_points`** — state is current gross balance; attributes include streak info
-- **`sensor.<child_name>_stats`** — state is total chores completed; attributes include lifetime stats
+- **`sensor.<child_name>_points`** — state is current gross balance; attributes include `child_id`, `child_name`, `avatar`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`
+- **`sensor.<child_name>_stats`** — state is total chores completed; attributes include `child_id`, `child_name`, `avatar`, `points`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`, `assigned_chores` (list of today's assigned chores), `chore_order`
+
+## Companion sensors
+
+The overview sensor's heavy data has been split across companion sensors to stay under the 16KB recorder limit:
+
+| Sensor | State | Key attributes |
+|--------|-------|----------------|
+| `sensor.taskmate_chores` | Chore count | `chores`, `todays_completions` |
+| `sensor.taskmate_chore_availability` | Available chore/child pairs | `chore_availability` (matrix `{chore_id: {child_id: bool}}`) |
+| `sensor.taskmate_rewards` | Reward count | `rewards`, `pending_reward_claims`, `pool_allocations` |
+| `sensor.taskmate_activity` | All-time completion count | `recent_completions` (max 35), `recent_transactions` (max 20) |
+| `sensor.taskmate_incentives` | Penalty + bonus count | `penalties`, `bonuses` |
+
+See [Sensor Reference](Sensor-Reference) for full attribute details.
 
 ## Related
 

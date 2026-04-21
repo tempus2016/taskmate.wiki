@@ -18,7 +18,7 @@ Your normal Home Assistant backups include the `.storage/` directory, which is w
 - **Recurring**: rolling window — show again every 2 days / weekly / every 2 weeks / monthly / every 3 months / every 6 months after the last completion.
 
 ### Can I create a chore that only shows once?
-Yes — use **one-shot** chores (added in v2.4.1). A one-shot chore is available the day it's created and automatically expires at midnight. Each assigned child has their own chance to complete it.
+Yes — use **one-shot** chores. A one-shot chore is available the day it's created and automatically expires at midnight. Each assigned child has their own chance to complete it.
 
 ### Can chores be conditional on a sensor?
 Yes. Set `visibility_entity`, `visibility_state`, and `visibility_operator` on a chore. For example: show *"Feed the cat"* only when `binary_sensor.cat_food_bowl` is `off`.
@@ -34,7 +34,7 @@ Yes — this is the main use case for the per-reward `pool_enabled` toggle. Shor
 ### What happens when I delete a reward?
 Any pending claims for it are removed, any pool allocations are cleared (points are not refunded to children), and the reward disappears from every rewards card.
 
-## Pool Mode (v3.0+)
+## Pool Mode
 
 ### Do I have to use Pool Mode?
 No. It's entirely opt-in — both per-reward (admin toggle) and per-card (`enable_pool_mode: true`). Existing v2.x installs continue to work unchanged.
@@ -53,6 +53,18 @@ Each assigned child has their own deposit buttons on their own card. The combine
 
 ### The deposit button says "Select a child to deposit" — why?
 The card has no `child_id` set, so TaskMate doesn't know which child is making the deposit. Either set `child_id:` in the card YAML, or use one card per child.
+
+### What are assignment modes?
+Assignment modes control how a chore is distributed among assigned children. `everyone` (default) shows it to all children. `alternating` rotates one child per day. `random` picks a random child each day. `balanced` distributes today's chores evenly so no one child gets overloaded.
+
+### Can I publish chores to a calendar?
+Yes. On each chore, select one or more HA calendar entities in the **Calendar Entities** field. TaskMate creates all-day events for each assigned child, projected ahead by the configured number of days (default 14, up to 90). Configure the projection horizon in Settings.
+
+### What is the claim allowance?
+A grace period (in minutes) after a chore's time window ends during which the child can still complete it. Default: 0 (no grace). Set it on a per-chore basis.
+
+### What is the availability entity on a child?
+An optional HA entity (e.g. `binary_sensor` or `input_boolean`) that indicates whether a child is available. When the entity is `off`/`unavailable`, chores with **Require Availability** enabled will skip that child in assignment rotation.
 
 ## Streaks & bonuses
 

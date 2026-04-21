@@ -10,6 +10,7 @@ Access via **Settings → Integrations → TaskMate → Configure → Manage Chi
 |-------|-------------|
 | **Name** | Display name shown on all cards |
 | **Avatar** | MDI icon shown in the card header |
+| **Availability Entity** | Optional HA entity (e.g. a `binary_sensor` or `input_boolean`). When the entity's state is `off` / `unavailable`, the child is treated as unavailable — chores with **Require Availability** enabled will skip them in rotation. |
  
 ---
  
@@ -40,6 +41,7 @@ Each child stores the following data internally:
 | `id` | Unique 8-character ID (auto-generated) |
 | `name` | Display name |
 | `avatar` | MDI icon string |
+| `availability_entity` | Optional HA entity ID for availability tracking |
 | `points` | Current available points balance |
 | `total_points_earned` | All-time points earned (never decreases) |
 | `total_chores_completed` | All-time chore completion count |
