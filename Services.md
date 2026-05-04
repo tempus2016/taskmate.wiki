@@ -39,6 +39,108 @@ Create a chore dynamically (for automations).
 | `one_shot` |  | Single-day auto-expiring chore (boolean) |
 | `requires_approval` |  | Parent approval required (boolean, default true) |
 
+### `taskmate.skip_chore`
+Skip today's assigned child in a rotation-mode chore and reassign to the next child in the pool.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the chore |
+
+Only works for non-`everyone` assignment modes with a pool of 2+ children. The skip is ephemeral — applies only today and resets at midnight. Maximum skips per day = pool size − 1. Sticky group followers cannot be skipped individually.
+
+### `taskmate.set_chore_manual_start`
+Override the rotation to start with a specific child.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the chore |
+| `child_id` | ✅ | ID of the child to assign |
+
+For `alternating` mode: reorders the rotation so the chosen child is first and resets the anchor to today. For `random`/`balanced` modes: overrides today's cached assignment only — the deterministic algorithm resumes tomorrow. Clears any active skip state.
+
+### `taskmate.complete_bonus_subtask`
+Complete a bonus subtask within a parent chore.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the parent chore |
+| `bonus_subtask_id` | ✅ | ID of the bonus subtask |
+| `child_id` | ✅ | ID of the child |
+
+The parent chore must already be completed by the same child today. The subtask cannot already be completed by that child today. See [Bonus Subtasks](Bonus-Subtasks).
+
+## Timed task services
+
+### `taskmate.start_timed_task`
+Start or resume a timed task timer.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the timed chore |
+| `child_id` | ✅ | ID of the child |
+
+Starts a new session or resumes a paused one. Checks the daily cap before starting.
+
+### `taskmate.pause_timed_task`
+Pause a running timed task timer.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the timed chore |
+| `child_id` | ✅ | ID of the child |
+
+Closes the current time segment and marks the session as paused. Resume with `start_timed_task`.
+
+### `taskmate.stop_timed_task`
+Stop a timed task and submit for approval.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the timed chore |
+| `child_id` | ✅ | ID of the child |
+
+Creates a completion record. Points are calculated as `floor(total_seconds / (rate_minutes × 60)) × rate_points`, clamped to the daily cap if set. See [Timed Tasks](Timed-Tasks).
+
+## Task group services
+
+### `taskmate.add_task_group`
+Create a task group to coordinate rotation-mode chore assignments.
+
+| Field | Required | Default | Description |
+| --- | --- | --- | --- |
+| `name` | ✅ | — | Group display name |
+| `policy` | ✅ | `sticky` | `sticky` (same child) or `spread` (different children) |
+| `chore_ids` |  | `[]` | Ordered list of chore IDs |
+
+```yaml
+service: taskmate.add_task_group
+data:
+  name: "Dinner Duties"
+  policy: sticky
+  chore_ids:
+    - abc12345
+    - def67890
+```
+
+### `taskmate.update_task_group`
+Update an existing task group. Only supplied fields are changed.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `group_id` | ✅ | ID of the group to update |
+| `name` |  | New name |
+| `policy` |  | New policy |
+| `chore_ids` |  | New ordered chore list |
+
+### `taskmate.remove_task_group`
+Delete a task group. Chores revert to independent rotation.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `group_id` | ✅ | ID of the group to remove |
+
+See [Task Groups](Task-Groups) for full details on sticky and spread policies.
+
 ## Reward services
 
 ### `taskmate.claim_reward`
@@ -246,6 +348,7 @@ Several services trigger additional actions beyond their primary purpose:
 ### `apply_penalty` / `apply_bonus`
 - Creates a `PointsTransaction` record logged to the activity feed
 - Penalty applications show with a red shield icon in the Activity Card
+- Updates the child's `career_score` (`total_points_earned − total_penalties_received`)
 
 ### `allocate_points_to_pool`
 - Immediately deducts points from the child's spendable balance

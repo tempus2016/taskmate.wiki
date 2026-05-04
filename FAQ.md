@@ -64,7 +64,42 @@ Yes. On each chore, select one or more HA calendar entities in the **Calendar En
 A grace period (in minutes) after a chore's time window ends during which the child can still complete it. Default: 0 (no grace). Set it on a per-chore basis.
 
 ### What is the availability entity on a child?
-An optional HA entity (e.g. `binary_sensor` or `input_boolean`) that indicates whether a child is available. When the entity is `off`/`unavailable`, chores with **Require Availability** enabled will skip that child in assignment rotation.
+An optional HA entity (e.g. `binary_sensor` or `input_boolean`) that indicates whether a child is available. When the entity is not in a recognised "available" state, chores with **Require Availability** enabled will skip that child in assignment rotation. You can also set **Availability Inverted** to flip the logic, and add an **Unavailability Entity** as a second busy signal.
+
+## Timed tasks
+
+### What are timed tasks?
+Chores where points are earned based on duration rather than a tick-off. Children start, pause, and stop a timer. Points are calculated as `floor(total_seconds / (rate_minutes × 60)) × rate_points`. See [Timed Tasks](Timed-Tasks).
+
+### Can I set a daily limit on timed tasks?
+Yes — use the **Daily Cap (minutes)** setting on the chore. When the cap is reached, the timer cannot be started again until the next day. Set to `0` for unlimited.
+
+### What happens if a child forgets to stop the timer?
+Stale sessions from previous days are automatically stopped and submitted at midnight. A completion record is created with the elapsed time up to that point.
+
+## Task groups
+
+### What are task groups?
+Task groups coordinate how rotation-mode chores are assigned together. A **sticky** group assigns all its chores to the same child. A **spread** group assigns each chore to a different child. See [Task Groups](Task-Groups).
+
+### Do task groups work with "everyone" mode?
+No — groups only affect chores using `alternating`, `random`, or `balanced` assignment modes. Chores in `everyone` mode are shown to all children regardless of groups.
+
+## Bonus subtasks
+
+### What are bonus subtasks?
+Optional extra-credit tasks embedded within a parent chore. They unlock after the parent chore is completed and award additional points. See [Bonus Subtasks](Bonus-Subtasks).
+
+### Do bonus subtasks count toward streaks?
+No — only the parent chore completion affects streak tracking.
+
+## Admin panel
+
+### Where is the admin panel?
+It's in the HA sidebar under **TaskMate**. It opens at `/taskmate-admin` and requires an admin HA user. See [Admin Panel](Admin-Panel).
+
+### What's the difference between the admin panel and the config flow?
+Both modify the same data. The admin panel is more convenient for day-to-day management and has some features not available in the config flow (task groups, time-of-day boundaries, approvals).
 
 ## Streaks & bonuses
 
@@ -95,6 +130,9 @@ Hard-refresh your Lovelace dashboard with `Ctrl/Cmd + Shift + R`. Home Assistant
 
 ### Pool allocations aren't deducting from the child's balance
 This was a bug in v3.0.0-beta1 — upgrade to v3.0.0 (stable) or later. An automatic migration adjusts existing allocations on first load.
+
+### What is career score?
+A long-term performance metric: `total_points_earned − total_penalties_received`. It's tracked per child and snapshotted daily for historical trends.
 
 ## Related
 

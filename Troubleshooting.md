@@ -175,6 +175,54 @@ Restart HA and check **Settings → System → Logs** for detailed output from t
  
 ---
  
+## Timed Task Timer Not Starting
+
+**Checklist:**
+1. The chore must have `task_type` set to `timed` — edit the chore and verify
+2. If a daily cap is set, check whether the child has already reached it today
+3. Check for an existing stale session — if one exists from a previous day, it should be auto-cleaned at midnight
+4. Verify the chore is assigned to the child and available today
+
+---
+
+## Timed Task Points Seem Wrong
+
+Points are calculated as `floor(total_seconds / (rate_minutes × 60)) × rate_points`. Partial windows are dropped, not rounded.
+
+**Example:** 23 minutes at 10 pts / 5 min = `floor(23/5) × 10 = 40 points` (not 46).
+
+If the daily cap is set, the duration is clamped before calculation.
+
+---
+
+## Task Group Not Coordinating Assignments
+
+**Checklist:**
+1. Task groups only work with rotation modes (`alternating`, `random`, `balanced`) — chores in `everyone` mode are unaffected
+2. For sticky groups, the first chore in `chore_ids` is the leader — check the order
+3. If the leader's assigned child is not in a follower's pool, the follower falls back to independent rotation
+4. Verify the group exists — check `sensor.taskmate_incentives` → `task_groups`
+
+---
+
+## Bonus Subtask Not Appearing
+
+**Checklist:**
+1. The parent chore must be completed by the same child today before subtasks unlock
+2. Verify the chore has bonus subtasks configured — check `sensor.taskmate_chores` → find the chore → `bonus_subtasks`
+3. Each subtask can only be completed once per child per day
+
+---
+
+## Admin Panel Not Showing in Sidebar
+
+**Checklist:**
+1. The panel requires an **admin** HA user — non-admin users will not see it
+2. Try restarting Home Assistant — the panel is registered on integration setup
+3. Check logs for errors related to `panel_custom` or `taskmate-panel`
+
+---
+
 ## Reporting a Bug
  
 If you've confirmed it's a TaskMate bug, open an issue at:

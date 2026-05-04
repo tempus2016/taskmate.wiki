@@ -12,9 +12,12 @@ TaskMate runs several automatic tasks on a schedule. These are **not** HA automa
 |------|-------------|
 | **Streak check** | Updates each child's streak. In `reset` mode: missed days reset the streak to 0. In `pause` mode: missed days freeze the streak until the next completion. |
 | **One-shot chore expiry** | Disables any one-shot chores created on the previous day. |
-| **Assignment rotation** | Recomputes `assignment_current_child_id` for chores using `alternating`, `random`, or `balanced` modes. |
-| **Calendar publishing** | Publishes chore assignment events to configured HA calendar entities, projected ahead by the configured number of days. |
+| **Assignment rotation** | Recomputes `assignment_current_child_id` for chores using `alternating`, `random`, or `balanced` modes. Task group policies (sticky/spread) are applied after raw picks. |
+| **Calendar publishing** | Publishes chore assignment events to configured HA calendar entities, projected ahead by the configured number of days. Uses configurable time-of-day boundaries (v3.6.0+). |
 | **Perfect week check** | Runs on **Mondays only**. Awards the perfect week bonus to any child who completed at least one chore every day the previous week (Mon–Sun). |
+| **Stale timed session cleanup** | Stops any timed task sessions left running from previous days. Creates completion records with elapsed time up to midnight. |
+| **Career score snapshot** | Saves each child's career score for historical tracking. Prunes snapshots older than 90 days. |
+| **Skip state reset** | Clears ephemeral skip data (`skip_date`, `skip_count`) from the previous day. |
 
 ### History pruning (00:01:00)
 
@@ -38,6 +41,13 @@ TaskMate listens for `state_changed` events on all entities configured as a chil
 | `random` | Deterministic daily pick using `SHA256(chore_id + date)` — stable within a day, changes at midnight |
 | `balanced` | Groups all balanced-mode chores sharing the same child pool, sorts by ID, and distributes evenly via round-robin so no child gets more than one extra chore |
 
+### Task group assignment
+
+After raw per-chore rotation picks are calculated:
+
+1. **Sticky groups:** The first chore (leader) keeps its pick. All followers are forced onto the leader's child, provided that child is in their pool. If not, followers fall back to their own pick.
+2. **Spread groups:** Each chore is assigned a different child. The algorithm walks forward from each chore's raw pick to find an unused child, wrapping if more chores than children.
+
 ### Calendar event format
 
 When chores are published to a calendar, the events look like this:
@@ -60,6 +70,10 @@ When chores are published to a calendar, the events look like this:
 ### Automatic reward expiry & refunds
 
 At midnight, rewards past their **expiration date** are marked expired. Pool allocations for expired rewards are **automatically refunded** to each child's spendable balance. The same refund logic runs when a reward's cost is reduced below a child's current allocation.
+
+### Timed task auto-stop
+
+Stale timed sessions (sessions from a previous day still in `running` or `paused` state) are automatically stopped at midnight. A completion record is created using the elapsed time accumulated up to that point. This prevents children from accidentally leaving timers running overnight.
 
 ---
 

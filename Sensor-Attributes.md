@@ -51,6 +51,8 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `streak_milestones_achieved` | list[int] | Streak milestones unlocked |
 | `awarded_perfect_weeks` | list[string] | ISO Monday dates of perfect weeks |
 | `chore_order` | list[string] | Custom ordering of chore IDs |
+| `career_score` | int | Long-term performance metric (`total_points_earned − total_penalties_received`) |
+| `total_penalties_received` | int | Lifetime count of penalties applied |
 
 ### `rewards[]` entries
 
@@ -96,6 +98,14 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `created_date` | string | ISO date for one-shot chore expiry |
 | `last_completed_at` | `{child_id: iso}` | Most recent completion per child |
 | `is_available` | `{child_id: bool}` | Whether chore shows for each child today |
+| `task_type` | string | `standard` or `timed` |
+| `timed_rate_points` | int | Points per rate window (timed chores) |
+| `timed_rate_minutes` | int | Rate window in minutes (timed chores) |
+| `timed_max_daily_minutes` | int | Daily cap in minutes; 0 = unlimited (timed chores) |
+| `bonus_subtasks` | list[dict] | Embedded subtasks — each has `id`, `name`, `points`, `description` |
+| `require_availability` | bool | Skip unavailable children in rotation |
+| `manual_start_child_id` | string | Forced rotation start child ID (if set) |
+| `publish_calendar_entities` | list[string] | HA calendar entity IDs for publishing |
 
 ### `pending_reward_claims[]` entries
 
@@ -134,7 +144,7 @@ The overview sensor's heavy data has been split across companion sensors to stay
 | `sensor.taskmate_chore_availability` | Available chore/child pairs | `chore_availability` (matrix `{chore_id: {child_id: bool}}`) |
 | `sensor.taskmate_rewards` | Reward count | `rewards`, `pending_reward_claims`, `pool_allocations` |
 | `sensor.taskmate_activity` | All-time completion count | `recent_completions` (max 35), `recent_transactions` (max 20) |
-| `sensor.taskmate_incentives` | Penalty + bonus count | `penalties`, `bonuses` |
+| `sensor.taskmate_incentives` | Penalty + bonus count | `penalties`, `bonuses`, `task_groups` |
 
 See [Sensor Reference](Sensor-Reference) for full attribute details.
 

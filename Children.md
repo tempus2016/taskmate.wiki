@@ -10,7 +10,9 @@ Access via **Settings → Integrations → TaskMate → Configure → Manage Chi
 |-------|-------------|
 | **Name** | Display name shown on all cards |
 | **Avatar** | MDI icon shown in the card header |
-| **Availability Entity** | Optional HA entity (e.g. a `binary_sensor` or `input_boolean`). When the entity's state is `off` / `unavailable`, the child is treated as unavailable — chores with **Require Availability** enabled will skip them in rotation. |
+| **Availability Entity** | Optional HA entity (e.g. a `binary_sensor` or `input_boolean`). When the entity's state is not in the recognised "available" set, the child is treated as unavailable — chores with **Require Availability** enabled will skip them in rotation. |
+| **Availability Inverted** | Flips the availability logic — when enabled, recognised "available" states (`on`, `home`, `available`, `present`, `true`) mean the child is **unavailable** instead. Useful for entities like `binary_sensor.child_at_school` where `on` means the child is away. |
+| **Unavailability Entity** | Optional second HA entity for a busy/away state (e.g. a school calendar sensor). When this entity's state is in the "available" set, the child is treated as **busy**. Combined logic: `final_available = availability_ok AND NOT busy`. |
  
 ---
  
@@ -42,6 +44,8 @@ Each child stores the following data internally:
 | `name` | Display name |
 | `avatar` | MDI icon string |
 | `availability_entity` | Optional HA entity ID for availability tracking |
+| `availability_inverted` | Whether availability logic is flipped |
+| `unavailability_entity` | Optional second HA entity for busy state |
 | `points` | Current available points balance |
 | `total_points_earned` | All-time points earned (never decreases) |
 | `total_chores_completed` | All-time chore completion count |
@@ -52,6 +56,8 @@ Each child stores the following data internally:
 | `chore_order` | Custom chore display order for the child |
 | `streak_milestones_achieved` | List of milestone day counts already rewarded |
 | `awarded_perfect_weeks` | List of Monday dates for awarded perfect weeks |
+| `career_score` | Long-term performance metric (`total_points_earned − total_penalties_received`) |
+| `total_penalties_received` | Lifetime count of penalties applied |
  
 ---
  

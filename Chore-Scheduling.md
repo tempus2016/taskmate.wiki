@@ -198,3 +198,32 @@ Each chore in `sensor.taskmate_overview` → `chores` exposes:
 | `last_completed_at` | `{ child_id: ISO datetime }` — most recent completion per child |
 
 The `is_available` attribute is pre-calculated by the backend so cards don't need to implement window logic themselves. For one-shot chores, `is_available` accounts for `enabled`, `disabled_for`, and `created_date`.
+
+---
+
+## Configurable Time-of-Day Boundaries
+
+> **Available in:** v3.6.0+
+
+The time windows for morning, afternoon, evening, and night are configurable via the admin panel under **Settings**. These boundaries affect calendar event windows when chores are published to HA calendar entities.
+
+### Defaults
+
+| Category | Start | End |
+|----------|-------|-----|
+| Morning | 06:00 | 12:00 |
+| Afternoon | 12:00 | 17:00 |
+| Evening | 17:00 | 21:00 |
+| Night | 21:00 | 23:59 |
+| Anytime | — | — (all-day event) |
+
+### Settings
+
+| Setting | Format | Description |
+|---------|--------|-------------|
+| `time_morning_start` / `time_morning_end` | `HH:MM` | Morning window boundaries |
+| `time_afternoon_start` / `time_afternoon_end` | `HH:MM` | Afternoon window boundaries |
+| `time_evening_start` / `time_evening_end` | `HH:MM` | Evening window boundaries |
+| `time_night_start` / `time_night_end` | `HH:MM` | Night window boundaries |
+
+Invalid values fall back to the defaults. Configure these in the [Admin Panel](Admin-Panel) under Settings.

@@ -9,10 +9,11 @@ TaskMate supports multiple languages for both the configuration UI and the Lovel
 | English (GB) | `en-GB` | Full (default fallback) |
 | English (US) | `en` | Full |
 | French | `fr` | Full |
-| Norwegian Bokmal | `nb` | Full |
+| German | `de` | Full |
+| Norwegian Bokmål | `nb` | Full |
 | Norwegian Nynorsk | `nn` | Full |
-| Portuguese (Brazil) | `pt-BR` | Full |
 | Portuguese | `pt` | Full |
+| Portuguese (Brazil) | `pt-BR` | Full |
 
 ---
 
@@ -30,6 +31,7 @@ TaskMate automatically uses your Home Assistant language setting. There is no se
 
 - **Config flow** — all setup screens, field labels, descriptions, and menu items
 - **Dashboard cards** — all card titles, button labels, status messages, empty states, and tooltips
+- **Admin panel** — all management screens, forms, and labels (v3.6.2+)
 - **Service descriptions** — shown in Developer Tools when browsing services
 
 ### What Does Not Get Translated

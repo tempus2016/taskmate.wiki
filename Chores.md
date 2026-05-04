@@ -24,6 +24,11 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Assignment Mode** | `everyone` | How the chore is distributed among assigned children — see [Assignment Modes](#assignment-modes) below |
 | **Require Availability** | `false` | Skip children whose availability entity indicates they are unavailable |
 | **Calendar Entities** | none | HA calendar entities to publish this chore's assignments to — see [Calendar Integration](#calendar-integration) below |
+| **Task Type** | `standard` | `standard` (tick-off) or `timed` (duration-based with start/pause/stop) — see [Timed Tasks](Timed-Tasks) |
+| **Timed Rate Points** | `10` | Points per rate window (timed chores only) |
+| **Timed Rate Minutes** | `5` | Rate window size in minutes (timed chores only) |
+| **Daily Cap (minutes)** | `0` | Max daily duration for timed chores. `0` = unlimited |
+| **Bonus Subtasks** | none | Optional extra-credit tasks within this chore — see [Bonus Subtasks](Bonus-Subtasks) |
  
 ---
  
@@ -109,6 +114,25 @@ Controls how a chore is distributed when assigned to multiple children.
 For `alternating` and `random` modes, an **Assignment Rotation Anchor** date is used as the starting reference point for the rotation/randomisation algorithm.
 
 > **Note:** When a child's availability entity is unavailable and **Require Availability** is on, they are skipped in the rotation.
+
+### Manual Start Override
+
+Use `taskmate.set_chore_manual_start` to force the rotation to start with a specific child:
+
+- **Alternating mode:** Reorders the rotation so the chosen child is first and resets the anchor to today
+- **Random/Balanced modes:** Overrides today's assignment only — the deterministic algorithm takes over tomorrow
+
+### Skip Today's Child
+
+Use `taskmate.skip_chore` to skip today's assigned child and move to the next in the rotation:
+
+- Only works for non-`everyone` modes with a pool of 2+ children
+- The skip is ephemeral — it applies only today and resets at midnight
+- Maximum skips per day = pool size − 1
+
+### Task Groups
+
+Related rotation chores can be coordinated using [Task Groups](Task-Groups) with sticky (same child) or spread (different children) policies.
 
 ### Real-time reassignment
 

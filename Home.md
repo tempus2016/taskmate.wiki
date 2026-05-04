@@ -8,13 +8,20 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 |-------|-------------|
 | [Installation](Installation) | How to install via HACS or manually |
 | [Getting Started](Getting-Started) | First-time setup walkthrough |
+| [Admin Panel](Admin-Panel) | Web-based management dashboard in the HA sidebar |
 | [Children](Children) | Managing children and avatars |
 | [Chores](Chores) | Creating and configuring chores |
-| [Chore Scheduling](Chore-Scheduling) | Specific days and recurring recurrence modes |
+| [Chore Scheduling](Chore-Scheduling) | Specific days, recurring, and one-shot modes |
+| [Timed Tasks](Timed-Tasks) | Duration-based chores with start/pause/stop timers |
+| [Task Groups](Task-Groups) | Coordinate rotation chores with sticky or spread policies |
+| [Bonus Subtasks](Bonus-Subtasks) | Optional extra-credit tasks within a chore |
 | [Rewards](Rewards) | Fixed costs, jackpots, and claim flow |
+| [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) | Dedicated savings pools for long-term reward goals |
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
-| [Notifications](Notifications) | Push notifications when chores need approval |
+| [Bonuses](Bonuses) | Reusable point awards for positive behaviour |
 | [Penalties](Penalties) | Named point deductions for unwanted behaviour |
+| [Notifications](Notifications) | Push notifications when chores need approval |
+| [Dynamic Chore Visibility](Dynamic-Chore-Visibility) | Show/hide chores based on HA entity state |
 | [Settings](Settings) | All configurable settings in one place |
 | [Dashboard Cards](Dashboard-Cards) | All 17 Lovelace cards |
 | [Services](Services) | All callable services with examples |
@@ -22,6 +29,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Automations](Automations) | Internal tasks, example automations, and templates |
 | [Localization](Localization) | Supported languages and translation |
 | [Troubleshooting](Troubleshooting) | Common issues and fixes |
+| [FAQ](FAQ) | Frequently asked questions |
  
 ---
  
@@ -52,10 +60,16 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 **Streaks** — How many consecutive days a child has completed at least one chore. Bonus points are awarded at configurable milestones.
  
 **Jackpot Rewards** — Special rewards where all assigned children's points pool together toward a shared goal.
+
+**Timed Tasks** — Chores where points are earned based on duration. Children start, pause, and stop a timer; points are calculated from elapsed time.
+
+**Task Groups** — Coordinate related rotation-mode chores so they're assigned to the same child (sticky) or spread across different children (spread).
+
+**Bonus Subtasks** — Optional extra-credit tasks within a chore that unlock after the parent chore is completed.
  
 ---
  
 ## Version
-Current: **3.3.0**  
+Current: **3.6.2**  
 Requires: Home Assistant 2024.1+  
 License: MIT

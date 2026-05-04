@@ -71,6 +71,8 @@ header_color: "#9b59b6"
 - If `daily_limit > 1`, a counter `(0/3)` appears beside the points
 - When all chores are done, an animated "All Done!" state is shown
 - A confetti and celebration popup appears on completion
+- **Timed tasks** show Start/Pause/Stop buttons with a live elapsed timer instead of a checkbox — see [Timed Tasks](Timed-Tasks)
+- **Bonus subtasks** appear as completable items below the parent chore after it's ticked off — see [Bonus Subtasks](Bonus-Subtasks)
  
 **`time_category` values:**
  

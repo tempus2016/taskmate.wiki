@@ -18,6 +18,23 @@ All TaskMate settings are configured via **Settings → Integrations → TaskMat
 | **Calendar Projection Days** | `14` | 1–90 | How many days ahead chore assignments are published to configured HA calendar entities. Higher values give more planning visibility but create more calendar entries. See [Calendar Integration](Chores#calendar-integration). |
 | **History Days to Keep** | `90` | 30–365 | Number of days of completion history to retain. Older records are pruned daily at 00:01. |
 
+### Time-of-Day Boundaries (v3.6.0+)
+
+These settings control the time windows used for morning, afternoon, evening, and night chores when publishing to HA calendar entities. Configurable via the [Admin Panel](Admin-Panel).
+
+| Setting | Default | Format | Description |
+|---------|---------|--------|-------------|
+| **Morning Start** | `06:00` | `HH:MM` | Start of the morning time window |
+| **Morning End** | `12:00` | `HH:MM` | End of the morning time window |
+| **Afternoon Start** | `12:00` | `HH:MM` | Start of the afternoon time window |
+| **Afternoon End** | `17:00` | `HH:MM` | End of the afternoon time window |
+| **Evening Start** | `17:00` | `HH:MM` | Start of the evening time window |
+| **Evening End** | `21:00` | `HH:MM` | End of the evening time window |
+| **Night Start** | `21:00` | `HH:MM` | Start of the night time window |
+| **Night End** | `23:59` | `HH:MM` | End of the night time window |
+
+Invalid values fall back to the defaults. `anytime` chores are published as all-day calendar events.
+
 ---
 
 ## Where Settings Apply
@@ -29,6 +46,7 @@ All TaskMate settings are configured via **Settings → Integrations → TaskMat
 - **Notification service** — fires on every pending chore approval and pending reward claim
 - **Calendar projection** — recalculated at midnight and whenever a chore is created or edited
 - **History pruning** — runs daily at 00:01
+- **Time-of-day boundaries** — affect calendar event windows when publishing chore assignments
 
 ---
 

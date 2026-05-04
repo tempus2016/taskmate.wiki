@@ -83,6 +83,13 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 | `enabled` | bool | Whether the chore is active (`false` for soft-disabled one-shot chores) |
 | `disabled_for` | list | Child IDs for whom this chore is individually disabled |
 | `created_date` | string | ISO date for one-shot chore expiry (e.g. `"2026-04-16"`) |
+| `task_type` | string | `standard` or `timed` |
+| `timed_rate_points` | int | Points per rate window (timed chores only) |
+| `timed_rate_minutes` | int | Rate window in minutes (timed chores only) |
+| `timed_max_daily_minutes` | int | Daily cap in minutes; 0 = unlimited (timed chores only) |
+| `bonus_subtasks` | list | Embedded bonus subtasks — each has `id`, `name`, `points`, `description` |
+| `require_availability` | bool | Whether to skip unavailable children in rotation |
+| `publish_calendar_entities` | list | HA calendar entity IDs to publish assignments to |
 
  
 ### `rewards` Array
@@ -170,6 +177,18 @@ Up to 20 most recent points transactions and reward claim events:
 | `points` | int | Points value (positive = add, negative = remove) |
 | `reason` | string | Reason description |
 | `created_at` | string | ISO datetime |
+
+### `active_timed_sessions` Array
+
+Active or paused timed task sessions:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `chore_id` | string | Chore ID |
+| `child_id` | string | Child ID |
+| `state` | string | `running` or `paused` |
+| `total_seconds_today` | int | Cumulative elapsed seconds today |
+| `current_segment_start` | string\|null | ISO datetime of current running segment start |
  
 ---
  
@@ -308,6 +327,7 @@ Penalties and bonuses catalogue.
 |-----------|------|-------------|
 | `penalties` | list | Penalty definitions — each has `id`, `name`, `points`, `description`, `icon`, `assigned_to` |
 | `bonuses` | list | Bonus definitions — each has `id`, `name`, `points`, `description`, `icon`, `assigned_to` |
+| `task_groups` | list | Task group definitions — each has `id`, `name`, `policy`, `chore_ids` |
 
 ---
 
@@ -326,6 +346,7 @@ Each child gets two sensors:
 | `total_chores_completed` | int | Lifetime completions |
 | `current_streak` | int | Current consecutive day streak |
 | `best_streak` | int | Best streak ever |
+| `career_score` | int | Long-term score (`total_points_earned − total_penalties_received`) |
 
 **`sensor.{child_name}_stats`** — State: total chores completed. State class: `total`.
 
@@ -339,6 +360,8 @@ Each child gets two sensors:
 | `total_chores_completed` | int | Lifetime completions |
 | `current_streak` | int | Current streak |
 | `best_streak` | int | Best streak |
+| `career_score` | int | Long-term score |
+| `total_penalties_received` | int | Lifetime penalties applied |
 | `assigned_chores` | list | Chores assigned to this child today (each has `id`, `name`, `points`, `time_category`) |
 | `chore_order` | list | Custom chore display order |
 
