@@ -55,10 +55,38 @@ The admin panel provides full management for every aspect of TaskMate:
   - Calendar projection days
   - History retention
   - Time-of-day boundaries (morning/afternoon/evening/night windows)
+  - Show IDs toggle (see below)
 
 ### Approval Workflows
 - Approve or reject pending chore completions
 - Approve or reject pending reward claims
+
+---
+
+## Show IDs (v3.7.0+)
+
+A toggle in the **Settings** tab that displays internal hex IDs on every entity card and row throughout the admin panel. These IDs are needed when writing automations or service calls (e.g. `taskmate.complete_chore` requires a `chore_id`).
+
+### How to use
+
+1. Go to the **Settings** tab in the admin panel
+2. Flip the **Show IDs** toggle
+3. ID badges appear immediately on all entity types:
+
+| Tab | Where |
+|-----|-------|
+| Children | Below child name in card |
+| Chores | Below chore name in row |
+| Rewards | Below reward name in card |
+| Penalties | Below penalty name in card |
+| Bonuses | Below bonus name in card |
+| Groups | Below group name in card |
+
+Each badge shows the full 16-character hex ID with a copy button. Click the copy icon to copy the ID to your clipboard — a "Copied!" toast confirms.
+
+The toggle is stored in your browser's `localStorage` — it's a per-browser preference with no backend change or restart required.
+
+> **Tip:** You may not need to find IDs at all. Since v3.7.0, the HA automation editor shows entity names in dropdown selectors instead of blank text fields for all TaskMate service calls. See [Services — Dynamic Selectors](Services#dynamic-selectors-v370).
 
 ---
 

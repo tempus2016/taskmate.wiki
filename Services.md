@@ -2,6 +2,19 @@ TaskMate exposes a set of Home Assistant services for automations, scripts, and 
 
 Every service is in the `taskmate.*` namespace and accepts parameters via the standard `service_data` / `data` key.
 
+## Dynamic Selectors (v3.7.0+)
+
+All entity ID fields (`child_id`, `chore_id`, `reward_id`, `penalty_id`, `bonus_id`, `group_id`) show as **dropdown selectors** in the HA automation editor and Developer Tools → Services. The dropdown lists entity names as labels with the hex IDs as values, so you can pick "Noah" instead of typing `ef19c56175c14bd9`.
+
+- Dropdowns refresh automatically every 30 seconds as entities are added or removed
+- `custom_value` mode is enabled — you can still type a raw hex ID if you prefer
+- Services without entity ID fields (e.g. `preview_sound`, `add_chore`) are unaffected
+- Uses Home Assistant's native select widget — no custom styling
+
+> **Tip:** If you need to find an ID outside the automation editor, enable the [Show IDs toggle](Admin-Panel#show-ids-v370) in the admin panel.
+
+---
+
 ## Chore services
 
 ### `taskmate.complete_chore`
