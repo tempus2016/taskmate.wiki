@@ -367,6 +367,20 @@ Each child gets two sensors:
 
 ---
 
+## Per-Child Badge Sensors
+
+**`sensor.taskmate_badges_{child_slug}`** — State: count of earned badges.
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `earned` | list | Array of earned badge objects, each with `badge_id`, `name`, `tier`, `icon`, `earned_at`, `source` (`auto`/`manual`/`silent`), `point_bonus` |
+| `available` | list | Array of all available badges with `badge_id`, `name`, `tier`, `progress_pct`, `criteria` |
+| `total_badges` | int | Total number of badges in the system (earned + locked) |
+
+See [Achievement Badges](Achievement-Badges) for full details.
+
+---
+
 ## binary_sensor.taskmate_has_pending_approvals
  
 Simple on/off sensor for use in automations and notifications.

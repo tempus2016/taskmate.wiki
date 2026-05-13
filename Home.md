@@ -20,7 +20,8 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
 | [Bonuses](Bonuses) | Reusable point awards for positive behaviour |
 | [Penalties](Penalties) | Named point deductions for unwanted behaviour |
-| [Notifications](Notifications) | Push notifications when chores need approval |
+| [Achievement Badges](Achievement-Badges) | Milestone badges with tiers, custom criteria, and point bonuses |
+| [Notifications](Notifications) | Built-in alerts, custom scheduled notifications, actionable mobile callbacks, and bus events |
 | [Dynamic Chore Visibility](Dynamic-Chore-Visibility) | Show/hide chores based on HA entity state |
 | [Settings](Settings) | All configurable settings in one place |
 | [Dashboard Cards](Dashboard-Cards) | All 17 Lovelace cards |
@@ -65,11 +66,13 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 
 **Task Groups** — Coordinate related rotation-mode chores so they're assigned to the same child (sticky) or spread across different children (spread).
 
+**Achievement Badges** — Milestone-based recognition with four tiers (Bronze, Silver, Gold, Platinum). 15 built-in badges plus custom badges with multi-criterion rules.
+
 **Bonus Subtasks** — Optional extra-credit tasks within a chore that unlock after the parent chore is completed.
  
 ---
  
 ## Version
-Current: **3.7.0**  
+Current: **3.9.3**  
 Requires: Home Assistant 2024.1+  
 License: MIT

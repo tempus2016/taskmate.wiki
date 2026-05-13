@@ -1,4 +1,4 @@
-TaskMate includes 17 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 18 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -18,6 +18,7 @@ Everything else is optional and can be added later as you explore:
 
 | Card | Best for |
 |------|----------|
+| Badges Card | Showing earned and locked achievement badges with tier filtering |
 | Approvals Card | Dedicated approval screen (instead of the tab in Parent Dashboard) |
 | Points Card | Quick +/- point adjustments with custom amounts |
 | Penalties / Bonuses Cards | Reusable named deductions and awards |
@@ -57,7 +58,9 @@ time_category: anytime        # morning | afternoon | evening | night | anytime 
 due_days_mode: hide           # hide | dim | show — for specific-day chores not due today
 recurrence_done_mode: dim     # dim | hide | show — for recurring chores already completed
 show_countdown: true          # show midnight reset countdown
+elapsed_time_mode: dim        # dim | hide | show — time-of-day chores whose window has passed
 show_description: false       # show chore description below name
+show_badges: true             # show earned badge strip below points
 show_due_days_only: false     # only show chores due today (ignore time_category filter)
 default_sound: coin           # default completion sound
 undo_sound: undo              # sound when undoing
@@ -73,6 +76,8 @@ header_color: "#9b59b6"
 - A confetti and celebration popup appears on completion
 - **Timed tasks** show Start/Pause/Stop buttons with a live elapsed timer instead of a checkbox — see [Timed Tasks](Timed-Tasks)
 - **Bonus subtasks** appear as completable items below the parent chore after it's ticked off — see [Bonus Subtasks](Bonus-Subtasks)
+- **Badge strip** shows up to 5 most-recently-earned badges below the points readout — tap to open the admin panel's badges section. Disable with `show_badges: false`. See [Achievement Badges](Achievement-Badges)
+- **`elapsed_time_mode`** controls morning/afternoon/evening/night chores once their time window has passed: `dim` (default) greys them out, `hide` removes them, `show` leaves them active. Chores set to `Anytime` are never affected. Already-completed chores still show their green done style regardless
  
 **`time_category` values:**
  
@@ -460,6 +465,30 @@ header_color: "#3498db"
 - Respects all schedule modes: specific days, recurring, and one-shot
 - Handles assignment modes (alternating/random/balanced) — only shows the assigned child for that day
 - Navigate between days with Prev / Next / Today buttons
+
+---
+
+## Badges Card
+
+**Purpose:** Grid display of all achievement badges for a child — earned badges in full tier colour, locked badges greyed with progress bars.
+
+**Default header colour:** Purple `#764ba2`
+
+```yaml
+type: custom:taskmate-badges-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a              # optional — filter to one child
+header_color: "#764ba2"
+```
+
+**Features:**
+- Earned badges show icon, name, earned date, and point bonus in tier-specific colour
+- Locked badges show greyed out with dashed border and a progress bar showing closest-criterion completion percentage
+- Tier filter dropdown: All / Bronze / Silver / Gold / Platinum
+- Newly-earned badges animate with a pop + shimmer effect
+- Listens for `taskmate_badge_earned` bus events for real-time highlighting
+
+See [Achievement Badges](Achievement-Badges) for full details on tiers, criteria, and services.
 
 ---
 

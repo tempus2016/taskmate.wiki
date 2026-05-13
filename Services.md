@@ -313,6 +313,77 @@ Apply a bonus to a child — awards points and logs a `PointsTransaction` to the
 | `bonus_id` | ✅ | ID of the bonus to apply |
 | `child_id` | ✅ | ID of the child |
 
+## Badge services
+
+### `taskmate.add_badge`
+Create a custom badge with optional criteria and point bonus.
+
+| Field | Required | Default | Description |
+| --- | --- | --- | --- |
+| `name` | ✅ | — | Badge display name |
+| `description` | | `""` | Description text |
+| `icon` | | `mdi:medal` | MDI icon |
+| `tier` | | `bronze` | `bronze`, `silver`, `gold`, or `platinum` |
+| `point_bonus` | | `0` | Bonus points awarded when earned |
+| `criteria` | | `[]` | List of `{metric, operator, value}` objects — AND-evaluated |
+| `assigned_to` | | all children | List of child IDs (empty = all) |
+| `notify_on_earn` | | `true` | Fire notifications when earned |
+
+```yaml
+service: taskmate.add_badge
+data:
+  name: "Super Reader"
+  description: "Complete 50 chores and maintain a 7-day streak"
+  icon: mdi:book-open-variant
+  tier: gold
+  point_bonus: 25
+  criteria:
+    - { metric: total_chores, operator: ">=", value: 50 }
+    - { metric: current_streak, operator: ">=", value: 7 }
+```
+
+### `taskmate.update_badge`
+Update an existing badge. Only supplied fields are changed. Built-in badges allow editing `point_bonus`, `tier`, `assigned_to`, `notify_on_earn`, and `enabled` — criteria, name, description, and icon are frozen.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `badge_id` | ✅ | ID of the badge to update |
+| `name` | | New name (custom only) |
+| `description` | | New description (custom only) |
+| `icon` | | New icon (custom only) |
+| `tier` | | New tier |
+| `point_bonus` | | New point bonus |
+| `criteria` | | New criteria list (custom only) |
+| `assigned_to` | | New child ID list |
+| `notify_on_earn` | | New notification setting |
+
+### `taskmate.remove_badge`
+Delete a custom badge. Built-in badges cannot be removed — disable them via `update_badge` instead.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `badge_id` | ✅ | ID of the badge to remove |
+
+### `taskmate.award_badge_manually`
+Manually award a badge to a child, bypassing criteria evaluation. Credits point bonus and fires notification if `notify_on_earn` is true.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `badge_id` | ✅ | ID of the badge to award |
+| `child_id` | ✅ | ID of the child |
+
+### `taskmate.revoke_badge`
+Revoke a previously awarded badge. Automatically reverses any point bonus that was credited.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `awarded_badge_id` | ✅ | ID of the awarded badge record (from the admin panel's Award History tab or the badge sensor's `earned` array) |
+
+### `taskmate.rebuild_badges`
+Re-evaluate all badges across all children silently. Awards any newly-qualifying badges without notifications or point bonuses. No parameters.
+
+See [Achievement Badges](Achievement-Badges) for full details.
+
 ## Miscellaneous
 
 ### `taskmate.set_chore_order`

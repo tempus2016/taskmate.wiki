@@ -57,6 +57,21 @@ The admin panel provides full management for every aspect of TaskMate:
   - Time-of-day boundaries (morning/afternoon/evening/night windows)
   - Show IDs toggle (see below)
 
+### Badge Management
+- View built-in badge catalogue with enable/disable toggles
+- Edit built-in badge settings (tier, point bonus, assignment, notify-on-earn)
+- Create, edit, and delete custom badges with multi-criterion rules
+- View award history with AUTO / MANUAL / SILENT source indicators
+- Revoke awarded badges with automatic point bonus reversal
+
+### Notification Management (v3.9.0+)
+- Configure per-child notify services
+- Add, edit, and delete parent recipients
+- Configure the recipient routing matrix (which recipients get which notification types)
+- Set per-recipient bedtime times for bedtime reminders
+- Set global streak-at-risk cutoff time
+- Create, edit, and delete custom scheduled notifications with day masks and recipient selection
+
 ### Approval Workflows
 - Approve or reject pending chore completions
 - Approve or reject pending reward claims
@@ -129,6 +144,9 @@ You can manage TaskMate through either the admin panel or the standard config fl
 | Settings | Yes | Yes |
 | Approvals | Yes | No |
 | Timed task config | Yes | Yes |
+| Badge management | Yes | No |
+| Notification routing | Yes | No |
+| Custom notifications | Yes | No |
 | Time-of-day boundaries | Yes | No |
 
 The admin panel is generally more convenient for day-to-day management, while the config flow is useful for initial setup.
