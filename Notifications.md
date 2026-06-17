@@ -22,7 +22,7 @@ Event occurs (chore completed, streak at risk, bedtime, badge earned)
 
 ## Built-in Notification Types
 
-TaskMate ships with 6 built-in notification types:
+TaskMate ships with these built-in notification types:
 
 | Type | ID | Audience | Time-Gated | Actionable | Default |
 |------|-----|----------|-----------|------------|---------|
@@ -32,6 +32,10 @@ TaskMate ships with 6 built-in notification types:
 | **Badge Earned** | `badge_earned` | Both | No | No | On |
 | **Pending Chore Approval** | `pending_chore_approval` | Parents | No | Yes | On |
 | **Pending Reward Claim** | `pending_reward_claim` | Parents | No | Yes | On |
+| **Streak Milestone** | `streak_milestone` | Both | No | No | Off |
+| **Level Up** | `level_up` | Both | No | No | Off |
+| **Celebration** | `celebration` | Both | No | No | Off |
+| **Weekly Digest** | `weekly_digest` | Parents | No | No | Off |
 
 ### Bedtime Reminder
 
@@ -57,6 +61,27 @@ Sent to parent recipients when a child completes a chore that requires approval.
 
 Sent to parent recipients when a child claims a reward. Includes **Approve** and **Reject** action buttons on mobile.
 
+### Streak Milestone
+
+Fires when a child reaches a streak milestone (e.g. a 3-, 7-, 14-day streak) and is awarded the milestone bonus. The bonus itself has always been granted; this type announces it. **Off by default** — enable it on the Notifications tab. One notification fires per newly reached milestone. Milestone days/bonuses come from the **Streak Milestones** setting (see [Bonus Points](Bonus-Points)).
+
+### Level Up
+
+Fires when a child gains an XP level. **Off by default.** See [Levels and XP](Levels-and-XP).
+
+### Celebration
+
+A single, tier-scaled notification for notable moments (level-ups, completed quests/challenges, and similar). It is opt-in and only sent when the moment meets a minimum tier:
+
+- Enable the `celebration_notify` setting to turn it on.
+- `celebration_notify_min_tier` (default `2`) sets the smallest tier that notifies (1 = small, 2 = medium, 3 = epic).
+
+The matching `taskmate_celebration` bus event always fires regardless of this notification (see [Celebrations](Celebrations)).
+
+### Weekly Digest
+
+A Sunday-evening recap sent to parents summarising each child's week. **Off by default.** See [Weekly Digest](Weekly-Digest) for the schedule, contents and configuration.
+
 ---
 
 ## Notification Messages
@@ -71,6 +96,30 @@ Each built-in type has a fixed message template:
 | Badge Earned | `"{child_name} earned the {badge_name} badge!"` |
 | Pending Chore Approval | `"{child_name} completed '{chore_name}' (+{points} {points_name}) — awaiting approval."` |
 | Pending Reward Claim | `"{child_name} claimed '{reward_name}' ({cost} {points_name}) — awaiting approval."` |
+| Streak Milestone | `"{child_name} hit a {days}-day streak — +{points} {points_name}!"` |
+| Level Up | `"{child_name} reached level {level}! 🎉"` |
+| Celebration | `"🎉 {message}"` |
+| Weekly Digest | `"TaskMate weekly digest:\n{summary}"` |
+
+---
+
+## Testing a Notification
+
+To confirm that a notification type is routed correctly without waiting for the real trigger, use the **test notification** feature. It sends a sample message to that type's enabled recipients **ignoring the master on/off toggle**, so you can verify routing before you switch the type on. The sample message is prefixed with `[TEST] ` and filled with placeholder data (child "Alex", chore "Tidy room", and so on). A test send does **not** fire a bus event.
+
+Each notification type row in the **Admin Panel → Notifications** tab has a **Send test** button. You can also call the service directly:
+
+```yaml
+action: taskmate.test_notification
+data:
+  type_id: streak_milestone
+```
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `type_id` | Yes | Notification type id, e.g. `pending_chore_approval`, `badge_earned`, `streak_milestone` |
+
+A persistent notification is also created for the test, the same as a real send.
 
 ---
 
@@ -84,6 +133,16 @@ The `pending_chore_approval` and `pending_reward_claim` types send actionable no
 Action identifiers follow the format `TASKMATE_APPROVE_{entry_id}` and `TASKMATE_REJECT_{entry_id}`.
 
 > **Requirement:** The HA Companion app must be installed on the parent's device and the notify service must be a `mobile_app` service.
+
+### Graceful Fallback for Non-mobile_app Backends
+
+Tap actions only render in the HA Companion app. Other notify backends — Telegram, email, SMS, and so on — silently ignore them. Rather than send dead buttons to those recipients, TaskMate detects a non-`mobile_app` notify service and instead appends a hint to the message:
+
+> *Open the TaskMate panel to approve or reject.*
+
+In addition, a **persistent notification** is always created in Home Assistant for every notification type (see [Persistent Notifications](#persistent-notifications) below), so even a recipient with no usable push backend has a way to act from the HA sidebar.
+
+The notify service must be in the `notify.*` domain; other domains are rejected and logged.
 
 ---
 
@@ -165,7 +224,9 @@ Parents can create their own scheduled notifications for anything not covered by
 
 Every notification fires a Home Assistant bus event, even if the master toggle is off (in which case the `recipients` list will be empty). Power users can use these in their own automations.
 
-### Built-in Event Names
+### Notification-Type Event Names
+
+Each notification type fires a matching `taskmate_<type_id>` event:
 
 | Event | Fired When |
 |-------|------------|
@@ -175,16 +236,34 @@ Every notification fires a Home Assistant bus event, even if the master toggle i
 | `taskmate_badge_earned` | Badge awarded to a child |
 | `taskmate_pending_chore_approval` | Chore completion awaiting approval |
 | `taskmate_pending_reward_claim` | Reward claim awaiting approval |
+| `taskmate_streak_milestone` | Streak milestone reached |
+| `taskmate_level_up` | Child gained an XP level |
+| `taskmate_celebration` | A notable moment (level-up, quest/challenge complete, …) |
+| `taskmate_weekly_digest` | Weekly digest dispatched |
 | `taskmate_custom_notification` | Custom notification dispatched |
 
 ### Event Data
 
-Built-in events include all context keys for the notification type (e.g. `child_name`, `chore_name`, `points`) plus `recipients` — a list of recipient IDs that were actually sent to.
+Notification-type events include all context keys for the notification type (e.g. `child_name`, `chore_name`, `points`) plus `recipients` — a list of recipient IDs that were actually sent to. A `test_notification` send does **not** fire a bus event.
 
 Custom notification events include:
 - `id` — custom notification ID
 - `name` — custom notification name
 - `recipients` — list of recipient IDs
+
+### Other Automation Events (v4.0.0)
+
+TaskMate also fires events for penalties, bonuses and reward/chore approvals so you can build your own automations even when no notification is configured. These are **not** routed through the notification system and carry no `recipients` field:
+
+| Event | Fired When |
+|-------|------------|
+| `taskmate_penalty_applied` | A penalty was applied to a child |
+| `taskmate_bonus_applied` | A bonus was applied to a child |
+| `taskmate_reward_approved` | A reward claim was approved |
+| `taskmate_reward_rejected` | A reward claim was rejected |
+| `taskmate_chore_rejected` | A chore completion was rejected |
+
+See [Automations](Automations) for the full event reference and example automations.
 
 ### Automation Example
 
@@ -246,6 +325,7 @@ Unlike the old single-service setting, the v3.9.0 notification system natively s
 
 - [Admin Panel](Admin-Panel) — where to configure notifications
 - [Achievement Badges](Achievement-Badges) — badge_earned notifications
-- [Automations](Automations) — more notification automation examples
+- [Weekly Digest](Weekly-Digest) — the Sunday parent summary
+- [Automations](Automations) — full event reference and automation examples
 - [Services](Services) — underlying services
 - [Settings](Settings) — legacy notification service setting

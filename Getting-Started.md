@@ -79,7 +79,7 @@ See [Rewards](Rewards) for full details on jackpot rewards and the claim approva
  
 1. Edit your Lovelace dashboard
 2. Click **+ Add Card**
-3. Search for "taskmate" — you'll see all 17 cards listed
+3. Search for "taskmate" — you'll see all 18 cards listed
 4. Add the **Child Card** for your child's view — configure it with:
    - Entity: `sensor.taskmate_overview`
    - Child: select the child

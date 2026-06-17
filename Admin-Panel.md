@@ -71,10 +71,48 @@ The admin panel provides full management for every aspect of TaskMate:
 - Set per-recipient bedtime times for bedtime reminders
 - Set global streak-at-risk cutoff time
 - Create, edit, and delete custom scheduled notifications with day masks and recipient selection
+- Send a test notification per type to verify routing (see [Notifications](Notifications#testing-a-notification))
+
+### Audit Log (v4.0.0+)
+- View a record of every admin change made through the panel (who, what, when)
+- See [Admin Audit Log](Admin-Audit-Log)
 
 ### Approval Workflows
 - Approve or reject pending chore completions
 - Approve or reject pending reward claims
+
+---
+
+## Configuration Lives in the Panel (v4.0.0+)
+
+The deprecated **options / configure flow** (Settings → Devices & Services → TaskMate → Configure) was retired in v4.0.0. The admin panel at `/taskmate-admin` is now the sole configuration UI for day-to-day management — children, chores, rewards, task groups, settings, notifications, badges, and templates. Only the **initial setup** (points name and icon) still happens through a config flow when you first add the integration.
+
+No data migration is needed: all TaskMate data lives in the integration's own Store, not in the config entry's options.
+
+---
+
+## Backup & Restore (v4.0.0+)
+
+The **Settings** tab includes a **Backup & restore** section:
+
+- **Export backup** downloads a full JSON snapshot of your TaskMate setup (`taskmate-backup.json`).
+- **Restore backup** uploads a backup file and, after a confirmation prompt, **replaces all current data**.
+
+Restoring is destructive and cannot be undone — reload the integration afterwards so per-child entities refresh. See [Backup and Restore](Backup-and-Restore) for full details and cautions.
+
+---
+
+## Custom Time-of-Day Periods (v4.0.0+)
+
+The **Settings → Time-of-day boundaries** section lets you define your own day-part periods instead of the fixed four. You can rename the built-in periods, change their hours and icons, add as many of your own as you like (school run, bedtime, …), or reset to defaults.
+
+- Each period needs a **name**, a **start** and **end** time, and an **icon**.
+- Periods cannot **overlap**; a start must come before its end.
+- A period that is still used by one or more chores **cannot be deleted** until those chores are reassigned — the panel names them.
+- **Anytime** is built-in, all-day, and cannot be removed. Gaps between periods fall back to Anytime.
+- Up to 24 periods are supported. The default four are Morning (06:00–12:00), Afternoon (12:00–17:00), Evening (17:00–21:00), and Night (21:00–23:59).
+
+The label and time inputs render as native fields (v4.0.0, #397) so they work reliably across all Home Assistant versions. A chore's (or card's) `time_category` accepts any period id, plus `anytime` / `all`.
 
 ---
 
@@ -132,24 +170,9 @@ The panel follows your Home Assistant language setting automatically.
 
 ## Panel vs Config Flow
 
-You can manage TaskMate through either the admin panel or the standard config flow (Settings → Integrations → TaskMate → Configure). Both interfaces modify the same data.
+> **Changed in v4.0.0:** The options / configure flow has been retired. The admin panel is now the only place to manage TaskMate; only the one-time initial setup uses a config flow. See [Configuration Lives in the Panel](#configuration-lives-in-the-panel-v400) above.
 
-| Feature | Admin Panel | Config Flow |
-|---------|-------------|-------------|
-| Child CRUD | Yes | Yes |
-| Chore CRUD | Yes | Yes |
-| Reward CRUD | Yes | Yes |
-| Penalty/Bonus CRUD | Yes | Yes |
-| Task Groups | Yes | No |
-| Settings | Yes | Yes |
-| Approvals | Yes | No |
-| Timed task config | Yes | Yes |
-| Badge management | Yes | No |
-| Notification routing | Yes | No |
-| Custom notifications | Yes | No |
-| Time-of-day boundaries | Yes | No |
-
-The admin panel is generally more convenient for day-to-day management, while the config flow is useful for initial setup.
+All management — children, chores, rewards, penalties/bonuses, task groups, settings, approvals, timed task config, badge management, notification routing, custom notifications, time-of-day boundaries, audit log, and backup & restore — happens in the admin panel.
 
 ---
 
@@ -157,4 +180,6 @@ The admin panel is generally more convenient for day-to-day management, while th
 
 - [Getting Started](Getting-Started) — initial setup
 - [Settings](Settings) — all configurable settings
+- [Admin Audit Log](Admin-Audit-Log) — who changed what, and when
+- [Backup and Restore](Backup-and-Restore) — export / import your setup
 - [Services](Services) — the WebSocket API the panel uses internally

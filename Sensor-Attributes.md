@@ -26,6 +26,10 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `todays_completions` | list | Chore completions logged today |
 | `pending_reward_claims` | list | Reward claims awaiting approval |
 | `pool_allocations` | list | (v3.0+) Raw `PoolAllocation` records |
+| `time_boundaries` | dict | Legacy fixed time-window map (`morning_start`/`morning_end`/…) in `HH:MM` |
+| `time_periods` | list | (v4.0+) Custom time-of-day periods — each `id`, `label`, `start`, `end`, `icon`. See [Settings](Settings#time-of-day-periods-v400) |
+| `vacation_active` / `vacation_name` / `vacation_end` | bool / string | (v4.0+) Active [vacation period](Vacation-Mode) state |
+| `vacation_periods` | list | (v4.0+) All configured vacation periods (`id`, `name`, `start`, `end`) |
 | Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus` |
 
 > **Note:** Heavy lists (`chores`, `rewards`, `todays_completions`, `recent_completions`, `recent_transactions`, `pending_reward_claims`, `pool_allocations`) have been moved to companion sensors (`sensor.taskmate_chores`, `sensor.taskmate_rewards`, `sensor.taskmate_activity`). Cards merge them transparently via the `__taskmate_attrs` helper. See [Sensor Reference](Sensor-Reference) for full details.
@@ -36,7 +40,10 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | --- | --- | --- |
 | `id` | string | Stable child ID |
 | `name` | string | Display name |
-| `avatar` | string | MDI icon |
+| `avatar` | string | MDI icon (currently selected avatar) |
+| `level` | int | (v4.0+) XP level derived from `total_points_earned`. See [Levels and XP](Levels-and-XP) |
+| `level_progress` | int | (v4.0+) XP into the current level band |
+| `level_target` | int | (v4.0+) XP per level (`level_xp_step`, default 100) |
 | `points` | int | Gross balance (after pool deposits have been subtracted) |
 | `pending_points` | int | Points earned from approved chores not yet applied |
 | `committed_points` | int | Points tied up in pending reward claims |
@@ -53,6 +60,11 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `chore_order` | list[string] | Custom ordering of chore IDs |
 | `career_score` | int | Long-term performance metric (`total_points_earned − total_penalties_received`) |
 | `total_penalties_received` | int | Lifetime count of penalties applied |
+| `quests` | list | (v4.0+) Per-child [quest](Quests) progress (`quest_id`, `name`, `icon`, `total_steps`, `step`, `done`, `times_completed`, `bonus_points`, `next_chore_id`) |
+| `challenges` | list | (v4.0+) Per-child [challenge](Challenges) progress (`challenge_id`, `name`, `icon`, `scope`, `metric`, `target`, `progress`, `value`, `bonus_points`, `complete`, `awarded`) |
+| `avatar_options` | list | (v4.0+) [Avatar](Avatars) catalogue for this child (`id`, `label`, `icon`, `unlocked`, `requirement`) |
+
+> Full field-by-field tables for `quests`, `challenges`, and `avatar_options` are in the [Sensor Reference](Sensor-Reference#children-array).
 
 ### `rewards[]` entries
 
@@ -83,12 +95,14 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `id` | string | Stable chore ID |
 | `name`, `description` | string | Display |
 | `points` | int | Base points awarded on approval |
+| `difficulty` | string | (v4.0+) `easy`/`medium`/`hard` — only present when not `medium`. See [Difficulty Tiers](Difficulty-Tiers) |
+| `effective_points` | int | (v4.0+) Points after the difficulty multiplier — present only when it differs from `points` |
 | `assigned_to` | list[string] | Child IDs (empty = all) |
 | `time_category` | string | `morning` / `afternoon` / `evening` / `night` / `anytime` |
 | `daily_limit` | int | Max completions per child per day |
 | `completion_sound` | string | Sound identifier |
 | `schedule_mode` | string | `specific_days`, `recurring`, or `one_shot` |
-| `assignment_mode` | string | `everyone` / `alternating` / `random` / `balanced` |
+| `assignment_mode` | string | `everyone` / `alternating` / `random` / `balanced` / `first_come` / `unassigned` |
 | `due_days` | list[string] | Used in `specific_days` mode |
 | `recurrence` / `recurrence_day` / `recurrence_start` | — | Used in `recurring` mode |
 | `first_occurrence_mode` | string | `available_immediately` / `wait_for_first_occurrence` |
@@ -151,4 +165,6 @@ See [Sensor Reference](Sensor-Reference) for full attribute details.
 ## Related
 
 - [Services](Services) — services that modify these attributes
+- [Sensor Reference](Sensor-Reference) — full entity + attribute catalogue, including companion sensors and admin-panel-only data
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for the v3.0 pool attributes
+- [Levels and XP](Levels-and-XP), [Quests](Quests), [Challenges](Challenges), [Avatars](Avatars), [Vacation Mode](Vacation-Mode) — v4.0.0 features that surface in these attributes

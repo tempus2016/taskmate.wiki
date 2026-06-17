@@ -177,7 +177,26 @@ The parent dashboard applies the same filters.
 
  
 ---
- 
+
+## First Come First Served
+
+`first_come` is a competitive assignment mode: instead of giving today's turn to one child, the chore is shown to the **whole pool** and the first child to complete it wins. Set it in the **Assignment Mode** selector on the chore (see [Assignment Modes](Chores#assignment-modes)).
+
+### How It Works
+
+- **Shown to everyone in the pool** — every assigned child (or all children, if `assigned_to` is empty) sees the chore until it is claimed. With **Require Availability** on, only currently-available children see it.
+- **Single winner** — the first completion fills a shared quota of one and **locks the chore for the whole pool** for the rest of the day. The daily limit is always treated as `1` for first-come chores regardless of any configured value.
+- **Race losers** — if another child tries to complete it after it has been claimed, the attempt is rejected with *"Chore '…' was already completed by another child."* No points are awarded to the loser.
+- **Daily reset** — the lock is per-day; the chore opens up to the pool again the next day.
+
+### Panel Behaviour
+
+- In the chore dialog, the **Daily Limit** field is hidden for first-come chores (the limit is fixed at 1).
+- First-come chores carry a gold **First come** badge in the chore list.
+- First-come chores are **excluded from [Task Groups](Task-Groups)** — the group dialog won't list them — and from per-child rotation bookkeeping, because there is no single assignee to coordinate.
+
+> The badge/short label shown in the panel is "First come"; the full mode description reads *"First come — first child to finish wins; it hides for the rest."*
+
 ---
 
 ## Sensor Attributes

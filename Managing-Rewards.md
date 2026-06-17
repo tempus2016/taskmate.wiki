@@ -48,6 +48,27 @@ At the bottom, the **Action** selector offers:
 
 If a reward has active pool allocations and you want to cancel it gracefully, this is currently the escape hatch — delete and recreate.
 
+## Auto-restock (v4.0.0)
+
+Limited-stock rewards can refill on a schedule instead of needing a manual top-up. In the reward's Add/Edit form:
+
+1. Set a **Quantity** so the reward has limited stock
+2. Turn on **Auto-restock**
+3. Set **Restock to** — the number stock is reset to each period
+4. Choose **Restock every**: Day, Week (Mon), or Month (1st)
+
+On the chosen boundary TaskMate resets the reward's **Quantity** back to the Restock-to amount, so a reward that sold out becomes available again. See [Rewards](Rewards#auto-restock-v400) for the exact mechanics.
+
+## Per-period spending cap (v4.0.0)
+
+The spending cap is **not** set on individual rewards — it is a family-wide control in **Settings → Devices & Services → TaskMate → Configure → Settings**, under **History & streaks**:
+
+1. Turn on **Spending cap**
+2. Set **Cap (pts)** — the maximum points each child may spend on rewards per period (`0` disables it)
+3. Choose the **Period**: weekly (resets Monday) or monthly (resets on the 1st)
+
+Once set, approving a reward claim that would take a child over their cap for the current period is blocked with a "Spending cap reached" error. The claim remains pending, so you can approve it after the period rolls over or reject it. Only approved claims count toward the cap. See [Rewards](Rewards#per-period-spending-cap-v400) for the full behaviour.
+
 ## Jackpot + Pool
 
 You can combine **Is Jackpot** and **Pool Reward** on the same reward. Behaviour:
@@ -65,6 +86,6 @@ You can combine **Is Jackpot** and **Pool Reward** on the same reward. Behaviour
 
 ## Related
 
-- [Rewards Card](Rewards-Card) — display and interact
+- [Dashboard Cards](Dashboard-Cards) — the Rewards card and others
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — the savings-jar feature
 - [Services](Services) — programmatic reward operations

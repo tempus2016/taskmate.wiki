@@ -20,10 +20,23 @@ All entity ID fields (`child_id`, `chore_id`, `reward_id`, `penalty_id`, `bonus_
 ### `taskmate.complete_chore`
 Mark a chore as completed by a child.
 
-| Field | Required | Description |
-| --- | --- | --- |
-| `chore_id` | ✅ | ID of the chore |
-| `child_id` | ✅ | ID of the child |
+| Field | Required | Default | Description |
+| --- | --- | --- | --- |
+| `chore_id` | ✅ | — | ID of the chore |
+| `child_id` | ✅ | — | ID of the child |
+| `as_parent` |  | `false` | Complete on behalf of the child and award points immediately, bypassing approval (v4.0.0, #402). See [Photo Proof](Photo-Proof) for how this interacts with photo-required chores. |
+| `photo_url` |  | — | Optional evidence photo URL/path attached to the completion. Required in spirit when the chore has [photo proof](Photo-Proof) enabled. |
+
+```yaml
+service: taskmate.complete_chore
+data:
+  chore_id: 8a3b2c1d4e5f6789
+  child_id: ef19c56175c14bd9
+  as_parent: false
+  photo_url: "/local/proof/dishes.jpg"
+```
+
+> **Note:** `as_parent: true` records the completion under the parent (`__parent__`) and skips the approval queue. A chore with `require_photo` enabled always routes to approval so the photo can be reviewed.
 
 ### `taskmate.approve_chore`
 Approve a completed chore and award points.
@@ -48,9 +61,23 @@ Create a chore dynamically (for automations).
 | `description` |  | Optional details |
 | `points` |  | Point value (default 10) |
 | `assigned_to` |  | List of child IDs (empty = all) |
-| `time_category` |  | `morning` / `afternoon` / `evening` / `night` / `anytime` |
-| `one_shot` |  | Single-day auto-expiring chore (boolean) |
+| `time_category` |  | `morning` / `afternoon` / `evening` / `night` / `anytime` (default `anytime`) |
+| `difficulty` |  | Difficulty tier — `easy` / `medium` / `hard` (default `medium`). Scales awarded points by the tier multiplier; `medium` = ×1.0 baseline. See [Difficulty Tiers](Difficulty-Tiers). |
+| `one_shot` |  | Single-day auto-expiring chore (boolean, default false) |
 | `requires_approval` |  | Parent approval required (boolean, default true) |
+
+```yaml
+service: taskmate.add_chore
+data:
+  name: "Take out recycling"
+  points: 15
+  difficulty: hard
+  time_category: evening
+  assigned_to:
+    - ef19c56175c14bd9
+```
+
+> **Note:** Advanced chore fields — `expires_on`, photo proof (`require_photo`), time incentives (`due_time` / `early_bonus` / `late_penalty`), and `first_come` assignment mode — are not exposed on the `add_chore` service. Configure them in the [Admin Panel](Admin-Panel) chore editor. See [Difficulty Tiers](Difficulty-Tiers), [Photo Proof](Photo-Proof), and [Chores](Chores).
 
 ### `taskmate.skip_chore`
 Skip today's assigned child in a rotation-mode chore and reassign to the next child in the pool.
@@ -81,6 +108,23 @@ Complete a bonus subtask within a parent chore.
 | `child_id` | ✅ | ID of the child |
 
 The parent chore must already be completed by the same child today. The subtask cannot already be completed by that child today. See [Bonus Subtasks](Bonus-Subtasks).
+
+### `taskmate.request_swap` (v4.0.0)
+A child requests to take over today's rotation assignment of a chore. Creates a pending swap request for a parent to approve. See [Chore Swaps](Chore-Swaps).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the chore (must be a rotation mode: `alternating` / `random` / `balanced` / `first_come`) |
+| `requester_id` | ✅ | ID of the child requesting to take the chore over |
+
+```yaml
+service: taskmate.request_swap
+data:
+  chore_id: 8a3b2c1d4e5f6789
+  requester_id: ef19c56175c14bd9
+```
+
+The requester must be a different child from today's current assignee and must be in the chore's pool. Approve/reject the request from the Admin Panel; on approval the chore's `assignment_current_child_id` is set to the requester. See [Chore Swaps](Chore-Swaps).
 
 ## Timed task services
 
@@ -230,6 +274,40 @@ Remove points from a child.
 | `child_id` | ✅ | ID of the child |
 | `points` | ✅ | Points to remove |
 | `reason` |  | Optional reason |
+
+### `taskmate.gift_points` (v4.0.0)
+Transfer spendable points from one child to another (parent-controlled). See [Gifting Points](Gifting-Points).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `from_child_id` | ✅ | ID of the sending child |
+| `to_child_id` | ✅ | ID of the receiving child |
+| `points` | ✅ | Points to transfer (integer ≥ 1) |
+
+```yaml
+service: taskmate.gift_points
+data:
+  from_child_id: ef19c56175c14bd9
+  to_child_id: 8a3b2c1d4e5f6789
+  points: 10
+```
+
+Deducts from the sender's spendable balance and credits the recipient. Logs a `PointsTransaction` on both children (`Gift to <name>` / `Gift from <name>`). The gift does **not** count toward the recipient's `total_points_earned` or career score, and the spending cap does not apply. Sender and recipient must differ, and the sender must hold at least `points`. See [Gifting Points](Gifting-Points).
+
+### `taskmate.undo_transaction` (v4.0.0)
+Reverse a previously applied penalty or bonus by its points-transaction ID. Only Penalty/Bonus transactions can be undone.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `transaction_id` | ✅ | ID of the points transaction to reverse (from the activity feed / `recent_transactions`) |
+
+```yaml
+service: taskmate.undo_transaction
+data:
+  transaction_id: 3f2e1d0c9b8a7654
+```
+
+Re-credits (for a penalty) or re-debits (for a bonus) the original amount and removes the transaction record.
 
 ## Penalty services
 
@@ -399,17 +477,54 @@ Preview a completion sound in the browser.
 
 | Field | Required | Description |
 | --- | --- | --- |
-| `sound` | ✅ | Sound identifier (coin, levelup, fanfare, chime, powerup, etc.) |
+| `sound` | ✅ | Sound identifier — `none`, `coin`, `levelup`, `fanfare`, `chime`, `powerup`, `undo`, `fart1`–`fart10`, `fart_random` |
+
+### `taskmate.choose_avatar` (v4.0.0)
+A child switches to an avatar they have unlocked. See [Avatars](Avatars).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+| `icon` | ✅ | The MDI icon of an unlocked catalogue avatar (e.g. `mdi:rocket-launch`) |
+
+```yaml
+service: taskmate.choose_avatar
+data:
+  child_id: ef19c56175c14bd9
+  icon: mdi:rocket-launch
+```
+
+When invoked as a service (child self-service) the avatar must already be unlocked for that child. Parents can assign any catalogue avatar from the [Admin Panel](Admin-Panel) regardless of unlock state. See [Avatars](Avatars).
+
+### `taskmate.test_notification` (v4.0.0)
+Send a sample notification of the given type to its enabled recipients. Ignores the master on/off toggle so routing can be verified.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `type_id` | ✅ | Notification type ID, e.g. `pending_chore_approval`, `badge_earned`, `streak_milestone`, `level_up`, `weekly_digest`, `celebration` |
+
+```yaml
+service: taskmate.test_notification
+data:
+  type_id: streak_milestone
+```
+
+See [Notifications](Notifications) for the full list of notification type IDs.
 
 ## Service Side Effects
 
 Several services trigger additional actions beyond their primary purpose:
 
 ### `approve_chore`
+- Applies the **difficulty multiplier** to the base points (`easy` ×0.5, `medium` ×1.0, `hard` ×2.0 by default — see [Difficulty Tiers](Difficulty-Tiers))
 - Applies the **weekend multiplier** if the current day is Saturday or Sunday (see [Bonus Points](Bonus-Points))
+- Applies **time incentives** when the chore sets `due_time` — `+early_bonus` if completed at/before it, `−late_penalty` if after
 - Checks and awards **streak milestone bonuses** if the child hits a configured milestone
 - Records the child as a **perfect week candidate** (checked Monday at midnight)
 - Updates the child's **current streak** and **best streak**
+- Advances **levels/XP** (`total_points_earned` is the XP pool) and fires a **level-up celebration** when a threshold is crossed — see [Levels and XP](Levels-and-XP) and [Celebrations](Celebrations)
+- Advances any matching **quests** and **challenges** — see [Quests](Quests) and [Challenges](Challenges)
+- May fire a **celebration** (e.g. all chores done) — see [Celebrations](Celebrations)
 - Creates a `PointsTransaction` audit record
 - Sends a **notification** (persistent + optional push) if a notify service is configured
 
@@ -439,7 +554,14 @@ Several services trigger additional actions beyond their primary purpose:
 - Creates a negative `PointsTransaction` for audit
 - Amount is silently capped at the lowest of: requested points, spendable balance, pool remaining capacity
 
+## Complete Service List
+
+The full set of `taskmate.*` services registered by the integration:
+
+`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `reject_chore`, `undo_transaction`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`.
+
 ## Related
 
 - [Sensor Attributes](Sensor-Attributes) — where to find IDs for automations
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — feature context for the pool service
+- [Gifting Points](Gifting-Points), [Chore Swaps](Chore-Swaps), [Avatars](Avatars), [Difficulty Tiers](Difficulty-Tiers), [Photo Proof](Photo-Proof) — v4.0.0 feature pages

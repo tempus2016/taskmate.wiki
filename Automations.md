@@ -77,6 +77,94 @@ Stale timed sessions (sessions from a previous day still in `running` or `paused
 
 ---
 
+## Bus Events Reference
+
+TaskMate fires Home Assistant bus events for most state changes. Trigger your own automations off them with an `event` trigger. Every event carries a `timestamp` (ISO 8601) unless noted, and most carry `child_id` / `child_name`.
+
+### Points, rewards & penalties
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_penalty_applied` | `child_id`, `child_name`, `penalty_id`, `penalty_name`, `points`, `timestamp` |
+| `taskmate_bonus_applied` | `child_id`, `child_name`, `bonus_id`, `bonus_name`, `points`, `timestamp` |
+| `taskmate_points_gifted` | `from_child_id`, `from_child_name`, `to_child_id`, `to_child_name`, `points`, `timestamp` |
+| `taskmate_points_decay` | `child_id`, `child_name`, `points`, `timestamp` |
+| `taskmate_interest_paid` | `child_id`, `child_name`, `points`, `timestamp` |
+| `taskmate_surprise_bonus` | `child_id`, `child_name`, `points`, `timestamp` |
+| `taskmate_perfect_week` | `child_id`, `week_key`, `bonus`, `timestamp` |
+
+### Chores
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_chore_completed` | `child_id`, `child_name`, `chore_id`, `chore_name`, `points`, `difficulty`, `timestamp` |
+| `taskmate_chore_approved` | `child_id`, `chore_id`, `completion_id`, `timestamp` |
+| `taskmate_chore_rejected` | `child_id`, `child_name`, `chore_id`, `chore_name`, `completion_id`, `timestamp` |
+| `taskmate_swap_approved` | `chore_id`, `requester_id`, `from_child_id`, `timestamp` |
+
+### Rewards
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_reward_claimed` | `child_id`, `reward_id`, `claim_id`, `cost`, `timestamp` |
+| `taskmate_reward_approved` | `child_id`, `child_name`, `reward_id`, `reward_name`, `cost`, `timestamp` |
+| `taskmate_reward_rejected` | `child_id`, `child_name`, `reward_id`, `reward_name`, `timestamp` |
+
+### Streaks, badges & gamification
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_streak_updated` | `child_id`, `current_streak`, `best_streak`, `timestamp` |
+| `taskmate_badge_earned` | `child_id`, `badge_id`, `awarded_id`, `name`, `icon`, `tier` |
+| `taskmate_level_up` | `child_id`, `child_name`, `level`, `timestamp` |
+| `taskmate_celebration` | `child_id`, `child_name`, `kind`, `tier` (1–3), `message`, `timestamp` (+ event-specific extras, e.g. `level`) |
+| `taskmate_quest_completed` | `child_id`, `child_name`, `quest_id`, `quest_name`, `bonus`, `timestamp` |
+| `taskmate_challenge_completed` | `child_id`, `child_name`, `challenge_id`, `challenge_name`, `scope`, `bonus`, `timestamp` |
+
+> Notification-type events (`taskmate_pending_chore_approval`, `taskmate_badge_earned`, `taskmate_weekly_digest`, …) carry an extra `recipients` list and are documented in [Notifications](Notifications#bus-events).
+
+### Example — react to a celebration with lights
+
+The `taskmate_celebration` event carries a `tier` (1 = small, 2 = medium, 3 = epic) so a single automation can scale its reaction to the size of the moment.
+
+```yaml
+alias: TaskMate — Celebrate big moments
+triggers:
+  - trigger: event
+    event_type: taskmate_celebration
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.tier >= 3 }}"
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.living_room
+    data:
+      effect: rainbow
+  - action: notify.mobile_app_johns_phone
+    data:
+      title: "🎉 TaskMate"
+      message: "{{ trigger.event.data.message }}"
+```
+
+### Example — log every penalty
+
+```yaml
+alias: TaskMate — Log penalties
+triggers:
+  - trigger: event
+    event_type: taskmate_penalty_applied
+actions:
+  - action: logbook.log
+    data:
+      name: TaskMate
+      message: >
+        {{ trigger.event.data.child_name }} lost
+        {{ trigger.event.data.points }} for "{{ trigger.event.data.penalty_name }}"
+```
+
+---
+
 ## Example Automations
 
 ---

@@ -16,9 +16,42 @@ Access via **Settings → Integrations → TaskMate → Configure → Manage Chi
  
 ---
  
+## Levels & XP (v4.0.0)
+
+Every child has an **XP level** derived from their `total_points_earned` (lifetime points). XP is never spent — claiming rewards reduces the spendable `points` balance but never lowers the level. Levels rise as the child keeps earning.
+
+- Level formula: `level = (total_points_earned // level_xp_step) + 1` — level 1 starts at 0 XP
+- `level_xp_step` is the **XP per Level** setting (default `100`); see [Settings](Settings)
+- The overview sensor exposes `level`, `level_progress` (XP into the current band), and `level_target` per child
+- Crossing a level boundary on chore approval fires a level-up [celebration](Celebrations) (every 5th level is an "epic" tier)
+
+See [Levels and XP](Levels-and-XP) for the full mechanics.
+
+---
+
 ## Avatar Options
- 
-TaskMate includes a large selection of avatar icons grouped by theme:
+
+A child's avatar is shown in card headers and on the stats sensor icon. There are two ways an avatar can be set:
+
+1. **Parent assignment** — from the [Admin Panel](Admin-Panel) a parent can set any avatar (a free-form MDI icon or any catalogue avatar), bypassing unlock requirements.
+2. **Child self-service via the avatar catalogue (v4.0.0 unlockables)** — children pick from the avatar catalogue, but only avatars they have **unlocked** are selectable. The `taskmate.choose_avatar` service enforces the unlock requirement.
+
+### Avatar unlockables (v4.0.0)
+
+The catalogue is exposed per child in the overview sensor's `children[].avatar_options`, each entry carrying `id`, `label`, `icon`, `unlocked`, and a human-readable `requirement`. Unlock gates are one of:
+
+| Gate type | Unlocks when | Example `requirement` text |
+|-----------|--------------|----------------------------|
+| `free` | Always available | (empty) |
+| `level` | Child's [level](Levels-and-XP) ≥ threshold | `"Level 5"` |
+| `points` | `total_points_earned` ≥ threshold | `"500 earned"` |
+| `streak` | `best_streak` ≥ threshold | `"7-day streak"` |
+
+The shipped default catalogue includes a free starter avatar plus level-, points-, and streak-gated avatars (for example a rocket at level 3, a robot at level 5, a ninja at level 10, a crown at 500 points earned, a trophy at 1000 earned, a fire at a 7-day streak, and a diamond at a 30-day streak). See [Avatars](Avatars) for the full default catalogue and how parents customise it.
+
+### Free-form MDI icons
+
+When a parent sets an avatar directly, any valid MDI icon can be used. TaskMate also ships a large selection of themed icons:
  
 | Category | Examples |
 |----------|---------|
@@ -58,6 +91,11 @@ Each child stores the following data internally:
 | `awarded_perfect_weeks` | List of Monday dates for awarded perfect weeks |
 | `career_score` | Long-term performance metric (`total_points_earned − total_penalties_received`) |
 | `total_penalties_received` | Lifetime count of penalties applied |
+| `level` | (v4.0+) Cached XP level derived from `total_points_earned`. See [Levels and XP](Levels-and-XP) |
+| `availability_inverted` | Whether the availability entity's logic is flipped |
+| `unavailability_entity` | Optional second HA entity for a busy/away state |
+| `linked_user_id` | (v4.0+) HA user ID linked to this child; when set, only that user (or an admin) may self-serve as this child |
+| `notify_service` | Optional per-child `notify.*` service override |
  
 ---
  
@@ -79,6 +117,15 @@ The order chores appear on the Child Card can be customised per child using the 
  
 ## Points Balance
  
-A child's `points` balance is their **spendable** balance — it decreases when a reward claim is approved. `total_points_earned` is a running lifetime total that only ever increases, used for leaderboard rankings.
- 
+A child's `points` balance is their **spendable** balance — it decreases when a reward claim is approved. `total_points_earned` is a running lifetime total that only ever increases, used for leaderboard rankings and for driving the child's [level/XP](Levels-and-XP) and [avatar unlocks](Avatars).
+
 Pending reward claims reserve points but do not deduct them until the parent approves.
+
+---
+
+## Related
+
+- [Levels and XP](Levels-and-XP) — how lifetime points drive levels
+- [Avatars](Avatars) — avatar catalogue and unlock requirements
+- [Settings](Settings) — XP-per-level and other per-family settings
+- [Sensor Reference](Sensor-Reference) — per-child sensor attributes

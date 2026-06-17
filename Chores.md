@@ -13,11 +13,17 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Name** | — | Display name shown on the child card |
 | **Description** | `""` | Optional subtitle shown below the name when enabled on the card |
 | **Points** | `10` | Stars earned when the chore is completed and approved |
+| **Difficulty** | `medium` | `easy` / `medium` / `hard` — scales the awarded points by the tier multiplier. See [Difficulty Tiers](Difficulty-Tiers). |
 | **Time of Day** | `anytime` | Groups the chore into a time slot — controls which child card instance shows it |
 | **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window. `one_shot` — single-use task, valid for one day only. See [Chore Scheduling](Chore-Scheduling). |
 | **Due Days** | none | Days of the week this chore is scheduled — see below |
 | **Assigned To** | all children | Which children this chore belongs to — leave empty for all |
 | **Requires Approval** | `true` | If on, completion is pending until a parent approves it |
+| **Require Photo Proof** | `false` | If on, completions always require parent approval; an attached evidence photo shows in approvals. See [Photo Proof](Photo-Proof). |
+| **Expiry Date** | none | Optional ISO end date (`expires_on`); the chore auto-disables the day after this date. See [Expiry Date](#expiry-date). |
+| **Due Time** | none | Optional `HH:MM` deadline for the early-bonus / late-penalty incentive — see [Early Bonus & Late Penalty](#early-bonus--late-penalty). |
+| **Early Bonus** | `0` | Extra points added when completed at/before the due time |
+| **Late Penalty** | `0` | Points subtracted when completed after the due time |
 | **Daily Limit** | `1` | How many times per day this chore can be completed |
 | **Completion Sound** | `coin` | Sound played when ticked off on the child card |
 | **Claim Allowance** | `0` min | Grace period (in minutes) after the time window ends during which the chore can still be completed |
@@ -100,6 +106,109 @@ The child card shows `(0/5)` style progress when `daily_limit > 1`.
 
 ---
 
+## Difficulty Tiers
+
+Each chore has a difficulty tier — `easy`, `medium`, or `hard` — whose multiplier scales the points it awards. Medium is the neutral baseline (×1.0) and the default, so existing chores keep their exact value. With the default multipliers (easy ×0.5, medium ×1.0, hard ×2.0), a hard 10-point chore awards 20.
+
+Set difficulty in the chore dialog's **Difficulty** selector or via the `difficulty` field on `taskmate.add_chore`. The multipliers themselves are editable in Settings.
+
+See [Difficulty Tiers](Difficulty-Tiers) for the full breakdown.
+
+---
+
+## Require Photo Proof
+
+When **Require Photo Proof** is on, the chore's completions **always** go through parent approval (even if Requires Approval is off), and any photo attached at completion is shown to the parent as a thumbnail in approvals. A photo is attached via the `photo_url` field on `taskmate.complete_chore` — typically a camera snapshot from an automation.
+
+See [Photo Proof](Photo-Proof) for the full workflow.
+
+---
+
+## Expiry Date
+
+Any chore can carry an optional expiry date (`expires_on`, an ISO date). The chore stays active **through** the expiry date and is automatically soft-disabled the day after it passes — the midnight maintenance step disables any enabled chore whose `expires_on` is before today.
+
+- Expiry is **inclusive on the day** — a chore with `expires_on` of `2026-07-01` is still available on 1 July and disables on 2 July.
+- Soft-disable means the chore is set `enabled = false` (kept in storage for history), exactly like one-shot expiry. Leave the field blank for no expiry.
+- Set it via the **Expiry date** picker in the chore dialog.
+
+---
+
+## Early Bonus & Late Penalty
+
+A chore can reward promptness with a time-of-day incentive. Set an optional **Due Time** (`HH:MM`); a completion timestamped **at or before** that time earns the **Early Bonus** added to its award, and one **after** it loses the **Late Penalty**.
+
+- Both adjustments are applied to the award value *after* the difficulty multiplier, on both completion and approval.
+- The penalty never drops the award below zero.
+- Leave **Due Time** blank to disable the incentive entirely (early bonus / late penalty are ignored).
+- Timed chores earn by rate window, so the incentive applies the same way to their computed award.
+
+**Example:** A "Make bed" chore worth 10 points with a due time of `08:00`, early bonus `5`, late penalty `3` — awards 15 if done by 08:00, or 7 if done later.
+
+---
+
+## Completing on Behalf of a Child
+
+A parent can complete a chore *for* a child using the `as_parent` flag on `taskmate.complete_chore`. This **auto-approves** the completion and awards points immediately, bypassing approval — even for approval-required or photo-required chores.
+
+```yaml
+service: taskmate.complete_chore
+data:
+  chore_id: b3f9a12c
+  child_id: a8c8376a
+  as_parent: true
+```
+
+This is an admin-only action. The `as_parent` path is gated on the backend (not just hidden in the UI): user-initiated service calls must come from an admin user, and the panel/cards expose the control only to admins. Calls without a user context (automations, scripts, schedules) pass through. Normal child self-completion (with `as_parent` omitted) is unaffected.
+
+The control is also available from the Overview tab of the [Admin Panel](Admin-Panel) / Parent Dashboard.
+
+---
+
+## Vacation / Pause Mode
+
+You can mark date ranges as time off. During a vacation, **all chores are paused** and **streaks are frozen** — vacation days never count as missed, so a streak survives a holiday. Vacations are global (all children) and configured in Settings.
+
+See [Vacation Mode](Vacation-Mode) for the full feature.
+
+---
+
+## Sibling Swaps
+
+A child can ask to take over today's turn of a rotation chore from a sibling, subject to parent approval. On approval, today's assignment is reassigned to the requester; the underlying rotation is unchanged. Only `alternating` / `random` / `balanced` chores can be swapped.
+
+See [Chore Swaps](Chore-Swaps) for the full workflow.
+
+---
+
+## Cloning a Chore
+
+Use the **Duplicate** button on a chore row in the [Admin Panel](Admin-Panel) to copy a chore's full configuration into a new one. The clone:
+
+- Gets a fresh chore ID and a name suffixed with **(copy)**
+- Copies all settings, including bonus subtasks (which get fresh subtask IDs)
+- Starts with **clean runtime state** — nothing disabled-for, enabled, no skip/assignment/calendar-publish carry-over
+- For one-shot chores, gets today's date as its new `created_date`
+
+The source chore is left untouched. Cloning is admin-only and is recorded in the [Admin Audit Log](Admin-Audit-Log).
+
+---
+
+## Bulk Operations
+
+From the [Admin Panel](Admin-Panel) Chores tab, use **Select** mode to tick multiple chores and act on them at once via the action bar:
+
+| Action | Effect |
+|--------|--------|
+| **Delete** | Permanently removes the selected chores |
+| **Enable** | Re-enables them and clears any per-child disabled state |
+| **Disable** | Soft-disables them (kept in storage) |
+| **Reassign to…** | Sets the **Assigned To** list of all selected chores to the chosen children |
+
+Bulk actions are admin-only. Deleting asks for confirmation first.
+
+---
+
 ## Assignment Modes
 
 Controls how a chore is distributed when assigned to multiple children.
@@ -110,6 +219,7 @@ Controls how a chore is distributed when assigned to multiple children.
 | `alternating` | Round-robin through assigned children, one child per day. Uses the rotation anchor date to determine whose turn it is. |
 | `random` | Deterministic per-day random pick from the assigned pool. Stable within a day — refreshing won't change the pick. Each chore rolls independently. |
 | `balanced` | Splits today's balanced-mode chores evenly across the pool so no single child gets swamped. |
+| `first_come` | Competitive — the chore is shown to the whole pool and the first child to complete it wins; it then locks for everyone else for the day. See [First Come First Served](Chore-Scheduling#first-come-first-served). |
 | `unassigned` | Not auto-assigned to any child. The chore is hidden from child cards — a parent must complete it on behalf of a child via a service call or the admin panel. Use for parent-only or optional tasks. |
 
 For `alternating` and `random` modes, an **Assignment Rotation Anchor** date is used as the starting reference point for the rotation/randomisation algorithm.

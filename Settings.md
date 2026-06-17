@@ -18,6 +18,72 @@ All TaskMate settings are configured via **Settings → Integrations → TaskMat
 | **Calendar Projection Days** | `14` | 1–90 | How many days ahead chore assignments are published to configured HA calendar entities. Higher values give more planning visibility but create more calendar entries. See [Calendar Integration](Chores#calendar-integration). |
 | **History Days to Keep** | `90` | 30–365 | Number of days of completion history to retain. Older records are pruned daily at 00:01. |
 
+### Difficulty Multipliers (v4.0.0)
+
+Each chore carries a difficulty tier; the points it awards are the base points × the tier's multiplier. `medium` is the neutral baseline (×1.0) so chores created before this feature keep their exact award value. See [Difficulty Tiers](Difficulty-Tiers). Settings stored under keys `difficulty_multiplier_easy` / `difficulty_multiplier_medium` / `difficulty_multiplier_hard`.
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Easy multiplier** | `0.5` | 0.0–10.0 | Points multiplier applied to `easy` chores |
+| **Medium multiplier** | `1.0` | 0.0–10.0 | Baseline multiplier for `medium` chores |
+| **Hard multiplier** | `2.0` | 0.0–10.0 | Points multiplier applied to `hard` chores |
+
+### Levels & XP (v4.0.0)
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **XP per Level** (`level_xp_step`) | `100` | 1–100000 | Lifetime points needed to advance one [level](Levels-and-XP). `level = (total_points_earned // step) + 1`. |
+
+### Surprise / Random Bonus (v4.0.0)
+
+A daily (16:00) opt-in roll that may award each child a random bonus, fires the `taskmate_surprise_bonus` event. See [Points Economy](Points-Economy).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Surprise Bonus** (`surprise_bonus_enabled`) | `false` (off) | on / off | Master toggle for the random surprise bonus |
+| **Surprise chance** (`surprise_bonus_chance`) | `15` | 0–100 | Percent chance per child each day |
+| **Surprise min** (`surprise_bonus_min`) | `5` | 0–10000 | Minimum points awarded when it triggers |
+| **Surprise max** (`surprise_bonus_max`) | `20` | 0–10000 | Maximum points awarded when it triggers |
+
+### Points Decay (v4.0.0)
+
+Anti-hoarding: periodically decay each child's spendable points. Logs a transaction; does **not** touch career score. See [Points Economy](Points-Economy).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Points Decay** (`points_decay_enabled`) | `false` (off) | on / off | Master toggle |
+| **Decay period** (`points_decay_period`) | `monthly` | `weekly` / `monthly` | `weekly` runs Mondays, `monthly` runs on the 1st |
+| **Decay percent** (`points_decay_percent`) | `10` | 0–100 | Percent of the balance removed each period |
+
+### Savings Interest (v4.0.0)
+
+Rewards saving: periodically credit interest on each child's spendable balance. Fires `taskmate_interest_paid`. See [Points Economy](Points-Economy).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Savings Interest** (`interest_enabled`) | `false` (off) | on / off | Master toggle |
+| **Interest period** (`interest_period`) | `weekly` | `weekly` / `monthly` | `weekly` runs Mondays, `monthly` runs on the 1st |
+| **Interest percent** (`interest_percent`) | `5` | 0–100 | Percent of the balance credited each period |
+
+### Reward Spending Cap (v4.0.0)
+
+Limit how many points a child can spend on rewards per period. Enforced at reward approval. See [Points Economy](Points-Economy).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Spending Cap** (`spend_cap_enabled`) | `false` (off) | on / off | Master toggle |
+| **Cap period** (`spend_cap_period`) | `weekly` | `weekly` / `monthly` | `weekly` resets Mondays, `monthly` resets on the 1st |
+| **Cap amount** (`spend_cap_amount`) | `0` | 0–1000000 | Max points spendable per period (0 = unlimited) |
+
+### Celebrations (v4.0.0)
+
+Optional celebratory notifications for big moments (level-ups, streak milestones, perfect weeks, quest/challenge completions). The `taskmate_celebration` event always fires regardless of these settings; these control whether a **notification** is sent. See [Celebrations](Celebrations).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Celebration notifications** (`celebration_notify`) | `false` (off) | on / off | Send a notification on celebration moments |
+| **Minimum celebration tier** (`celebration_notify_min_tier`) | `2` | 1–3 | Only notify for moments at this tier or higher: 1 = small, 2 = medium, 3 = epic |
+
 ### Time-of-Day Boundaries (v3.6.0+)
 
 These settings control the time windows used for morning, afternoon, evening, and night chores when publishing to HA calendar entities. Configurable via the [Admin Panel](Admin-Panel).
@@ -35,6 +101,16 @@ These settings control the time windows used for morning, afternoon, evening, an
 
 Invalid values fall back to the defaults. `anytime` chores are published as all-day calendar events.
 
+### Custom Time-of-Day Periods (v4.0.0)
+
+<a name="time-of-day-periods-v400"></a>
+
+v4.0.0 generalises the four fixed windows above into a fully **customisable period list** (`time_periods`). Each period has an `id`, a `label` (empty = use the built-in translated name), a `start`/`end` in `HH:MM`, and an `icon`. The built-in `morning` / `afternoon` / `evening` / `night` ids ship as the defaults shown above; you can rename them, change their windows, or add up to 24 periods total. The `anytime` category is implicit (all-day, always available) and never appears in the list. The legacy four `*_start`/`*_end` boundary keys are still mirrored on the overview sensor for backward compatibility.
+
+### Vacation Mode (v4.0.0)
+
+Define named **vacation periods** (`vacation_periods`) — each with `id`, `name`, `start`, and `end` (inclusive ISO dates). While today falls inside a vacation period, streaks are frozen (missed days don't break the streak) and the daily streak check is skipped. The overview sensor exposes `vacation_active`, `vacation_name`, `vacation_end`, and the full `vacation_periods` list. See [Vacation Mode](Vacation-Mode).
+
 ---
 
 ## Where Settings Apply
@@ -46,13 +122,25 @@ Invalid values fall back to the defaults. `anytime` chores are published as all-
 - **Notification service** — fires on every pending chore approval and pending reward claim
 - **Calendar projection** — recalculated at midnight and whenever a chore is created or edited
 - **History pruning** — runs daily at 00:01
-- **Time-of-day boundaries** — affect calendar event windows when publishing chore assignments
+- **Time-of-day boundaries / periods** — affect calendar event windows and the time-category each chore falls into
+- **Difficulty multipliers** — applied to base points at chore approval
+- **Surprise bonus** — rolled per child daily at 16:00 when enabled
+- **Points decay / savings interest** — applied on the configured period boundary (Monday for weekly, the 1st for monthly)
+- **Spending cap** — checked when a reward claim is approved
+- **Celebrations** — notifications fire on level-ups, milestones, perfect weeks, and quest/challenge completions
+- **Vacation mode** — checked at midnight during the daily streak check
 
 ---
 
 ## Related
 
 - [Bonus Points](Bonus-Points) — detailed explanation of weekend multiplier, streaks, and perfect week
+- [Difficulty Tiers](Difficulty-Tiers) — difficulty multipliers
+- [Points Economy](Points-Economy) — surprise bonus, points decay, savings interest, and the spending cap
+- [Levels and XP](Levels-and-XP) — the XP-per-level setting
+- [Celebrations](Celebrations) — celebration notification tiers
+- [Vacation Mode](Vacation-Mode) — vacation periods and streak freezing
+- [Weekly Digest](Weekly-Digest) — the Sunday parent summary
 - [Notifications](Notifications) — notification setup and examples
 - [Chores — Calendar Integration](Chores#calendar-integration) — calendar publishing details
 - [Getting Started](Getting-Started) — initial currency setup

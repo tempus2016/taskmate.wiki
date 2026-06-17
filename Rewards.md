@@ -87,6 +87,44 @@ See [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) for the full guide.
 
 Rewards with **Is Jackpot** enabled pool points across all assigned children. In wallet mode the card shows a segmented bar with per-child colours. In pool mode the bar still segments by child but draws from each child's allocation; each assigned child's card shows their own deposit buttons.
 
+## Per-period spending cap (v4.0.0)
+
+You can limit how many points each child is allowed to spend on rewards within a rolling period. The cap is a **global** setting (it applies to every child individually), configured in **Settings → History & streaks**, not per reward.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Spending cap** | `off` | Master toggle |
+| **Cap (pts)** | `0` | Maximum points spendable per period (`0` = no limit) |
+| **Period** | `weekly` | `weekly` (resets Monday) or `monthly` (resets on the 1st) |
+
+**How it works:**
+
+- Enforced at **approval** time. When a parent approves a reward claim, TaskMate adds up the cost of all of that child's already-approved claims in the current period.
+- If approving the new claim would push the total over the cap, the approval is **blocked** with a "Spending cap reached" error and no points are deducted. The claim stays pending — it can be approved in a later period or rejected.
+- Pending and rejected claims do not count toward the cap; only approved spend does.
+- The period boundary is the Monday of the current week (weekly) or the 1st of the current month (monthly).
+
+See [Managing Rewards](Managing-Rewards) for the admin workflow.
+
+## Auto-restock (v4.0.0)
+
+Limited-stock rewards can refill their quantity automatically on a schedule, so you don't have to top them up by hand. Restock is set **per reward** in the reward's add/edit dialog.
+
+| Field | Default | Description |
+| --- | --- | --- |
+| **Auto-restock** | `off` | Enable scheduled restocking for this reward |
+| **Restock to** | `0` | The quantity to reset stock back to each period |
+| **Restock every** | `Week (Mon)` | `Day`, `Week (Mon)`, or `Month (1st)` |
+
+**How it works:**
+
+- On the period boundary (daily = every day, weekly = Mondays, monthly = the 1st) the reward's **Quantity** is reset to the **Restock to** amount.
+- Restock overwrites the current quantity — it sets stock back to the amount rather than adding to it. A reward that sold out mid-period becomes available again.
+- A reward must have a restock amount above 0 and the toggle enabled, otherwise nothing happens.
+- A guard prevents restocking the same reward twice in one day.
+
+Restock only makes sense for rewards with a limited **Quantity**. See [Managing Rewards](Managing-Rewards) for setup.
+
 ## Related
 
 - [Managing Rewards](Managing-Rewards) — create and edit rewards

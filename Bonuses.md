@@ -94,6 +94,10 @@ Award bonus points to a child (calls the internal `add_points` service).
 
 See the [Services](Services) page for detailed parameter documentation and YAML examples.
 
+### Undoing an applied bonus (v4.0.0)
+
+Applied the wrong bonus, or gave it to the wrong child? An admin can reverse it. Each applied-bonus row in the activity log shows an **Undo** button, which restores the child's balance and earned total and removes the transaction. The same action is available as the `taskmate.undo_transaction` service. See [Points Economy](Points-Economy#undo--retract-penalties-and-bonuses) and [Services](Services).
+
 ## Common Use Cases
 
 ### Perfect Week Bonus

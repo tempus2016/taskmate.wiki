@@ -1,5 +1,7 @@
 TaskMate has three bonus point systems on top of regular chore completion. All are configured in **Settings → Integrations → TaskMate → Configure → Settings**.
  
+> **See also:** From v4.0.0 TaskMate also runs a set of **automatic point mechanics** — a random daily **surprise bonus**, periodic **savings interest**, and optional **points decay**. These award (or remove) points independently of chores and are documented on the [Points Economy](Points-Economy) page. The surprise bonus is the automatic cousin of the manual bonuses described here.
+ 
 ---
  
 ## Weekend Points Multiplier

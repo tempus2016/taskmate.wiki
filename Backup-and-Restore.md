@@ -1,0 +1,71 @@
+TaskMate can export your entire setup to a single file and restore it later. Use it to keep a safety copy before big changes, to move TaskMate to another Home Assistant instance, or to recover after a mistake.
+
+Added in v4.0.0.
+
+---
+
+## Where to Find It
+
+Open the **Admin Panel → Settings** tab and scroll to the **Backup & restore** section. It has two buttons:
+
+- **Export backup** — download a backup file.
+- **Restore backup** — upload a backup file and restore it.
+
+See [Admin Panel](Admin-Panel) for how to open the panel.
+
+---
+
+## Exporting a Backup
+
+Click **Export backup**. TaskMate downloads a JSON file named `taskmate-backup.json` containing a full snapshot of your setup.
+
+### What's included
+
+The export is a complete copy of TaskMate's stored data, including:
+
+- Children
+- Chores
+- Rewards
+- Penalties and bonuses
+- Task groups
+- Completions and reward claims
+- Points transactions and pool allocations
+- Badges and awarded badges
+- Parent notification recipients and notification config
+- Timed sessions
+- The [admin audit log](Admin-Audit-Log)
+- All settings
+
+The file is wrapped with an export version marker (`taskmate_export_version`) and a `data` object. Treat it as private — it contains your family's full TaskMate history.
+
+---
+
+## Restoring a Backup
+
+1. Click **Restore backup**.
+2. Choose a previously exported `taskmate-backup.json` file.
+3. Confirm the prompt.
+4. **Reload the integration** afterwards so per-child entities refresh.
+
+### Important cautions
+
+> **Restore replaces everything.** A restore is a *full replace*, not a merge. All current TaskMate data is overwritten with the contents of the backup. This **cannot be undone** — export a fresh backup of your current setup first if you might want it back.
+
+- Only valid TaskMate backup files are accepted; an unrecognised file is rejected with an error and nothing changes.
+- After a restore, per-child entities (sensors, buttons) only refresh fully once the integration is reloaded (Settings → Devices & Services → TaskMate → Reload, or restart Home Assistant).
+- Restoring a backup taken on a different Home Assistant instance brings that instance's data wholesale; notify-service names referenced by recipients may need updating to match the new host.
+
+---
+
+## Tips
+
+- Export a backup before bulk edits, before upgrading across a major version, or before experimenting with new features.
+- Backups are plain JSON — keep them somewhere safe and versioned (the filename is always `taskmate-backup.json`, so rename copies you want to keep).
+
+---
+
+## Related
+
+- [Admin Panel](Admin-Panel) — where Backup & restore lives
+- [Admin Audit Log](Admin-Audit-Log) — included in the export
+- [Troubleshooting](Troubleshooting) — if entities don't refresh after a restore

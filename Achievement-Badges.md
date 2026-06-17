@@ -1,4 +1,4 @@
-Milestone-based recognition layered on top of the existing chores, streaks, and rewards systems. 15 built-in badges across four tiers (Bronze, Silver, Gold, Platinum), plus full support for parent-created custom badges with multi-criterion AND rules.
+Milestone-based recognition layered on top of the existing chores, streaks, and rewards systems. 15 built-in badges across four tiers (Bronze, Silver, Gold, Platinum), plus full support for parent-created custom badges with multi-criterion rules combined with AND or OR logic.
 
 ---
 
@@ -51,7 +51,27 @@ Each badge belongs to a tier that determines its visual styling and prestige:
 
 ## Custom Badges
 
-Create your own badges via the Admin Panel or services. Custom badges support any combination of metric thresholds evaluated as AND rules — all criteria must be met for the badge to auto-award.
+Create your own badges via the Admin Panel or services. Custom badges support any combination of metric criteria, each with its own comparison operator, combined with either **AND** or **OR** logic.
+
+- **AND** (default) — every criterion must pass for the badge to auto-award.
+- **OR** — the badge auto-awards as soon as *any one* criterion passes.
+
+The combinator is set per badge with the `combinator` field (`AND` or `OR`).
+
+### Operators
+
+Each criterion is a `{ metric, operator, value }` object. The `operator` controls how the child's current metric value is compared against `value`:
+
+| Operator | Meaning |
+|----------|---------|
+| `>=` | Greater than or equal (default) |
+| `>` | Strictly greater than |
+| `<=` | Less than or equal |
+| `<` | Strictly less than |
+| `==` | Exactly equal |
+| `!=` | Not equal |
+
+If `operator` is omitted or unrecognised, TaskMate falls back to `>=`.
 
 ### Available Metrics
 
@@ -70,7 +90,7 @@ Create your own badges via the Admin Panel or services. Custom badges support an
 
 A badge with no criteria can only be awarded by a parent pressing "Award to…" in the admin panel or calling `taskmate.award_badge_manually`. Use this for subjective achievements like "Best Helper This Week" or "Great Attitude".
 
-### Multi-Criterion Example
+### Multi-Criterion Example (AND)
 
 ```yaml
 service: taskmate.add_badge
@@ -83,11 +103,50 @@ data:
   criteria:
     - { metric: total_chores, operator: ">=", value: 20 }
     - { metric: current_streak, operator: ">=", value: 3 }
+  combinator: AND
   assigned_to: [child_id_1, child_id_2]
   notify_on_earn: true
 ```
 
-Both criteria must be true at the same time for the badge to auto-award.
+With `combinator: AND` (the default), both criteria must be true at the same time for the badge to auto-award.
+
+### Multi-Criterion Example (OR)
+
+```yaml
+service: taskmate.add_badge
+data:
+  name: "All-Rounder"
+  description: "Hit any one of these big targets"
+  icon: mdi:star-shooting
+  tier: gold
+  point_bonus: 50
+  criteria:
+    - { metric: total_points, operator: ">=", value: 1000 }
+    - { metric: best_streak, operator: ">=", value: 14 }
+    - { metric: perfect_weeks, operator: ">=", value: 5 }
+  combinator: OR
+  notify_on_earn: true
+```
+
+With `combinator: OR`, the badge auto-awards as soon as the child meets *any one* of the three targets.
+
+### Using Other Operators
+
+Operators other than `>=` let you target exact or upper-bound values:
+
+```yaml
+service: taskmate.add_badge
+data:
+  name: "Comeback Kid"
+  description: "Back on track after a slip"
+  icon: mdi:restart
+  tier: bronze
+  point_bonus: 10
+  criteria:
+    - { metric: current_streak, operator: "==", value: 1 }
+    - { metric: total_chores, operator: ">", value: 50 }
+  combinator: AND
+```
 
 ---
 
@@ -182,6 +241,8 @@ Per-badge `notify_on_earn` toggle controls whether notifications fire (default: 
 
 When 3 or more badges earn in a single evaluation cycle, notifications are batched into a single combined message instead of firing separately.
 
+Streaks themselves can also fire a separate **streak milestone** notification when a child reaches a streak milestone. It is off by default — opt in on the Notifications tab. See [Notifications](Notifications).
+
 ---
 
 ## Services
@@ -197,7 +258,8 @@ Create a custom badge.
 | `icon` | No | `mdi:medal` | MDI icon |
 | `tier` | No | `bronze` | `bronze`, `silver`, `gold`, or `platinum` |
 | `point_bonus` | No | `0` | Bonus points awarded on earn |
-| `criteria` | No | `[]` | List of `{metric, operator, value}` objects (AND-evaluated) |
+| `criteria` | No | `[]` | List of `{metric, operator, value}` objects. `operator` is one of `>=`, `>`, `<=`, `<`, `==`, `!=` (defaults to `>=`). Empty = manual-award only |
+| `combinator` | No | `AND` | How criteria combine: `AND` (all must pass) or `OR` (any) |
 | `assigned_to` | No | all children | List of child IDs — empty = all children |
 | `notify_on_earn` | No | `true` | Fire notifications when earned |
 
@@ -213,7 +275,8 @@ Update an existing badge. Only supplied fields are changed. Built-in badges allo
 | `icon` | No | New icon (custom only) |
 | `tier` | No | New tier |
 | `point_bonus` | No | New point bonus |
-| `criteria` | No | New criteria list (custom only) |
+| `criteria` | No | New criteria list (custom only) — same `{metric, operator, value}` shape as `add_badge` |
+| `combinator` | No | New combinator (custom only) — `AND` or `OR` |
 | `assigned_to` | No | New child ID list |
 | `notify_on_earn` | No | New notification setting |
 

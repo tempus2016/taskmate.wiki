@@ -33,7 +33,15 @@ The main overview sensor. Carries scalar stats and the compact per-child summary
 | `streak_milestones` | string | Current milestone configuration string |
 | `perfect_week_enabled` | bool | Whether perfect week bonus is on |
 | `perfect_week_bonus` | int | Perfect week bonus points value |
- 
+| `time_boundaries` | dict | Legacy fixed time-window map: `morning_start`/`morning_end`/`afternoon_start`/… in `HH:MM` (kept for cards that read the four fixed periods) |
+| `time_periods` | list | Custom [time-of-day periods](Settings#time-of-day-periods-v400) — each entry has `id`, `label`, `start`, `end`, `icon`. Drives chore time-category windows |
+| `vacation_active` | bool | `true` if a [vacation period](Vacation-Mode) covers today |
+| `vacation_name` | string | Name of the active vacation period (empty when none) |
+| `vacation_end` | string | ISO end date of the active vacation period (empty when none) |
+| `vacation_periods` | list | All configured vacation periods — each has `id`, `name`, `start`, `end`. See [Vacation Mode](Vacation-Mode) |
+
+> **Note:** Level/XP, quest, challenge, and avatar-unlock data are carried **per child** inside the `children` array (see below), not as top-level attributes. See [Levels and XP](Levels-and-XP), [Quests](Quests), [Challenges](Challenges), [Avatars](Avatars).
+
 ### `children` Array
  
 Each entry in the `children` array:
@@ -42,7 +50,10 @@ Each entry in the `children` array:
 |-------|------|-------------|
 | `id` | string | Child's unique ID |
 | `name` | string | Child's display name |
-| `avatar` | string | MDI icon |
+| `avatar` | string | MDI icon (the child's currently selected avatar) |
+| `level` | int | Current XP level (derived from `total_points_earned`). See [Levels and XP](Levels-and-XP) |
+| `level_progress` | int | XP earned toward the next level within the current level band |
+| `level_target` | int | XP required per level (the `level_xp_step` setting; default 100) |
 | `points` | int | Current gross points balance (after pool deposits deducted) |
 | `pending_points` | int | Points held by pending chore approvals |
 | `committed_points` | int | Points reserved by pending reward claims |
@@ -59,7 +70,52 @@ Each entry in the `children` array:
 | `streak_paused` | bool | Whether streak is paused |
 | `streak_milestones_achieved` | list | Milestone day counts already awarded this streak |
 | `awarded_perfect_weeks` | list | Monday ISO dates of awarded perfect weeks |
- 
+| `career_score` | int | Long-term score (`total_points_earned − total_penalties_received`) |
+| `total_penalties_received` | int | Lifetime count of penalties applied |
+| `quests` | list | This child's [quest](Quests) progress — each entry has `quest_id`, `name`, `icon`, `total_steps`, `step`, `done`, `times_completed`, `bonus_points`, `next_chore_id` |
+| `challenges` | list | This child's [challenge](Challenges) progress — each entry has `challenge_id`, `name`, `icon`, `scope`, `metric`, `target`, `progress`, `value`, `bonus_points`, `complete`, `awarded` |
+| `avatar_options` | list | The [avatar catalogue](Avatars) resolved for this child — each entry has `id`, `label`, `icon`, `unlocked`, `requirement` (human-readable unlock condition) |
+
+**`quests` entry fields:**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `quest_id` | string | Quest ID |
+| `name` | string | Quest display name |
+| `icon` | string | MDI icon |
+| `total_steps` | int | Number of chore steps in the chain |
+| `step` | int | Child's current step (0-indexed, capped at `total_steps`) |
+| `done` | bool | `true` when `step >= total_steps` |
+| `times_completed` | int | How many times this child has completed the chain |
+| `bonus_points` | int | Points awarded on completing the final step |
+| `next_chore_id` | string | Chore ID of the next step to complete (empty when done) |
+
+**`challenges` entry fields:**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `challenge_id` | string | Challenge ID |
+| `name` | string | Challenge display name |
+| `icon` | string | MDI icon |
+| `scope` | string | `daily` or `weekly` (week starts Monday) |
+| `metric` | string | `chores` (count of completions) or `points` (points earned) |
+| `target` | int | Goal value for the metric this period |
+| `progress` | int | Progress toward target, capped at `target` |
+| `value` | int | Actual current value (may exceed `target`) |
+| `bonus_points` | int | Points awarded once the target is hit |
+| `complete` | bool | `true` when `value >= target` |
+| `awarded` | bool | `true` when the bonus has already been credited this period |
+
+**`avatar_options` entry fields:**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | string | Avatar catalogue ID |
+| `label` | string | Display name |
+| `icon` | string | MDI icon |
+| `unlocked` | bool | Whether this child meets the unlock condition |
+| `requirement` | string | Human-readable unlock condition — `""` (free), `"Level X"`, `"X earned"`, or `"X-day streak"` |
+
 > **Note:** The following arrays (`chores`, `rewards`, `todays_completions`, `recent_completions`, `recent_transactions`, `pending_completions`, `pending_reward_claims`) are served by companion sensors (see below). Cards merge them transparently via the `__taskmate_attrs` helper.
 
 ### `chores` Array
@@ -70,15 +126,23 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 |-------|------|-------------|
 | `id` | string | Chore's unique ID |
 | `name` | string | Display name |
-| `description` | string | Optional description |
-| `points` | int | Points awarded on completion |
+| `description` | string | Optional description (omitted when empty) |
+| `points` | int | Base points (before multipliers) awarded on completion |
+| `difficulty` | string | `easy` / `medium` / `hard` — only emitted when **not** `medium`. See [Difficulty Tiers](Difficulty-Tiers) |
+| `effective_points` | int | Points actually awarded after the difficulty multiplier — only emitted when it differs from `points` |
 | `time_category` | string | morning / afternoon / evening / night / anytime |
-| `daily_limit` | int | Max completions per day |
+| `schedule_mode` | string | `specific_days` / `recurring` / `one_shot` |
+| `daily_limit` | int | Max completions per day (omitted when 1) |
+| `claim_allowance_minutes` | int | Grace minutes past the period end during which the chore stays claimable (omitted when 0) |
 | `assigned_to` | list | List of child IDs (empty = all children) |
-| `completion_sound` | string | Sound name |
-| `due_days` | list | Scheduled days (empty = any day) |
+| `completion_sound` | string | Sound name (omitted when default `coin`) |
+| `due_days` | list | Scheduled days for `specific_days` mode (omitted when empty) |
+| `recurrence` | string | `every_2_days` / `weekly` / `every_2_weeks` / `monthly` / `every_3_months` / `every_6_months` (omitted when `weekly`) |
+| `recurrence_day` | string | Day-of-week anchor for recurring weekly/fortnightly (omitted when empty) |
+| `recurrence_start` | string | ISO date anchor for `every_2_days` recurrence (omitted when empty) |
+| `visibility_entity` / `visibility_operator` / `visibility_state` | string | Dynamic visibility guard — emitted together when `visibility_entity` is set. See [Dynamic Chore Visibility](Dynamic-Chore-Visibility) |
 | `requires_approval` | bool | Whether parent approval is needed (omitted when `true` — default) |
-| `assignment_mode` | string | `everyone` / `alternating` / `random` / `balanced` |
+| `assignment_mode` | string | `everyone` / `alternating` / `random` / `balanced` / `first_come` / `unassigned`. See [Chore Scheduling](Chore-Scheduling) |
 | `assignment_current_child_id` | string | Child ID assigned today (for alternating/random/balanced modes; omitted when empty) |
 | `enabled` | bool | Whether the chore is active (`false` for soft-disabled one-shot chores) |
 | `disabled_for` | list | Child IDs for whom this chore is individually disabled |
@@ -87,9 +151,9 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 | `timed_rate_points` | int | Points per rate window (timed chores only) |
 | `timed_rate_minutes` | int | Rate window in minutes (timed chores only) |
 | `timed_max_daily_minutes` | int | Daily cap in minutes; 0 = unlimited (timed chores only) |
-| `bonus_subtasks` | list | Embedded bonus subtasks — each has `id`, `name`, `points`, `description` |
-| `require_availability` | bool | Whether to skip unavailable children in rotation |
-| `publish_calendar_entities` | list | HA calendar entity IDs to publish assignments to |
+| `bonus_subtasks` | list | Embedded bonus subtasks — each has `id`, `name`, `points` (description is omitted from the sensor payload) |
+
+> **Compact payloads:** The chores sensor deliberately omits rarely-used fields to stay under the 16KB recorder limit. `publish_calendar_entities`, `last_completed_at`, `first_occurrence_mode`, `assignment_rotation_anchor`, and the per-child availability matrix are **not** in this list. Per-child availability lives on [`sensor.taskmate_chore_availability`](#sensortaskmate_chore_availability). The chore editor fields `expires_on`, `due_time` / `early_bonus` / `late_penalty`, `require_photo`, and `require_availability` are stored on the chore but are not emitted on this sensor; manage them in the [Admin Panel](Admin-Panel).
 
  
 ### `rewards` Array
@@ -115,6 +179,8 @@ Each entry in the `rewards` array:
 | `is_expired` | bool | `true` when past the expiry date |
 | `is_available` | bool | `true` when not sold out and not expired |
 | `days_until_expiry` | int\|null | Days remaining until expiry (null if no expiry set) |
+
+> **Note:** Auto-restock fields (`restock_enabled`, `restock_amount`, `restock_period`, `restock_last`) are stored on the reward but are **not** emitted on the sensor — they drive the periodic stock reset only. The reward-level [spending cap](Points-Economy) is a global setting, not a per-reward field. See [Points Economy](Points-Economy) and [Rewards](Rewards).
  
 ### `todays_completions` Array
  
@@ -255,6 +321,11 @@ Chore definitions and today's completions.
 |-----------|------|-------------|
 | `chores` | list | Full chore definitions (see `chores` array above) |
 | `todays_completions` | list | Completions logged today (see `todays_completions` array above) |
+| `task_groups` | list | Task group definitions — each has `id`, `name`, `policy`, `chore_ids`. See [Task Groups](Task-Groups) |
+| `active_timed_sessions` | list | Running/paused timed sessions (see `active_timed_sessions` array below) |
+| `vacation_active` | bool | `true` if a [vacation period](Vacation-Mode) covers today |
+| `vacation_name` | string | Name of the active vacation period (empty when none) |
+| `vacation_end` | string | ISO end date of the active vacation period (empty when none) |
 
 ---
 
@@ -309,6 +380,7 @@ Recent completion and transaction history.
 |-----------|------|-------------|
 | `recent_completions` | list | Up to 35 most recent completions (see `recent_completions` array above) |
 | `recent_transactions` | list | Up to 20 most recent point adjustments and reward events (see `recent_transactions` array above) |
+| `career_score_history` | dict | `{child_id: [...]}` — recorded career-score snapshots per child, for trend charts |
 
 ---
 
@@ -327,7 +399,8 @@ Penalties and bonuses catalogue.
 |-----------|------|-------------|
 | `penalties` | list | Penalty definitions — each has `id`, `name`, `points`, `description`, `icon`, `assigned_to` |
 | `bonuses` | list | Bonus definitions — each has `id`, `name`, `points`, `description`, `icon`, `assigned_to` |
-| `task_groups` | list | Task group definitions — each has `id`, `name`, `policy`, `chore_ids` |
+
+> **Note:** `task_groups` is published on [`sensor.taskmate_chores`](#sensortaskmate_chores), not on the incentives sensor.
 
 ---
 
@@ -373,9 +446,9 @@ Each child gets two sensors:
 
 | Attribute | Type | Description |
 |-----------|------|-------------|
-| `earned` | list | Array of earned badge objects, each with `badge_id`, `name`, `tier`, `icon`, `earned_at`, `source` (`auto`/`manual`/`silent`), `point_bonus` |
-| `available` | list | Array of all available badges with `badge_id`, `name`, `tier`, `progress_pct`, `criteria` |
-| `total_badges` | int | Total number of badges in the system (earned + locked) |
+| `earned` | list | Array of earned badge objects, each with `badge_id`, `name`, `icon`, `tier`, `earned_at`, `manually_awarded` (bool), `silent` (bool) |
+| `available` | list | Array of not-yet-earned applicable badges, each with `badge_id`, `name`, `icon`, `tier`, `progress_pct`, `criteria_summary` |
+| `total_badges` | int | Number of badges applicable to this child (earned + locked) |
 
 See [Achievement Badges](Achievement-Badges) for full details.
 
@@ -414,6 +487,20 @@ One button entity per child/chore combination and per child/reward combination:
  
 The reward claim button is only `available` (not greyed out) when the child has enough points.
  
+---
+
+## Admin-Panel-Only Data (not entity attributes)
+
+Some v4.0.0 data is served to the [Admin Panel](Admin-Panel) over the websocket API rather than exposed as sensor attributes:
+
+| Data | Where | Notes |
+|------|-------|-------|
+| Quest **definitions** | websocket state `quests` / `quest_progress` | Per-child quest progress is mirrored into the overview `children[].quests`. See [Quests](Quests) |
+| Challenge **definitions** | websocket state `challenges` | Per-child progress is mirrored into `children[].challenges`. See [Challenges](Challenges) |
+| Avatar **catalogue** | websocket state `avatar_catalog` | Per-child unlock state is mirrored into `children[].avatar_options`. See [Avatars](Avatars) |
+| **Swap requests** | websocket state `swap_requests` | Pending [chore swap](Chore-Swaps) requests awaiting parent action |
+| **Audit log** | websocket commands `taskmate/audit/list` + `/clear`; initial state `audit_log` (newest 100) | See [Admin Audit Log](Admin-Audit-Log) |
+
 ---
  
 ## Sensor Update Frequency

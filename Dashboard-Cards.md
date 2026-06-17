@@ -40,7 +40,7 @@ Everything else is optional and can be added later as you explore:
 2. Search "taskmate" or scroll to Custom
 3. Select a card and configure via the visual editor, or use YAML
  
-All cards require `entity: sensor.taskmate_overview`.
+All cards default to `entity: sensor.taskmate_overview` — leave it as-is unless you have renamed the entity.
  
 ---
  
@@ -77,6 +77,8 @@ header_color: "#9b59b6"
 - **Timed tasks** show Start/Pause/Stop buttons with a live elapsed timer instead of a checkbox — see [Timed Tasks](Timed-Tasks)
 - **Bonus subtasks** appear as completable items below the parent chore after it's ticked off — see [Bonus Subtasks](Bonus-Subtasks)
 - **Badge strip** shows up to 5 most-recently-earned badges below the points readout — tap to open the admin panel's badges section. Disable with `show_badges: false`. See [Achievement Badges](Achievement-Badges)
+- **Level badge + XP bar** — when the child has a level, a `Lvl N` pill and a thin XP progress bar appear under the child's name in the header, filling toward the next level. The progress is driven by the child's `level`, `level_progress`, and `level_target` values. Nothing to configure — it appears automatically once levels are active. See [Levels and XP](Levels-and-XP)
+- **Avatar picker** — tap the child's avatar to open a picker of available avatars. Locked avatars are greyed out and show their unlock requirement on hover; tapping an unlocked one calls `taskmate.choose_avatar` to switch. See [Avatars](Avatars)
 - **`elapsed_time_mode`** controls morning/afternoon/evening/night chores once their time window has passed: `dim` (default) greys them out, `hide` removes them, `show` leaves them active. Chores set to `Anytime` are never affected. Already-completed chores still show their green done style regardless
  
 **`time_category` values:**
@@ -253,6 +255,9 @@ type: custom:taskmate-activity-card
 entity: sensor.taskmate_overview
 child_id: a8c8376a            # optional — filter to one child
 max_items: 30
+show_filter_chips: true       # All / Chores / Rewards / Adjustments chip bar
+accent_stripes: true          # coloured left stripe per row
+show_relative_time: true      # "5m ago" / "2h ago" labels
 header_color: "#2471a3"
 ```
  
@@ -263,6 +268,18 @@ header_color: "#2471a3"
 - Reward claim events
  
 Grouped by Today / Yesterday / date.
+ 
+**Redesign options:**
+ 
+The card was redesigned for clearer visual hierarchy, in-card filtering, and accessibility. Three per-card switches let each instance opt in or out of those changes independently. All three default to on, so existing cards keep the redesigned look.
+ 
+| Option | Default | Effect |
+|--------|---------|--------|
+| `show_filter_chips` | `true` | Shows the **All / Chores / Rewards / Adjustments** chip bar below the header for filtering the timeline in place |
+| `accent_stripes` | `true` | Adds a coloured left stripe to each row encoding approved / pending / penalty / reward by colour |
+| `show_relative_time` | `true` | Shows a relative `5m ago` / `2h ago` label alongside the absolute time |
+ 
+All three are available in the visual card editor.
  
 ---
  
