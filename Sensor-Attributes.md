@@ -20,6 +20,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `today_day_of_week` | string | Lowercase day name, e.g. `"friday"` |
 | `points_name` | string | Customisable points currency name |
 | `points_icon` | string | MDI icon string |
+| `card_design` | string | (v4.1.0) Global default [card design style](Card-Design-Styles) — `classic` / `playroom` / `console` / `cleanpro` (default `classic`); cards apply it when they have no per-card override |
 | `children` | list | Per-child objects (see below) |
 | `chores` | list | Per-chore objects |
 | `rewards` | list | Per-reward objects (see below) |
@@ -97,6 +98,8 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `points` | int | Base points awarded on approval |
 | `difficulty` | string | (v4.0+) `easy`/`medium`/`hard` — only present when not `medium`. See [Difficulty Tiers](Difficulty-Tiers) |
 | `effective_points` | int | (v4.0+) Points after the difficulty multiplier — present only when it differs from `points` |
+| `mandatory` | bool | (v4.2.0) `true` for a [mandatory chore](Mandatory-Chores) — only present when set |
+| `mandatory_penalty_points` | int | (v4.2.0) Penalty deducted if missed — only present when `mandatory` is set and the penalty is non-zero. See [Mandatory Chores](Mandatory-Chores) |
 | `assigned_to` | list[string] | Child IDs (empty = all) |
 | `time_category` | string | `morning` / `afternoon` / `evening` / `night` / `anytime` |
 | `daily_limit` | int | Max completions per child per day |
@@ -139,7 +142,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 
 **State**: total pending (chores + claims).
 
-Attributes include `pending_chore_completions`, `pending_reward_claims`, `chore_completions` (enriched list), and `reward_claims` (enriched list).
+Attributes include `pending_chore_completions`, `pending_reward_claims`, `pending_mandatory_misses` (count), `chore_completions` (enriched list), `reward_claims` (enriched list), and `mandatory_misses` (enriched list of [mandatory-miss](Mandatory-Chores) review items — each has `id`, `chore_id`, `child_id`, `chore_name`, `child_name`, `due_date`, `period_id`, `penalty_points`, `postpone_count`, `created_at`). See [Sensor Reference](Sensor-Reference#sensorpending_approvals) and [Mandatory Chores](Mandatory-Chores).
 
 ## Per-child sensors
 
@@ -162,9 +165,14 @@ The overview sensor's heavy data has been split across companion sensors to stay
 
 See [Sensor Reference](Sensor-Reference) for full attribute details.
 
+## Calendar entities
+
+(v4.2.0) One read-only calendar entity per child — **`calendar.taskmate_<child>`** (friendly name `TaskMate <child>`). It projects the child's upcoming chore occurrences and shows [away periods](Vacation-Mode) as all-day "Away" events; the state is the next upcoming event. See [Calendar](Calendar) and [Sensor Reference](Sensor-Reference#calendar-entities-v420).
+
 ## Related
 
 - [Services](Services) — services that modify these attributes
 - [Sensor Reference](Sensor-Reference) — full entity + attribute catalogue, including companion sensors and admin-panel-only data
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for the v3.0 pool attributes
 - [Levels and XP](Levels-and-XP), [Quests](Quests), [Challenges](Challenges), [Avatars](Avatars), [Vacation Mode](Vacation-Mode) — v4.0.0 features that surface in these attributes
+- [Mandatory Chores](Mandatory-Chores), [Card Design Styles](Card-Design-Styles), [Calendar](Calendar) — v4.1.0–v4.2.0 features that surface in these attributes

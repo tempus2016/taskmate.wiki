@@ -18,6 +18,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 |-------|-------------|
 | [Chores](Chores) | Creating and configuring chores |
 | [Chore Scheduling](Chore-Scheduling) | Specific days, recurring, one-shot, rotation, and first-come modes |
+| [Mandatory Chores](Mandatory-Chores) | Must-do chores with parent-reviewed late penalties |
 | [Difficulty Tiers](Difficulty-Tiers) | Easy / medium / hard tiers with a points multiplier |
 | [Timed Tasks](Timed-Tasks) | Duration-based chores with start/pause/stop timers |
 | [Task Groups](Task-Groups) | Coordinate rotation chores with sticky or spread policies |
@@ -25,6 +26,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Photo Proof](Photo-Proof) | Require a photo as evidence before approval |
 | [Chore Swaps](Chore-Swaps) | Siblings swap a chore with parent approval |
 | [Vacation Mode](Vacation-Mode) | Pause chores and freeze streaks during time off |
+| [Calendar](Calendar) | Per-child HA calendar entities for chores and away days |
 | [Dynamic Chore Visibility](Dynamic-Chore-Visibility) | Show/hide chores based on HA entity state |
 
 ## Points, Rewards & Economy
@@ -65,6 +67,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | Topic | Description |
 |-------|-------------|
 | [Dashboard Cards](Dashboard-Cards) | All 18 Lovelace cards |
+| [Card Design Styles](Card-Design-Styles) | Per-card visual themes: Classic, Playroom, Console, Clean Pro |
 | [Services](Services) | All callable services with examples |
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
 | [Automations](Automations) | Bus events, internal tasks, and example automations |
@@ -117,6 +120,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **4.0.0-beta.1**  
+Current: **4.2.0**  
 Requires: Home Assistant 2024.1+  
 License: MIT

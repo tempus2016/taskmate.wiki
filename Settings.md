@@ -15,7 +15,7 @@ All TaskMate settings are configured via **Settings → Integrations → TaskMat
 | **Perfect Week Bonus** | `on` | on / off | Award bonus points when a child completes at least one chore every day Mon–Sun. Checked Monday at midnight. |
 | **Perfect Week Bonus Points** | `50` | 10–500 | Points awarded per perfect week. |
 | **Notification Service** | *(empty)* | Any `notify.*` service | Optional HA notify service for push notifications on pending chore approvals and reward claims. e.g. `notify.mobile_app_johns_phone`. Leave empty to use persistent notifications only. See [Notifications](Notifications). |
-| **Calendar Projection Days** | `14` | 1–90 | How many days ahead chore assignments are published to configured HA calendar entities. Higher values give more planning visibility but create more calendar entries. See [Calendar Integration](Chores#calendar-integration). |
+| **Calendar projection** (`calendar_projection_days`) | `14` | 1–90 | Days ahead each chore publishes to the per-child calendar entities. Higher values give more planning visibility but create more calendar entries. See [Calendar](Calendar). |
 | **History Days to Keep** | `90` | 30–365 | Number of days of completion history to retain. Older records are pruned daily at 00:01. |
 
 ### Difficulty Multipliers (v4.0.0)
@@ -107,6 +107,12 @@ Invalid values fall back to the defaults. `anytime` chores are published as all-
 
 v4.0.0 generalises the four fixed windows above into a fully **customisable period list** (`time_periods`). Each period has an `id`, a `label` (empty = use the built-in translated name), a `start`/`end` in `HH:MM`, and an `icon`. The built-in `morning` / `afternoon` / `evening` / `night` ids ship as the defaults shown above; you can rename them, change their windows, or add up to 24 periods total. The `anytime` category is implicit (all-day, always available) and never appears in the list. The legacy four `*_start`/`*_end` boundary keys are still mirrored on the overview sensor for backward compatibility.
 
+### Card Design (v4.2.0)
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Default card design** (`card_design`) | `classic` | `classic` / `playroom` / `console` / `cleanpro` | The style new cards use unless overridden per card. A selector offering Classic / Playroom / Console / Clean Pro. Every card left on *Use global default* follows this value. See [Card Design Styles](Card-Design-Styles). |
+
 ### Vacation Mode (v4.0.0)
 
 Define named **vacation periods** (`vacation_periods`) — each with `id`, `name`, `start`, and `end` (inclusive ISO dates). While today falls inside a vacation period, streaks are frozen (missed days don't break the streak) and the daily streak check is skipped. The overview sensor exposes `vacation_active`, `vacation_name`, `vacation_end`, and the full `vacation_periods` list. See [Vacation Mode](Vacation-Mode).
@@ -129,6 +135,7 @@ Define named **vacation periods** (`vacation_periods`) — each with `id`, `name
 - **Spending cap** — checked when a reward claim is approved
 - **Celebrations** — notifications fire on level-ups, milestones, perfect weeks, and quest/challenge completions
 - **Vacation mode** — checked at midnight during the daily streak check
+- **Default card design** — the style applied to every card left on *Use global default*
 
 ---
 
@@ -140,7 +147,8 @@ Define named **vacation periods** (`vacation_periods`) — each with `id`, `name
 - [Levels and XP](Levels-and-XP) — the XP-per-level setting
 - [Celebrations](Celebrations) — celebration notification tiers
 - [Vacation Mode](Vacation-Mode) — vacation periods and streak freezing
+- [Card Design Styles](Card-Design-Styles) — the global **Default card design** selector and per-card overrides
 - [Weekly Digest](Weekly-Digest) — the Sunday parent summary
 - [Notifications](Notifications) — notification setup and examples
-- [Chores — Calendar Integration](Chores#calendar-integration) — calendar publishing details
+- [Calendar](Calendar) — per-child calendar entities and publishing details
 - [Getting Started](Getting-Started) — initial currency setup

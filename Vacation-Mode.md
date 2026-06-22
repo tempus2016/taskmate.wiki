@@ -10,7 +10,19 @@ While today falls inside a vacation period:
 - **Streaks are frozen** — the nightly streak check is skipped entirely on a vacation day. No streak is reset or paused.
 - **Missed days are forgiven** — when the streak check next runs, any vacation days between a child's last completion and today are not counted as misses. A genuine, non-vacation day that was missed still breaks the streak as normal.
 
-Vacations are **global** — they apply to every child, not per-child.
+Away days also surface as multi-day all-day **"Away"** events on each child's [Calendar](Calendar).
+
+---
+
+## Three Ways to Mark Time Off
+
+From v4.1.0 a child can be treated as away from any of three stacking sources, OR'd together. The first two are **global** (they apply to every child); the third is **per-child**.
+
+1. **Static vacation periods** (`vacation_periods`) — named date ranges you define by hand. Historical date math: a day counts as away when it falls inside any period.
+2. **Calendar-synced vacations** (`vacation_calendar`) — point the setting at a Home Assistant `calendar.*` entity and TaskMate follows it live: whenever that calendar has an active event, every child is treated as away for as long as the event runs. Fail-open — a missing or broken entity never freezes anyone. Leave the setting empty to disable.
+3. **Per-child availability** — a child who opts in with `pause_streak_when_unavailable` is treated as away whenever their own availability sensor (which may itself be a `calendar.*` entity) reports them unavailable. This affects only that child.
+
+While a child is away — from any source — their **streak is paused**: no streak break, and no missed-mandatory penalties pile up for those days.
 
 ---
 
@@ -55,5 +67,6 @@ Both `sensor.taskmate_overview` and the chores sensor expose the current vacatio
 
 ## Related
 
+- [Calendar](Calendar) — "Away" events on the per-child calendars
 - [Chores](Chores) — chore availability
 - [Bonus Points](Bonus-Points) — streak milestones and perfect-week bonuses that vacations protect

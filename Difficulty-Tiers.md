@@ -24,6 +24,20 @@ The child card shows the **effective** (post-multiplier) points, so a hard 10-po
 
 ---
 
+## Difficulty Badge on the Child Card
+
+Since v4.0.1, children also see the difficulty tier directly on each chore as a small badge:
+
+| Tier | Badge |
+|------|-------|
+| `easy` | **Easy** badge |
+| `medium` | no badge (it is the baseline) |
+| `hard` | **Hard** badge |
+
+Medium shows no badge, so a chore card stays uncluttered for the common case. Previously the tier was only visible indirectly through the (post-multiplier) points value.
+
+---
+
 ## Editing the Multipliers
 
 The per-tier multipliers are configurable in the [Admin Panel](Admin-Panel) under **Settings → Difficulty multipliers**. There are three inputs:

@@ -30,6 +30,17 @@ The card works with either:
 - Title on the left
 - Combined **pending count** badge on the right (chores + reward claims)
 
+### Mandatory — needs review (v4.1+)
+If any mandatory chores were missed, they appear at the very top of the content — above pending completions — under a header labelled **"Mandatory — needs review"**. A mandatory chore is missed when it isn't completed before its time-of-day period ends; **points are never auto-deducted**, the parent decides what to do. Each row offers three actions:
+
+- **Apply Penalty** — calls `taskmate.apply_mandatory_penalty`, deducting the chore's configured penalty points. The Apply-penalty button only appears when those points are greater than 0.
+- **Postpone** — calls `taskmate.postpone_mandatory_chore`, giving the chore the next period today (rolling to tomorrow after the last period). Repeatable, no penalty.
+- **Dismiss** — calls `taskmate.dismiss_mandatory_chore`, clearing the review item with no penalty.
+
+Each service takes a single `miss_id` parameter. See [Mandatory Chores](Mandatory-Chores) for the full feature.
+
+![Mandatory review section on the Approvals card](images/approvals-mandatory.png)
+
 ### Reward claims section (v3.0+)
 If any reward claims are pending, they appear at the top of the content, under a header labelled **"Reward claims"**. Each row shows:
 - Red ✗ button (reject) on the left
@@ -44,6 +55,8 @@ Tapping ✓ calls `taskmate.approve_reward`. Tapping ✗ calls `taskmate.reject_
 Chores awaiting approval appear below, grouped by **day** (Today, Yesterday, or the date) and by **time category** within each day. Each row has the same approve / reject UX.
 
 Tapping ✓ calls `taskmate.approve_chore`. Tapping ✗ calls `taskmate.reject_chore`.
+
+Completions that require photo proof show an **evidence-photo thumbnail** on the row; tapping it opens the full image.
 
 ### Empty state
 When nothing is pending, the card shows *"All caught up!"* with a check icon.
@@ -85,5 +98,6 @@ header_color: "#3498db"
 
 ## Related
 
-- [Services](Services) — `approve_chore`, `reject_chore`, `approve_reward`, `reject_reward`
+- [Services](Services) — `approve_chore`, `reject_chore`, `approve_reward`, `reject_reward`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`
+- [Mandatory Chores](Mandatory-Chores) — the "Mandatory — needs review" section explained
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for pool-mode Redeem claims

@@ -29,6 +29,21 @@ The admin panel provides full management for every aspect of TaskMate:
 - Delete chores
 - Reorder chores per child
 
+#### Chore row actions — kebab menu (v4.2.0+)
+
+The **Chores** table collapses each row's per-row actions into a **⋮ kebab menu**. **Edit** stays inline; everything else lives in the menu:
+
+- *Parent did it (no points)*
+- *Deactivate / Activate chore*
+- *Skip* (rotation modes)
+- *Swap* (rotation / first-come)
+- *Duplicate*
+- *Delete*
+
+This also fixed the wide-screen horizontal scrolling the old inline button row caused.
+
+![Chore row actions in the kebab menu](images/admin-chore-kebab.png)
+
 ### Reward Management
 - Create rewards with cost, icon, and assignment
 - Toggle pool mode (savings jar) per reward
@@ -55,6 +70,7 @@ The admin panel provides full management for every aspect of TaskMate:
   - Calendar projection days
   - History retention
   - Time-of-day boundaries (morning/afternoon/evening/night windows)
+  - Default card design selector (see [Card Design Styles](Card-Design-Styles))
   - Show IDs toggle (see below)
 
 ### Badge Management

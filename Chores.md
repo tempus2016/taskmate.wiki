@@ -20,6 +20,8 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Assigned To** | all children | Which children this chore belongs to — leave empty for all |
 | **Requires Approval** | `true` | If on, completion is pending until a parent approves it |
 | **Require Photo Proof** | `false` | If on, completions always require parent approval; an attached evidence photo shows in approvals. See [Photo Proof](Photo-Proof). |
+| **Mandatory chore** | `false` | If on (`mandatory`), the chore is flagged as required and a parent can apply a penalty when it's missed. See [Mandatory Chores](Mandatory-Chores). |
+| **Penalty points if missed** | `0` | Points (`mandatory_penalty_points`) deducted when a parent applies the penalty for a missed mandatory chore |
 | **Expiry Date** | none | Optional ISO end date (`expires_on`); the chore auto-disables the day after this date. See [Expiry Date](#expiry-date). |
 | **Due Time** | none | Optional `HH:MM` deadline for the early-bonus / late-penalty incentive — see [Early Bonus & Late Penalty](#early-bonus--late-penalty). |
 | **Early Bonus** | `0` | Extra points added when completed at/before the due time |
@@ -110,7 +112,7 @@ The child card shows `(0/5)` style progress when `daily_limit > 1`.
 
 Each chore has a difficulty tier — `easy`, `medium`, or `hard` — whose multiplier scales the points it awards. Medium is the neutral baseline (×1.0) and the default, so existing chores keep their exact value. With the default multipliers (easy ×0.5, medium ×1.0, hard ×2.0), a hard 10-point chore awards 20.
 
-Set difficulty in the chore dialog's **Difficulty** selector or via the `difficulty` field on `taskmate.add_chore`. The multipliers themselves are editable in Settings.
+Set difficulty in the chore dialog's **Difficulty** selector or via the `difficulty` field on `taskmate.add_chore`. The multipliers themselves are editable in Settings. On the child card, easy and hard chores carry an **Easy** / **Hard** badge; medium (the baseline) shows none.
 
 See [Difficulty Tiers](Difficulty-Tiers) for the full breakdown.
 
@@ -121,6 +123,14 @@ See [Difficulty Tiers](Difficulty-Tiers) for the full breakdown.
 When **Require Photo Proof** is on, the chore's completions **always** go through parent approval (even if Requires Approval is off), and any photo attached at completion is shown to the parent as a thumbnail in approvals. A photo is attached via the `photo_url` field on `taskmate.complete_chore` — typically a camera snapshot from an automation.
 
 See [Photo Proof](Photo-Proof) for the full workflow.
+
+---
+
+## Mandatory Chores
+
+Turn on the **Mandatory chore** toggle (`mandatory`) to mark a chore as required. A **Penalty points if missed** field (`mandatory_penalty_points`) then sets the points a parent may deduct when the chore is missed. When a mandatory chore isn't completed in time, TaskMate raises a review item for the parent rather than auto-deducting — the parent chooses whether to apply the penalty.
+
+See [Mandatory Chores](Mandatory-Chores) for the full workflow.
 
 ---
 
@@ -175,7 +185,7 @@ See [Vacation Mode](Vacation-Mode) for the full feature.
 
 ## Sibling Swaps
 
-A child can ask to take over today's turn of a rotation chore from a sibling, subject to parent approval. On approval, today's assignment is reassigned to the requester; the underlying rotation is unchanged. Only `alternating` / `random` / `balanced` chores can be swapped.
+A child can ask to take over today's turn of a rotation chore from a sibling — from their child card or via a service call — subject to parent approval. On approval, today's assignment is reassigned to the requester; the underlying rotation is unchanged. Any rotation chore can be swapped (`alternating` / `random` / `balanced` / `first_come`) — not `everyone` or unassigned chores.
 
 See [Chore Swaps](Chore-Swaps) for the full workflow.
 

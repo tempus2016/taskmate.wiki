@@ -4,6 +4,16 @@ All cards support a `header_color` config option — a hex colour for the card h
  
 ---
  
+## Card design
+
+Every card accepts an optional `card_design` config key — `classic` / `playroom` / `console` / `cleanpro` / `global` — and exposes a **Card design** dropdown in its GUI editor. Leave it on *Use global default* (or omit the key) to follow the dashboard-wide default; set it to any single style to skin that one card. See [Card Design Styles](Card-Design-Styles).
+
+```yaml
+card_design: playroom   # classic | playroom | console | cleanpro | global
+```
+
+---
+ 
 ## Which Cards Do I Need?
 
 For a first-time setup, you only need **three cards**:
@@ -62,6 +72,7 @@ elapsed_time_mode: dim        # dim | hide | show — time-of-day chores whose w
 show_description: false       # show chore description below name
 show_badges: true             # show earned badge strip below points
 show_due_days_only: false     # only show chores due today (ignore time_category filter)
+show_swaps: true              # show the "Take over a chore" swap section
 default_sound: coin           # default completion sound
 undo_sound: undo              # sound when undoing
 header_color: "#9b59b6"
@@ -80,6 +91,9 @@ header_color: "#9b59b6"
 - **Level badge + XP bar** — when the child has a level, a `Lvl N` pill and a thin XP progress bar appear under the child's name in the header, filling toward the next level. The progress is driven by the child's `level`, `level_progress`, and `level_target` values. Nothing to configure — it appears automatically once levels are active. See [Levels and XP](Levels-and-XP)
 - **Avatar picker** — tap the child's avatar to open a picker of available avatars. Locked avatars are greyed out and show their unlock requirement on hover; tapping an unlocked one calls `taskmate.choose_avatar` to switch. See [Avatars](Avatars)
 - **`elapsed_time_mode`** controls morning/afternoon/evening/night chores once their time window has passed: `dim` (default) greys them out, `hide` removes them, `show` leaves them active. Chores set to `Anytime` are never affected. Already-completed chores still show their green done style regardless
+- **Difficulty badge** — each chore shows a small badge for its difficulty tier (easy / medium / hard). See [Difficulty Tiers](Difficulty-Tiers)
+- **Mandatory badge** — chores marked mandatory show a **⚠ Mandatory** badge
+- **Take over a chore** — an optional swap section lets a child take over a chore assigned to someone else. Controlled by `show_swaps` (default on). See [Chore Swaps](Chore-Swaps)
  
 **`time_category` values:**
  
@@ -144,6 +158,7 @@ header_color: "#27ae60"
 - Items grouped by date (Today / Yesterday / date) and time of day
 - ✗ button on the left to reject, ✓ button on the right to approve
 - Pulsing red badge in header shows count when items are pending
+- Evidence-photo thumbnails render inline for completions that include a proof photo — see [Photo Proof](Photo-Proof)
  
 ---
  
@@ -214,7 +229,7 @@ header_color: "#c0392b"
 | Tab | Content |
 |-----|---------|
 | **Overview** | All children's today progress bars and points |
-| **Approvals** | Pending chore completions with approve/reject |
+| **Approvals** | Pending chore completions with approve/reject — evidence-photo thumbnails render inline (see [Photo Proof](Photo-Proof)) |
 | **Claims** | Pending reward claims with approve/reject |
 | **Points** | Quick +/- buttons per child |
  
@@ -268,6 +283,8 @@ header_color: "#2471a3"
 - Reward claim events
  
 Grouped by Today / Yesterday / date.
+ 
+Reversible events show a per-action **Undo (↩)** button that rolls the event back.
  
 **Redesign options:**
  

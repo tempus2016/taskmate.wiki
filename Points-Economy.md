@@ -73,35 +73,50 @@ A random daily chance for each child to receive a surprise points bonus — a sm
 
 ---
 
-## Undo / Retract Penalties and Bonuses
+## Per-Action Undo
 
-Applied the wrong penalty, or awarded a bonus to the wrong child? An admin can reverse it. Each reversible row in the activity log shows an **Undo** button, and the same action is available as the `taskmate.undo_transaction` service.
+Applied the wrong penalty, awarded a bonus to the wrong child, or approved a chore by mistake? From v4.1.0 the **Activity card** puts a per-row **Undo (↩)** button on every reversible event. Tapping it opens a confirm dialog before anything changes.
 
-**What it does:**
+![Per-action Undo on the Activity card](images/activity-undo.png)
 
-- Restores the child's balance by the exact amount of the original transaction
-- Rolls back the matching counter — `total_penalties_received` for a penalty, `total_points_earned` for a bonus — and recomputes the career score
-- Removes the original transaction from the activity log
+**What gets an Undo button:**
 
-**What can be undone:**
-
-| Transaction type | Undoable? |
-|------------------|-----------|
+| Event | Undoable? |
+|-------|-----------|
 | Applied penalty (`Penalty: …`) | ✅ |
 | Applied bonus (`Bonus: …`) | ✅ |
-| Chore completions | ❌ — use **Reject** instead |
-| Weekend / streak-milestone / perfect-week bonuses | ❌ |
-| Pool deposits and interest / decay entries | ❌ |
+| Manual points add / remove | ✅ |
+| Gift between children (both legs) | ✅ |
+| Chore completion / approval | ✅ — undo returns it to **pending** |
+| Weekend bonus | ❌ |
+| Streak-milestone / perfect-week bonuses | ❌ |
+| Pool allocations and refunds | ❌ |
+| Points decay | ❌ |
+| Savings interest | ❌ |
+| Badge awards | ❌ |
 
-Only discrete admin "apply" actions have a clean inverse, so undo is deliberately scoped to applied penalties and bonuses. The action is **admin-gated** and recorded in the [Admin Audit Log](Admin-Audit-Log).
+Auto-derived events have no clean inverse, so undo is deliberately scoped to the discrete actions an admin (or child) took. The card's deny-list mirrors the backend, so the button simply never appears on a non-reversible row.
+
+**Behind the button**, two services do the work:
+
+- **Chore completions** call `taskmate.undo_chore_approval` with the `completion_id`. This removes the awarded points and returns the completion to **pending** so it can be approved again.
+- **Point transactions** (penalties, bonuses, manual adjustments, gifts) call `taskmate.undo_transaction` with the `transaction_id`. This restores the child's balance by the exact amount, rolls back the matching counter — `total_penalties_received` for a penalty, `total_points_earned` for a bonus — recomputes the career score, and removes the original transaction from the activity log.
+
+The action is **admin-gated** and recorded in the [Admin Audit Log](Admin-Audit-Log).
 
 ```yaml
+# reverse a points transaction
 service: taskmate.undo_transaction
 data:
   transaction_id: <points-transaction id>
+
+# revert a chore approval back to pending
+service: taskmate.undo_chore_approval
+data:
+  completion_id: <chore-completion id>
 ```
 
-See [Services](Services) for full parameter details.
+See [Dashboard Cards](Dashboard-Cards) for the Activity card and [Services](Services) for full parameter details.
 
 ---
 

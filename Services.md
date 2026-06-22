@@ -295,7 +295,7 @@ data:
 Deducts from the sender's spendable balance and credits the recipient. Logs a `PointsTransaction` on both children (`Gift to <name>` / `Gift from <name>`). The gift does **not** count toward the recipient's `total_points_earned` or career score, and the spending cap does not apply. Sender and recipient must differ, and the sender must hold at least `points`. See [Gifting Points](Gifting-Points).
 
 ### `taskmate.undo_transaction` (v4.0.0)
-Reverse a previously applied penalty or bonus by its points-transaction ID. Only Penalty/Bonus transactions can be undone.
+Reverse a reversible points transaction by its ID — penalties, bonuses, manual add/remove adjustments, and gifts (both legs). Automatic transactions (weekend/streak/perfect-week bonuses, pool moves, decay, interest) cannot be undone. See [Points Economy](Points-Economy).
 
 | Field | Required | Description |
 | --- | --- | --- |
@@ -307,7 +307,22 @@ data:
   transaction_id: 3f2e1d0c9b8a7654
 ```
 
-Re-credits (for a penalty) or re-debits (for a bonus) the original amount and removes the transaction record.
+Re-credits (for a penalty) or re-debits (for a bonus) the original amount and removes the transaction record. Undoing a gift reverses both legs (sender re-credited, recipient re-debited). See [Points Economy](Points-Economy).
+
+### `taskmate.undo_chore_approval` (v4.1.0)
+Reverse an accidental chore approval — removes the awarded points and returns the completion to pending so it can be approved (or rejected) again. See [Points Economy](Points-Economy).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `completion_id` | ✅ | ID of the approved chore completion to revert to pending |
+
+```yaml
+service: taskmate.undo_chore_approval
+data:
+  completion_id: 9c8b7a6d5e4f3210
+```
+
+Removes the points credited at approval, reverses the associated `PointsTransaction`, and moves the completion back into the pending-approvals queue. See [Points Economy](Points-Economy).
 
 ## Penalty services
 
@@ -350,6 +365,55 @@ Apply a penalty to a child — deducts points and logs a `PointsTransaction` to 
 | `child_id` | ✅ | ID of the child |
 
 > **Note:** A child's balance can go negative when a penalty is applied.
+
+## Mandatory chore review services (v4.2.0)
+
+When a [mandatory chore](Mandatory-Chores) is left incomplete and its time-period window closes, TaskMate records a **mandatory-miss** review item (one per chore/child/day). These services resolve a pending miss; each clears the review item. Find the `miss_id` in the `mandatory_misses` list on [`sensor.pending_approvals`](Sensor-Reference#sensorpending_approvals). See [Mandatory Chores](Mandatory-Chores).
+
+### `taskmate.apply_mandatory_penalty`
+Deduct the configured penalty points for a missed mandatory chore and clear the review item.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `miss_id` | ✅ | ID of the mandatory-miss review item |
+
+```yaml
+service: taskmate.apply_mandatory_penalty
+data:
+  miss_id: 4d3c2b1a0f9e8d7c
+```
+
+Deducts the miss's snapshotted `penalty_points` from the child (logging a `PointsTransaction`) when greater than 0, then removes the review item. See [Mandatory Chores](Mandatory-Chores).
+
+### `taskmate.postpone_mandatory_chore`
+Give a missed mandatory chore another period (or tomorrow) without a penalty, and clear the review item.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `miss_id` | ✅ | ID of the mandatory-miss review item |
+
+```yaml
+service: taskmate.postpone_mandatory_chore
+data:
+  miss_id: 4d3c2b1a0f9e8d7c
+```
+
+Re-opens the chore in the next remaining time period today; if no window is left today, normal scheduling resurfaces it tomorrow. No points are deducted. See [Mandatory Chores](Mandatory-Chores).
+
+### `taskmate.dismiss_mandatory_chore`
+Clear a missed mandatory chore review item with no penalty.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `miss_id` | ✅ | ID of the mandatory-miss review item |
+
+```yaml
+service: taskmate.dismiss_mandatory_chore
+data:
+  miss_id: 4d3c2b1a0f9e8d7c
+```
+
+Removes the review item outright — no points change, no rescheduling. See [Mandatory Chores](Mandatory-Chores).
 
 ## Bonus services
 
@@ -558,10 +622,12 @@ Several services trigger additional actions beyond their primary purpose:
 
 The full set of `taskmate.*` services registered by the integration:
 
-`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `reject_chore`, `undo_transaction`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`.
+`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `reject_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`.
 
 ## Related
 
 - [Sensor Attributes](Sensor-Attributes) — where to find IDs for automations
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — feature context for the pool service
 - [Gifting Points](Gifting-Points), [Chore Swaps](Chore-Swaps), [Avatars](Avatars), [Difficulty Tiers](Difficulty-Tiers), [Photo Proof](Photo-Proof) — v4.0.0 feature pages
+- [Mandatory Chores](Mandatory-Chores) — feature context for the mandatory-miss review services (v4.2.0)
+- [Points Economy](Points-Economy) — context for the undo services

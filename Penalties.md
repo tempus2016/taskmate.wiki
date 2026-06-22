@@ -4,6 +4,12 @@ Unlike the remove_points service which requires entering an amount each time, pe
  
 ---
  
+## Mandatory chore late penalties
+ 
+A separate kind of penalty comes from **mandatory chores**. A chore marked mandatory can carry a late penalty that applies if it isn't completed in time. TaskMate **never deducts these points automatically** — the missed chore is raised as a review item on the [Approvals Card](Approvals-Card), and the parent applies the penalty manually (or postpones/dismisses it). See [Mandatory Chores](Mandatory-Chores) for the full workflow.
+ 
+---
+ 
 ## Penalties Card
  
 ```yaml

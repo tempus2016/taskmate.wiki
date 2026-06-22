@@ -26,6 +26,7 @@ The main overview sensor. Carries scalar stats and the compact per-child summary
 | `total_pending_completions` | int | Chore completions awaiting approval |
 | `points_name` | string | Currency name (e.g. "Stars") |
 | `points_icon` | string | Currency MDI icon (e.g. "mdi:star") |
+| `card_design` | string | Global default [card design style](Card-Design-Styles) — `classic` / `playroom` / `console` / `cleanpro` (default `classic`). Cards apply this when they have no per-card override. See [Card Design Styles](Card-Design-Styles) |
 | `today_day_of_week` | string | Current day in HA timezone (e.g. "monday") |
 | `weekend_multiplier` | float | Current weekend multiplier setting |
 | `streak_reset_mode` | string | "reset" or "pause" |
@@ -130,6 +131,9 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 | `points` | int | Base points (before multipliers) awarded on completion |
 | `difficulty` | string | `easy` / `medium` / `hard` — only emitted when **not** `medium`. See [Difficulty Tiers](Difficulty-Tiers) |
 | `effective_points` | int | Points actually awarded after the difficulty multiplier — only emitted when it differs from `points` |
+| `mandatory` | bool | `true` for a [mandatory chore](Mandatory-Chores) — only emitted when set (so cards can show the mandatory badge/styling) |
+| `mandatory_penalty_points` | int | Penalty deducted if the chore is missed — only emitted when `mandatory` is set **and** the penalty is non-zero. See [Mandatory Chores](Mandatory-Chores) |
+| `require_photo` | bool | `true` when the chore requires a [photo proof](Photo-Proof) — only emitted when set |
 | `time_category` | string | morning / afternoon / evening / night / anytime |
 | `schedule_mode` | string | `specific_days` / `recurring` / `one_shot` |
 | `daily_limit` | int | Max completions per day (omitted when 1) |
@@ -153,7 +157,7 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 | `timed_max_daily_minutes` | int | Daily cap in minutes; 0 = unlimited (timed chores only) |
 | `bonus_subtasks` | list | Embedded bonus subtasks — each has `id`, `name`, `points` (description is omitted from the sensor payload) |
 
-> **Compact payloads:** The chores sensor deliberately omits rarely-used fields to stay under the 16KB recorder limit. `publish_calendar_entities`, `last_completed_at`, `first_occurrence_mode`, `assignment_rotation_anchor`, and the per-child availability matrix are **not** in this list. Per-child availability lives on [`sensor.taskmate_chore_availability`](#sensortaskmate_chore_availability). The chore editor fields `expires_on`, `due_time` / `early_bonus` / `late_penalty`, `require_photo`, and `require_availability` are stored on the chore but are not emitted on this sensor; manage them in the [Admin Panel](Admin-Panel).
+> **Compact payloads:** The chores sensor deliberately omits rarely-used fields to stay under the 16KB recorder limit. `publish_calendar_entities`, `last_completed_at`, `first_occurrence_mode`, `assignment_rotation_anchor`, and the per-child availability matrix are **not** in this list. Per-child availability lives on [`sensor.taskmate_chore_availability`](#sensortaskmate_chore_availability). The chore editor fields `expires_on`, `due_time` / `early_bonus` / `late_penalty`, and `require_availability` are stored on the chore but are not emitted on this sensor; manage them in the [Admin Panel](Admin-Panel).
 
  
 ### `rewards` Array
@@ -274,8 +278,10 @@ Numeric count of total pending items.
 |-----------|------|-------------|
 | `pending_chore_completions` | int | Count of chores awaiting approval |
 | `pending_reward_claims` | int | Count of reward claims awaiting approval |
+| `pending_mandatory_misses` | int | Count of unresolved [mandatory-miss](Mandatory-Chores) review items |
 | `chore_completions` | list | Full details of pending chore completions |
 | `reward_claims` | list | Full details of pending reward claims |
+| `mandatory_misses` | list | Unresolved mandatory-miss review items (see below). See [Mandatory Chores](Mandatory-Chores) |
  
 **`chore_completions` entries:**
  
@@ -303,6 +309,23 @@ Numeric count of total pending items.
 | `reward_id` | Reward ID |
 | `cost` | Points cost |
 | `claimed_at` | ISO datetime |
+ 
+**`mandatory_misses` entries:**
+ 
+A pending [mandatory chore](Mandatory-Chores) miss, one per chore/child/day. Resolve with `apply_mandatory_penalty`, `postpone_mandatory_chore`, or `dismiss_mandatory_chore` (see [Services](Services#mandatory-chore-review-services-v420)).
+ 
+| Field | Description |
+|-------|-------------|
+| `id` | Miss ID (use with the mandatory-miss services as `miss_id`) |
+| `chore_id` | Chore ID |
+| `child_id` | Child ID |
+| `chore_name` | Chore display name |
+| `child_name` | Child display name |
+| `due_date` | ISO date the chore was missed |
+| `period_id` | The time-of-day period whose window closed (`anytime` for an all-day chore) |
+| `penalty_points` | Penalty snapshotted at miss time (applied by `apply_mandatory_penalty`) |
+| `postpone_count` | How many times this miss has been postponed |
+| `created_at` | ISO datetime the miss was recorded |
  
 ---
 
@@ -487,6 +510,18 @@ One button entity per child/chore combination and per child/reward combination:
  
 The reward claim button is only `available` (not greyed out) when the child has enough points.
  
+---
+
+## Calendar Entities (v4.2.0)
+
+One read-only calendar entity per child, created by the calendar platform and added automatically as children are created:
+
+| Entity | Description |
+|--------|-------------|
+| `calendar.taskmate_<child>` | Friendly name `TaskMate <child>` (icon `mdi:calendar-account`). Projects the child's upcoming chore occurrences from the recurrence/assignment engine — timed events inside the chore's time-of-day window, or all-day events for `anytime` chores. [Away](Vacation-Mode) periods appear as coalesced multi-day "Away" all-day events (chores are hidden on away days). The entity state is the current or next upcoming event. |
+
+Read-only — completing a chore from the calendar is not supported. See [Calendar](Calendar).
+
 ---
 
 ## Admin-Panel-Only Data (not entity attributes)

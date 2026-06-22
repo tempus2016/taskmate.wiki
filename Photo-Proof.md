@@ -49,10 +49,12 @@ The photo path is saved on the completion record as `photo_url` and persists wit
 
 ## Reviewing During Approval
 
-In the [Admin Panel](Admin-Panel) approvals list (and the [Approvals Card](Approvals-Card)), a completion that carries a `photo_url` shows a small thumbnail next to the entry. Clicking it opens the full image in a new tab (a **View photo** link). The parent then approves or rejects as usual:
+A completion that carries a `photo_url` shows a small thumbnail next to the entry. Clicking it opens the full image in a new tab (a **View photo** link). Since v4.0.1 the thumbnail renders not only in the [Admin Panel](Admin-Panel) approvals list, but also on the [Approvals Card](Approvals-Card) and the [Parent Dashboard](Dashboard-Cards) card. The parent then approves or rejects as usual:
 
 - **Approve** → points are awarded
 - **Reject** → completion removed, no points
+
+> **Note:** Browsers don't send the Home Assistant bearer token on a plain `<img>` request, so the sensor **signs the photo URL** (appending an `authSig` token) before handing it to the cards. This lets the evidence image load directly in the Approvals and Parent Dashboard cards without any extra authentication.
 
 ---
 
