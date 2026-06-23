@@ -15,10 +15,10 @@ The menu lists all existing rewards plus an **Add New Reward** option.
 | **Points cost** | ✅ | Fixed number of points required to earn this reward |
 | **Icon** |  | An MDI icon (dropdown picker) |
 | **Assigned to** |  | Which children can earn this reward. Leave empty = all children |
-| **Is Jackpot** |  | If enabled, pools points from all assigned children toward one shared reward |
+| **Is Jackpot** |  | If enabled, pools points from all assigned children toward one shared reward. Jackpots are **always pool-mode**, so the separate Pool Reward toggle is hidden when this is on |
 | **Quantity** |  | Limited stock count. Each approved claim decreases it by 1. When it reaches 0 the reward shows as **Sold Out**. Leave empty for unlimited. |
 | **Expiration Date** |  | ISO date after which the reward is no longer available. Expired rewards are hidden from claim buttons. Pool allocations for expired rewards are refunded automatically at midnight. Leave empty for no expiry. |
-| **Pool Reward (Savings Jar)** |  | If enabled, children deposit points into this reward's dedicated pool rather than spending from their global balance. See below. |
+| **Pool Reward (Savings Jar)** |  | If enabled, children deposit points into this reward's dedicated pool rather than spending from their global balance. See below. (Hidden for jackpots, which are always pooled.) |
 
 ### Pool Reward toggle (v3.0+)
 
@@ -69,14 +69,15 @@ The spending cap is **not** set on individual rewards — it is a family-wide co
 
 Once set, approving a reward claim that would take a child over their cap for the current period is blocked with a "Spending cap reached" error. The claim remains pending, so you can approve it after the period rolls over or reject it. Only approved claims count toward the cap. See [Rewards](Rewards#per-period-spending-cap-v400) for the full behaviour.
 
-## Jackpot + Pool
+## Jackpots are always pooled
 
-You can combine **Is Jackpot** and **Pool Reward** on the same reward. Behaviour:
+Enabling **Is Jackpot** automatically puts the reward in pool mode — there's no separate Pool Reward toggle to set (the editor hides it). This is because a jackpot's whole point is combining everyone's points, which only works via the pool. Behaviour:
 
 - The pool total is the sum of all contributing children's allocations
-- Each assigned child has their own `[+1] [+5] [+10]` buttons on their own card
+- Each assigned child has their own `[+1] [+5] [+10]` deposit buttons
 - Any assigned child can tap Redeem when the combined pool fills
 - On approval, each contributing child loses only their own share
+- A goal no single child could afford on their own is reached together
 
 ## Tips
 

@@ -19,7 +19,7 @@ entity: sensor.taskmate_overview
 | --- | --- | --- | --- |
 | `entity` | string | **required** | The TaskMate overview sensor, usually `sensor.taskmate_overview` |
 | `title` | string | `"Rewards"` | Card title displayed in the header |
-| `child_id` | string | _none_ | If set, only show rewards available to this child and enable per-child interactions (required for Pool Mode deposits) |
+| `child_id` | string | _none_ | If set, pin the card to this child (only their rewards, their interactions). If omitted, the card shows a **child picker** at the top so you can choose who is claiming/depositing — it defaults to the first child, so claim and deposit buttons work out of the box |
 | `show_child_badges` | boolean | `true` | Show which children can claim each reward as small badges |
 | `enable_pool_mode` | boolean | `false` | (v3.0+) Force all rewards on this card into Pool Mode, overriding per-reward flags |
 | `header_color` | string | `#e67e22` | Card header background colour |
@@ -72,7 +72,7 @@ entity: sensor.taskmate_overview
 title: "Family Rewards"
 ```
 
-Without a `child_id`, deposit buttons are disabled (children can't be attributed). Use a per-child setup for interactions.
+Without a `child_id`, the card shows a **child picker** and defaults to the first child, so claim and deposit buttons work immediately — tap a child's tab to switch who is claiming/depositing. Set `child_id` to pin the card to a single child (e.g. one card per child on a shared tablet).
 
 ## Pool Mode details
 
@@ -85,7 +85,7 @@ See [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) for the full guide.
 
 ## Jackpot rewards
 
-Rewards with **Is Jackpot** enabled pool points across all assigned children. In wallet mode the card shows a segmented bar with per-child colours. In pool mode the bar still segments by child but draws from each child's allocation; each assigned child's card shows their own deposit buttons.
+Rewards with **Is Jackpot** enabled pool points across all assigned children. Jackpots are **always pool-mode** (there's no separate Pool toggle — the editor hides it): the card shows pooled **deposit** buttons and a segmented progress bar coloured per child, drawn from each child's allocation. The combined pool fills as children contribute, and any assigned child can **Redeem** once it reaches the cost — so a goal no single child could afford alone is reached together.
 
 ## Per-period spending cap (v4.0.0)
 

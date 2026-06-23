@@ -61,7 +61,7 @@ Pool Mode requires an **active child** to attribute deposits. Two common setups:
 Recommended. Give each child their own rewards card with `child_id:` set to their own ID. Progress and deposit buttons show only for that child.
 
 ### Jackpot rewards for shared goals
-For community savings goals (a family pizza night), create a reward with **Is Jackpot** enabled and **Pool Reward** enabled. Each assigned child has their own deposit buttons on their own card; the combined pool fills as children contribute. Either child can tap Redeem when the pool fills; on approval each contributing child loses only their own share.
+For community savings goals (a family pizza night), create a reward with **Is Jackpot** enabled — jackpots are **always pool-mode**, so there's no separate Pool toggle to set (the editor hides it). Each assigned child has their own deposit buttons; the combined pool fills as children contribute. Any assigned child can tap Redeem when the pool fills; on approval each contributing child loses only their own share. This is how a goal no single child could afford is reached together.
 
 ## Behaviour details
 

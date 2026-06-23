@@ -49,7 +49,10 @@ The claim is removed but **the allocation stays full**. The child can hit Redeem
 In Pool Mode, earning points grows the **spendable balance** (shown at the top of the card). The LEGO bar only grows when the child taps a deposit button for that specific reward.
 
 ### How do jackpots work with Pool Mode?
-Each assigned child has their own deposit buttons on their own card. The combined jackpot pool fills as children contribute. Any assigned child can tap Redeem when it's full; on approval each contributing child loses only their own share.
+Jackpots are **always pool-mode** (enabling **Is Jackpot** hides the separate Pool toggle). Each assigned child has their own deposit buttons; the combined jackpot pool fills as children contribute. Any assigned child can tap Redeem when it's full; on approval each contributing child loses only their own share. This is how a goal no single child could afford alone gets reached together — combining everyone's points.
+
+### The Claim button on my Rewards Card is missing or won't work
+Make sure you're on **v4.2.1 or newer**. Earlier versions only showed a claim button when the card had a `child_id` set. As of v4.2.1 the card shows a **child picker** and defaults to the first child when `child_id` is omitted, so claiming works out of the box. For jackpot rewards you'll see pooled **deposit** buttons rather than a single claim button — that's expected (jackpots combine everyone's points).
 
 ### The deposit button says "Select a child to deposit" — why?
 The card has no `child_id` set, so TaskMate doesn't know which child is making the deposit. Either set `child_id:` in the card YAML, or use one card per child.
