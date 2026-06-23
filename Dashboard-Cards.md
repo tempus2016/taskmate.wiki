@@ -128,6 +128,7 @@ entity: sensor.taskmate_overview
 child_id: a8c8376a            # optional — filter to one child
 show_child_badges: true       # show assigned children on each reward
 enable_pool_mode: false       # force all rewards on this card into pool/savings-jar mode
+deposit_amounts: [1, 5, 10]   # quick-deposit button amounts for pool/jackpot rewards
 header_color: "#e67e22"
 ```
  
@@ -137,6 +138,7 @@ header_color: "#e67e22"
 - Claim button appears when the child can afford the reward
 - After claiming: shows "Awaiting parent approval" until approved
 - If no `child_id` set, a **Viewing as** dropdown appears below the header — select a child to activate claim buttons for them
+- **Pool / jackpot rewards** show quick-deposit buttons (set by `deposit_amounts`, default `[1, 5, 10]`) plus an **Amount** field for any custom value — see [Pool Mode](Pool-Mode-(Savings-Jars))
  
 ---
  
@@ -273,6 +275,7 @@ max_items: 30
 show_filter_chips: true       # All / Chores / Rewards / Adjustments chip bar
 accent_stripes: true          # coloured left stripe per row
 show_relative_time: true      # "5m ago" / "2h ago" labels
+show_undo: true               # set false to hide undo buttons (kid-friendly dashboards)
 header_color: "#2471a3"
 ```
  
@@ -284,7 +287,7 @@ header_color: "#2471a3"
  
 Grouped by Today / Yesterday / date.
  
-Reversible events show a per-action **Undo (↩)** button that rolls the event back.
+Reversible events show a per-action **Undo (↩)** button that rolls the event back. Set `show_undo: false` to hide these buttons — ideal for a children's dashboard where kids should see what they earned but not be able to reverse their own activity.
  
 **Redesign options:**
  
@@ -295,8 +298,9 @@ The card was redesigned for clearer visual hierarchy, in-card filtering, and acc
 | `show_filter_chips` | `true` | Shows the **All / Chores / Rewards / Adjustments** chip bar below the header for filtering the timeline in place |
 | `accent_stripes` | `true` | Adds a coloured left stripe to each row encoding approved / pending / penalty / reward by colour |
 | `show_relative_time` | `true` | Shows a relative `5m ago` / `2h ago` label alongside the absolute time |
+| `show_undo` | `true` | Shows the per-row **Undo (↩)** button. Set `false` for a kid-friendly dashboard so children can't reverse their own activity |
  
-All three are available in the visual card editor.
+All four are available in the visual card editor.
  
 ---
  

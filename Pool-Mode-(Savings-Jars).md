@@ -48,10 +48,22 @@ enable_pool_mode: true
 ## The workflow
 
 1. **Earn** — Child completes chores, their spendable balance grows
-2. **Deposit** — Child taps `[+1]`, `[+5]`, or `[+10]` on a specific reward. The deposit immediately moves from spendable to that reward's allocation.
+2. **Deposit** — Child taps a quick-deposit button (`[+1]`, `[+5]`, `[+10]` by default) on a specific reward, or types any value into the **Amount** field for larger goals. The deposit immediately moves from spendable to that reward's allocation.
 3. **Save** — Deposits accumulate in the pool. Spendable balance drops; the targeted reward's bar grows; other rewards are untouched.
 4. **Redeem** — When the pool hits 100 %, an animated green **Redeem** button appears. Tap it to create a pending claim.
 5. **Approve** — Parent approves via the TaskMate Approvals card. The allocation clears; the reward is granted.
+
+### Customising the deposit buttons
+
+The quick-deposit buttons default to `[+1]`, `[+5]`, `[+10]`. Set the **Rewards card**'s `deposit_amounts` option to change them — handy for high-value goals:
+
+```yaml
+type: custom:taskmate-rewards-card
+entity: sensor.taskmate_overview
+deposit_amounts: [10, 50, 100]
+```
+
+The free-form **Amount** field is always available regardless of the quick buttons, and any deposit is capped to the child's spendable balance and the pool's remaining room.
 
 ## Multi-child cards
 

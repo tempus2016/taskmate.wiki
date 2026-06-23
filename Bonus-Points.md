@@ -86,10 +86,11 @@ Children earn a bonus when they complete at least one chore every day Monday–S
 |---------|---------|-------|
 | Perfect Week Bonus | `on` | — |
 | Perfect Week Bonus Points | `50` | `10` – `500` |
+| Perfect week needs all tasks (`perfect_week_requires_all_chores`) | `off` | on / off |
  
 **How it works:**
 - Checked automatically every **Monday at midnight**
-- Requires at least one **approved** chore completion on each of the 7 days (Mon–Sun)
+- Requires at least one **approved** chore completion on each of the 7 days (Mon–Sun) — or, with **Perfect week needs all tasks** enabled, *every* chore due that day must be done before the day counts
 - Each week is awarded once per child — duplicates are prevented even if the check runs twice
 - The awarded weeks are stored as a list of Monday ISO dates on the child record
 - The bonus is logged in the activity feed
@@ -101,6 +102,7 @@ Children earn a bonus when they complete at least one chore every day Monday–S
 ### How Streaks Work
  
 - A streak increments when a child completes at least one chore on a given day
+- With **Streak needs all tasks** (`streak_requires_all_chores`) enabled, the day only counts once *every* chore due that day is done
 - Streaks are checked every night at **midnight** by the coordinator scheduler
 - The check compares `last_completion_date` against today's date
  
@@ -128,8 +130,10 @@ All bonus settings in one place:
 | Weekend Points Multiplier | `2.0` | Multiplier on Sat/Sun — set `1.0` to disable |
 | Streak Milestone Bonuses | `on` | Master toggle for all milestone bonuses |
 | Streak Milestone Configuration | `3:5, 7:10, 14:20, 30:50, 60:100, 100:200` | Custom `days:points` pairs |
+| Streak needs all tasks | `off` | Only extend a streak once every chore due that day is done |
 | Perfect Week Bonus | `on` | Toggle perfect week bonus |
 | Perfect Week Bonus Points | `50` | Points awarded per perfect week |
+| Perfect week needs all tasks | `off` | A day counts only when every chore due that day is done |
 | Streak Reset Mode | `reset` | `reset` or `pause` |
 | History Days to Keep | `90` | Completion history retention: 30–365 days |
 | Notification Service | *(empty)* | HA notify service for approval alerts e.g. `notify.mobile_app_your_phone` |

@@ -42,6 +42,8 @@ The **Chores** table collapses each row's per-row actions into a **⋮ kebab men
 
 This also fixed the wide-screen horizontal scrolling the old inline button row caused.
 
+**v4.3.0:** the **Edit** and **⋮** controls now sit inside the pinned task-name column, so they stay reachable next to each chore's title even when a wide table scrolls horizontally — no more scrolling to the far right to reach a row's actions. In bulk-select mode the name column un-pins and the actions scroll with it.
+
 ![Chore row actions in the kebab menu](images/admin-chore-kebab.png)
 
 ### Reward Management
