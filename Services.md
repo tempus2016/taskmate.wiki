@@ -324,6 +324,23 @@ data:
 
 Removes the points credited at approval, reverses the associated `PointsTransaction`, and moves the completion back into the pending-approvals queue. See [Points Economy](Points-Economy).
 
+### `taskmate.record_allowance_payout` (v4.4.0)
+Convert a child's points into a real-money allowance payout — deducts the points and records the payout in the allowance ledger at the configured fixed conversion rate. Parent-controlled and audit-logged. See [Allowance](Allowance).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+| `points` | ✅ | Points to convert to cash and deduct (1–100000) |
+
+```yaml
+service: taskmate.record_allowance_payout
+data:
+  child_id: ef19c56175c14bd9
+  points: 100
+```
+
+Deducts `points` from the child (logging a `Allowance payout` `PointsTransaction`) and appends a ledger entry recording the cash `amount` (`points ÷ allowance_rate`, rounded to 2 dp) and `currency`. Requires [Allowance](Allowance) to be enabled (`allowance_enabled`); raises an error otherwise. Fires the `taskmate_allowance_paid` event. See [Allowance](Allowance).
+
 ## Penalty services
 
 ### `taskmate.add_penalty`
@@ -622,7 +639,7 @@ Several services trigger additional actions beyond their primary purpose:
 
 The full set of `taskmate.*` services registered by the integration:
 
-`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `reject_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`.
+`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `reject_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `record_allowance_payout`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`.
 
 ## Related
 
@@ -631,3 +648,4 @@ The full set of `taskmate.*` services registered by the integration:
 - [Gifting Points](Gifting-Points), [Chore Swaps](Chore-Swaps), [Avatars](Avatars), [Difficulty Tiers](Difficulty-Tiers), [Photo Proof](Photo-Proof) — v4.0.0 feature pages
 - [Mandatory Chores](Mandatory-Chores) — feature context for the mandatory-miss review services (v4.2.0)
 - [Points Economy](Points-Economy) — context for the undo services
+- [Allowance](Allowance) — feature context for the allowance payout service (v4.4.0)

@@ -1,4 +1,4 @@
-TaskMate includes 18 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 20 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -41,6 +41,8 @@ Everything else is optional and can be added later as you explore:
 | Calendar Card | Day-by-day view of chore assignments |
 | Overview Card | At-a-glance summary for parents |
 | Reorder Card | Customising chore display order per child |
+| Family Goal Card | Tracking progress toward a shared co-op family goal |
+| Photo Gallery Card | Browsing submitted chore-proof photos |
 
 ---
 
@@ -398,7 +400,7 @@ header_color: "#7d3c98"
 ```yaml
 type: custom:taskmate-leaderboard-card
 entity: sensor.taskmate_overview
-sort_by: points               # points | streak | weekly
+sort_by: points               # points | streak | weekly | career | season
 show_streak: true
 show_weekly: true
 header_color: "#b7950b"
@@ -407,6 +409,7 @@ header_color: "#b7950b"
 **Behaviour:**
 - Top 3 get gold/silver/bronze styling
 - For single-child households: automatically shows personal bests (best streak, total chores, weekly points, total earned) instead of a ranking
+- **`sort_by: season`** ranks children by their points earned in the current calendar month and shows a champion banner naming the latest monthly winner. The leaderboard becomes a fresh contest that resets on the 1st of each month — see [Leaderboard Seasons](Leaderboard-Seasons)
  
 ---
 
@@ -527,6 +530,52 @@ header_color: "#764ba2"
 - Listens for `taskmate_badge_earned` bus events for real-time highlighting
 
 See [Achievement Badges](Achievement-Badges) for full details on tiers, criteria, and services.
+
+---
+
+## Family Goal Card
+
+**Purpose:** Shows the household's progress toward the shared co-op family goal — everyone's combined points measured against a single target, with the reward shown beneath.
+
+**Default header colour:** Teal `#16a085`
+
+```yaml
+type: custom:taskmate-family-goal-card
+entity: sensor.taskmate_overview
+title: Family Goal             # optional — custom card title
+header_color: "#16a085"
+```
+
+**Behaviour:**
+- Displays a progress bar from the combined family balance toward the goal target, with a percentage
+- Shows the goal's reward, and a celebration state once the target is reached
+- If no family goal is enabled, the card shows a friendly "no goal set" placeholder
+
+The goal itself is enabled and configured in [Settings](Settings). See [Family Goals](Family-Goals) for the full feature.
+
+---
+
+## Photo Gallery Card
+
+**Purpose:** A history grid of submitted chore-evidence photos, captioned with the child, chore, and date.
+
+**Default header colour:** Slate `#5d6d7e`
+
+```yaml
+type: custom:taskmate-photo-gallery-card
+entity: sensor.taskmate_activity
+title: Proof Photos            # optional — custom card title
+max: 40                        # optional — limit the number of photos shown
+header_color: "#5d6d7e"
+```
+
+**Behaviour:**
+- Renders a thumbnail grid of completions that carried a proof photo
+- Tap a thumbnail to open the full image in a new tab
+- Completions still awaiting approval are flagged **pending** in their caption
+- Note this card reads the **activity** sensor (`sensor.taskmate_activity`), not the overview sensor
+
+See [Photo Proof](Photo-Proof) for how proof photos are captured and reviewed.
 
 ---
 

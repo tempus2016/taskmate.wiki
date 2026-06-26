@@ -1,4 +1,6 @@
 TaskMate supports two scheduling modes for chores, set during the add/edit chore flow.
+
+> **Note:** Whatever the schedule, a chore's availability can additionally be gated by [Chore Dependencies](Chore-Dependencies). A chore that is scheduled and due today may still stay locked until its prerequisite chores are completed and approved for that child today.
  
 ---
  

@@ -73,6 +73,20 @@ A random daily chance for each child to receive a surprise points bonus — a sm
 
 ---
 
+## Negative Balances
+
+By default a child's balance can never drop below zero: if a penalty or deduction is larger than what they hold, the balance simply floors at **0** and only the points they actually had are taken. This keeps things simple for younger children — you can't owe points.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Allow negative balance** | `off` | Let penalties take a child's balance below zero instead of stopping at zero |
+
+Turn **Allow negative balance** (`allow_negative_balance`) on if you'd rather a deduction takes the **full** amount even when it pushes the balance into the negative — modelling a small "debt" the child has to earn back before they're spending again. With it on, a 30-point penalty on a child holding 20 points leaves them at **−10** rather than **0**.
+
+This only changes how far a penalty can push the balance; everything else — career score, earned totals — is unaffected. The toggle lives alongside the other point mechanics in the Admin Panel settings.
+
+---
+
 ## Per-Action Undo
 
 Applied the wrong penalty, awarded a bonus to the wrong child, or approved a chore by mistake? From v4.1.0 the **Activity card** puts a per-row **Undo (↩)** button on every reversible event. Tapping it opens a confirm dialog before anything changes.
@@ -124,6 +138,7 @@ See [Dashboard Cards](Dashboard-Cards) for the Activity card and [Services](Serv
 
 - [Bonus Points](Bonus-Points) — weekend multiplier, streak milestones, perfect week
 - [Gifting Points](Gifting-Points) — child-to-child point transfers
+- [Allowance](Allowance) — convert points into a real-money payout
 - [Rewards](Rewards) — spending caps and reward stock
 - [Settings](Settings) — full settings reference
 - [Services](Services) — service-call reference

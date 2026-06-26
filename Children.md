@@ -13,6 +13,7 @@ Access via **Settings → Integrations → TaskMate → Configure → Manage Chi
 | **Availability Entity** | Optional HA entity (e.g. a `binary_sensor` or `input_boolean`). When the entity's state is not in the recognised "available" set, the child is treated as unavailable — chores with **Require Availability** enabled will skip them in rotation. |
 | **Availability Inverted** | Flips the availability logic — when enabled, recognised "available" states (`on`, `home`, `available`, `present`, `true`) mean the child is **unavailable** instead. Useful for entities like `binary_sensor.child_at_school` where `on` means the child is away. |
 | **Unavailability Entity** | Optional second HA entity for a busy/away state (e.g. a school calendar sensor). When this entity's state is in the "available" set, the child is treated as **busy**. Combined logic: `final_available = availability_ok AND NOT busy`. |
+| **Quiet Hours** | Optional per-child do-not-disturb window. While the local time is inside the window, this child's notifications are held back. Set in the Notifications tab. See [Quiet Hours](Quiet-Hours). |
  
 ---
  
@@ -96,6 +97,8 @@ Each child stores the following data internally:
 | `unavailability_entity` | Optional second HA entity for a busy/away state |
 | `linked_user_id` | (v4.0+) HA user ID linked to this child; when set, only that user (or an admin) may self-serve as this child |
 | `notify_service` | Optional per-child `notify.*` service override |
+| `quiet_hours_start` | (v4.4+) Start of the do-not-disturb window in `HH:MM` (24h); empty = disabled. See [Quiet Hours](Quiet-Hours) |
+| `quiet_hours_end` | (v4.4+) End of the do-not-disturb window in `HH:MM` (24h, exclusive); a start later than the end is an overnight window. See [Quiet Hours](Quiet-Hours) |
  
 ---
  
@@ -127,5 +130,6 @@ Pending reward claims reserve points but do not deduct them until the parent app
 
 - [Levels and XP](Levels-and-XP) — how lifetime points drive levels
 - [Avatars](Avatars) — avatar catalogue and unlock requirements
+- [Quiet Hours](Quiet-Hours) — the per-child do-not-disturb window
 - [Settings](Settings) — XP-per-level and other per-family settings
 - [Sensor Reference](Sensor-Reference) — per-child sensor attributes

@@ -31,6 +31,9 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `time_periods` | list | (v4.0+) Custom time-of-day periods — each `id`, `label`, `start`, `end`, `icon`. See [Settings](Settings#time-of-day-periods-v400) |
 | `vacation_active` / `vacation_name` / `vacation_end` | bool / string | (v4.0+) Active [vacation period](Vacation-Mode) state |
 | `vacation_periods` | list | (v4.0+) All configured vacation periods (`id`, `name`, `start`, `end`) |
+| `family_goal` | object | (v4.4.0) Shared co-op [family goal](Family-Goals) state (`enabled`, `name`, `target`, `progress`, `reward`, `achieved`) |
+| `season_month` | string | (v4.4.0) Current leaderboard season month, `YYYY-MM`. See [Leaderboard Seasons](Leaderboard-Seasons) |
+| `season_champions` | list | (v4.4.0) Past monthly leaderboard champions (newest first, up to 12) |
 | Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus` |
 
 > **Note:** Heavy lists (`chores`, `rewards`, `todays_completions`, `recent_completions`, `recent_transactions`, `pending_reward_claims`, `pool_allocations`) have been moved to companion sensors (`sensor.taskmate_chores`, `sensor.taskmate_rewards`, `sensor.taskmate_activity`). Cards merge them transparently via the `__taskmate_attrs` helper. See [Sensor Reference](Sensor-Reference) for full details.
@@ -54,6 +57,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `total_chores_completed` | int | Lifetime chores completed |
 | `current_streak` | int | Current consecutive-day streak |
 | `best_streak` | int | Highest streak achieved |
+| `season_points` | int | (v4.4.0) Points earned this leaderboard season (current month). See [Leaderboard Seasons](Leaderboard-Seasons) |
 | `last_completion_date` | string \| null | ISO date of last completion |
 | `streak_paused` | bool | `true` if streak is currently paused |
 | `streak_milestones_achieved` | list[int] | Streak milestones unlocked |
@@ -160,7 +164,7 @@ The overview sensor's heavy data has been split across companion sensors to stay
 | `sensor.taskmate_chores` | Chore count | `chores`, `todays_completions` |
 | `sensor.taskmate_chore_availability` | Available chore/child pairs | `chore_availability` (matrix `{chore_id: {child_id: bool}}`) |
 | `sensor.taskmate_rewards` | Reward count | `rewards`, `pending_reward_claims`, `pool_allocations` |
-| `sensor.taskmate_activity` | All-time completion count | `recent_completions` (max 35), `recent_transactions` (max 20) |
+| `sensor.taskmate_activity` | All-time completion count | `recent_completions` (max 35), `recent_transactions` (max 20), `career_score_history`, `photo_gallery` (v4.4.0, max 40) |
 | `sensor.taskmate_incentives` | Penalty + bonus count | `penalties`, `bonuses`, `task_groups` |
 
 See [Sensor Reference](Sensor-Reference) for full attribute details.
@@ -169,6 +173,15 @@ See [Sensor Reference](Sensor-Reference) for full attribute details.
 
 (v4.2.0) One read-only calendar entity per child — **`calendar.taskmate_<child>`** (friendly name `TaskMate <child>`). It projects the child's upcoming chore occurrences and shows [away periods](Vacation-Mode) as all-day "Away" events; the state is the next upcoming event. See [Calendar](Calendar) and [Sensor Reference](Sensor-Reference#calendar-entities-v420).
 
+## To-do and configuration entities
+
+(v4.4.0) TaskMate also creates:
+
+- **`todo.taskmate_<child>`** — one to-do list per child of the chores they still need to do today; checking an item off completes that chore.
+- **`number.taskmate_weekend_multiplier`**, **`number.taskmate_perfect_week_bonus`**, **`select.taskmate_streak_reset_mode`**, **`select.taskmate_card_design`** — key settings surfaced as entities, in sync with the admin panel.
+
+See [Sensor Reference](Sensor-Reference#configuration-entities-v440) and [Configuration Entities](Configuration-Entities).
+
 ## Related
 
 - [Services](Services) — services that modify these attributes
@@ -176,3 +189,4 @@ See [Sensor Reference](Sensor-Reference) for full attribute details.
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for the v3.0 pool attributes
 - [Levels and XP](Levels-and-XP), [Quests](Quests), [Challenges](Challenges), [Avatars](Avatars), [Vacation Mode](Vacation-Mode) — v4.0.0 features that surface in these attributes
 - [Mandatory Chores](Mandatory-Chores), [Card Design Styles](Card-Design-Styles), [Calendar](Calendar) — v4.1.0–v4.2.0 features that surface in these attributes
+- [Family Goals](Family-Goals), [Leaderboard Seasons](Leaderboard-Seasons), [Allowance](Allowance), [Photo Proof](Photo-Proof), [Configuration Entities](Configuration-Entities) — v4.4.0 features that surface in these attributes

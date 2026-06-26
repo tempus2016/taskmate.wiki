@@ -27,6 +27,12 @@ If there are no children, no digest is sent.
 
 ---
 
+## Monthly Report
+
+For a longer-period view, there is now also a **monthly report** (the `monthly_report` notification). It fires on the **1st of each month** at 18:00 and recaps the **previous calendar month** for each child — chores completed, points earned, level and best streak. Like the weekly digest it has the parent audience, is delivered through the standard [notification system](Notifications), and is **off by default**. Enable and route the **Monthly report** type on the Notifications tab the same way as the weekly digest.
+
+---
+
 ## Audience & Target
 
 The digest has the **parent** audience. It is delivered through the standard [notification system](Notifications), so it goes to the parent recipients you have enabled for the **Weekly digest** type in the recipient routing matrix, plus the usual persistent notification in Home Assistant.
@@ -49,5 +55,5 @@ The matching `taskmate_weekly_digest` bus event carries the rendered `summary` a
 
 ## Related
 
-- [Notifications](Notifications) — the notification system that delivers the digest
+- [Notifications](Notifications) — the notification system that delivers the digest and monthly report
 - [Admin Panel](Admin-Panel) — where to enable and route it

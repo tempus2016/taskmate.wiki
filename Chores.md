@@ -18,6 +18,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window. `one_shot` — single-use task, valid for one day only. See [Chore Scheduling](Chore-Scheduling). |
 | **Due Days** | none | Days of the week this chore is scheduled — see below |
 | **Assigned To** | all children | Which children this chore belongs to — leave empty for all |
+| **Depends On** | none | Prerequisite chores (`depends_on`); this chore stays locked until they're all approved for the child today. See [Chore Dependencies](Chore-Dependencies). |
 | **Requires Approval** | `true` | If on, completion is pending until a parent approves it |
 | **Require Photo Proof** | `false` | If on, completions always require parent approval; an attached evidence photo shows in approvals. See [Photo Proof](Photo-Proof). |
 | **Mandatory chore** | `false` | If on (`mandatory`), the chore is flagged as required and a parent can apply a penalty when it's missed. See [Mandatory Chores](Mandatory-Chores). |

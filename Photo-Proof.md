@@ -58,6 +58,26 @@ A completion that carries a `photo_url` shows a small thumbnail next to the entr
 
 ---
 
+## Browsing Past Photos — the Photo Gallery Card
+
+To look back over evidence photos after they've been approved, add the **Photo Gallery Card** (`custom:taskmate-photo-gallery-card`). It shows a grid of thumbnails for every chore completion that carried a proof photo, each captioned with the child, the chore, and the date.
+
+```yaml
+type: custom:taskmate-photo-gallery-card
+entity: sensor.taskmate_activity
+title: Proof Photos          # optional — custom card title
+max: 40                      # optional — limit the number of photos shown
+header_color: "#5d6d7e"
+```
+
+- Tap a thumbnail to open the full image in a new tab.
+- Completions still awaiting approval are marked **pending** in their caption.
+- The grid is backed by the `photo_gallery` attribute on the activity sensor (`sensor.taskmate_activity`). As with the approvals views, each photo path is signed before display so the image loads without extra authentication.
+
+See [Dashboard Cards](Dashboard-Cards) for the full list of TaskMate cards.
+
+---
+
 ## Related
 
 - [Chores](Chores) — chore configuration, approvals, and completing on behalf

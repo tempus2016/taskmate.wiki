@@ -62,6 +62,46 @@ See [Dashboard Cards](Dashboard-Cards) for the full card reference.
 
 ---
 
+## Calendar Subscription (ICS Feed)
+
+As well as the per-child HA calendar entities above, TaskMate can publish your upcoming chores as a single subscribable **ICS feed** you can add to Google Calendar, Apple Calendar, Outlook, or any app that accepts a calendar URL. Unlike the HA entities — which live inside Home Assistant — this feed is an external link, so a parent (or child) can see upcoming chores in their everyday calendar app without opening HA.
+
+The feed is served read-only at:
+
+```
+/api/taskmate/calendar.ics?token=<token>
+```
+
+It covers the same horizon as the calendar entities, controlled by the **Calendar projection** setting.
+
+### Finding the Subscribe URL
+
+The subscribe link lives in the **Admin Panel → Settings**, in the **Calendar subscription** section.
+
+1. Open the **TaskMate** panel in the HA sidebar and go to **Settings**.
+2. Scroll to **Calendar subscription** and click **Show subscribe link**.
+3. The full URL (including its token) appears in a read-only box. Use **Copy** to put it on the clipboard.
+
+### Subscribing in a Calendar App
+
+Add the copied URL as a **subscribed / internet calendar** in your app:
+
+- **Google Calendar** — *Other calendars → + → From URL → paste the link*
+- **Apple Calendar** — *File → New Calendar Subscription… → paste the link* (iOS: *Settings → Calendar → Accounts → Add Account → Other → Add Subscribed Calendar*)
+- **Outlook** — *Add calendar → Subscribe from web → paste the link*
+
+The feed is **read-only**: chores appear as events, but you can't complete or change anything from the calendar app. Use a child card or the [Approvals Card](Approvals-Card) for that.
+
+### The Token, and Regenerating It
+
+The URL is **token-protected** — it's public-by-link (a calendar app can't sign in to Home Assistant), so anyone with the full link can read the feed. Treat it like a private link and share it carefully.
+
+If a link is ever shared too widely, click **Regenerate link** in the same Settings section. This issues a **new token and a new URL, and immediately invalidates the old one** — any app still subscribed to the previous link stops receiving the feed and must be re-subscribed with the new URL.
+
+> **Per-child HA calendars vs. the ICS feed:** the [per-child calendar entities](#per-child-calendar-entities) are separate Home Assistant calendars used *inside* HA (dashboards, automations, the calendar card). The ICS subscription is a single external feed you add to an *outside* calendar app. They're independent — using one doesn't require the other.
+
+---
+
 ## Related
 
 - [Dashboard Cards](Dashboard-Cards) — the `taskmate-calendar-card` and other cards

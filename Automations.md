@@ -165,6 +165,50 @@ actions:
 
 ---
 
+## Blueprint Pack
+
+TaskMate ships a set of ready-made Home Assistant **automation blueprints** so you can react to the most common TaskMate moments without writing the trigger and condition logic yourself. Each blueprint fires on a TaskMate bus event and lets you pick the action to run — flash a light, play a sound, announce on a speaker, run a scene, send a notification, and so on.
+
+| Blueprint | Fires on | Use it for | Inputs |
+|-----------|----------|-----------|--------|
+| `chore_completed.yaml` | `taskmate_chore_completed` | Reward a completed chore — flash a light, play a chime, post a message | **Only this child** (optional name to restrict to one child; blank = all) and your **Action** |
+| `level_up.yaml` | `taskmate_level_up` | Celebrate when a child reaches a new XP level | **Only this child** (optional) and your **Action** |
+| `reward_approved.yaml` | `taskmate_reward_approved` | React when a reward claim is approved — announce it, unlock a smart plug for the games console | **Only this child** (optional) and your **Action** |
+| `mandatory_missed.yaml` | `taskmate_mandatory_missed` | React when a mandatory chore's time window closes incomplete — pause the TV, turn a light red, alert a parent | Your **Action** (fires for every child) |
+
+The first three accept an optional **Only this child** name: leave it blank to react to every child, or enter a child's exact name to restrict the automation to them. `mandatory_missed` has no child filter — it runs for any missed mandatory chore. (For more control, you can still build your own automation off these events directly — see [Bus Events Reference](#bus-events-reference) above.)
+
+### Importing a blueprint
+
+In Home Assistant, go to **Settings → Automations & scenes → Blueprints → Import blueprint**, then paste the raw URL of the blueprint you want, for example:
+
+```
+https://github.com/tempus2016/taskmate/blob/main/blueprints/automation/taskmate/chore_completed.yaml
+```
+
+Then choose **Create automation → (the imported blueprint)**, optionally set the child name, and pick your action.
+
+### Event data in your action
+
+The triggering event is available to your action's templates as `trigger.event.data`:
+
+| Blueprint event | Available fields |
+|-----------------|------------------|
+| `taskmate_chore_completed` | `child_name`, `chore_name`, `points`, `difficulty` |
+| `taskmate_level_up` | `child_name`, `level` |
+| `taskmate_reward_approved` | `child_name`, `reward_name`, `cost` |
+| `taskmate_mandatory_missed` | `child_id`, `chore_id`, `period_id`, `penalty_points` |
+
+For example, an action that announces who finished what:
+
+```yaml
+service: notify.mobile_app_johns_phone
+data:
+  message: "{{ trigger.event.data.child_name }} finished {{ trigger.event.data.chore_name }}!"
+```
+
+---
+
 ## Example Automations
 
 ---

@@ -25,8 +25,10 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Bonus Subtasks](Bonus-Subtasks) | Optional extra-credit tasks within a chore |
 | [Photo Proof](Photo-Proof) | Require a photo as evidence before approval |
 | [Chore Swaps](Chore-Swaps) | Siblings swap a chore with parent approval |
+| [Chore Dependencies](Chore-Dependencies) | Lock a chore until its prerequisite chores are approved that day |
+| [To-Do Lists](To-Do-Lists) | Each child's due chores as a native HA To-do list entity |
 | [Vacation Mode](Vacation-Mode) | Pause chores and freeze streaks during time off |
-| [Calendar](Calendar) | Per-child HA calendar entities for chores and away days |
+| [Calendar](Calendar) | Per-child HA calendar entities, plus an ICS subscription feed |
 | [Dynamic Chore Visibility](Dynamic-Chore-Visibility) | Show/hide chores based on HA entity state |
 
 ## Points, Rewards & Economy
@@ -39,8 +41,10 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
 | [Bonuses](Bonuses) | Reusable point awards for positive behaviour |
 | [Penalties](Penalties) | Named point deductions for unwanted behaviour |
-| [Points Economy](Points-Economy) | Savings interest, points decay, surprise bonus, and undo |
+| [Points Economy](Points-Economy) | Savings interest, points decay, surprise bonus, negative-balance policy, and undo |
 | [Gifting Points](Gifting-Points) | Parent-controlled child-to-child point transfers |
+| [Allowance](Allowance) | Convert points into a real-money allowance with a payout ledger |
+| [Family Goals](Family-Goals) | A shared co-op target the whole family works toward together |
 
 ## Gamification
 
@@ -52,13 +56,16 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Challenges](Challenges) | Daily and weekly targets that reset automatically |
 | [Avatars](Avatars) | Unlockable avatars gated by level, points, or streak |
 | [Celebrations](Celebrations) | Tiered celebration moments for big achievements |
+| [Leaderboard Seasons](Leaderboard-Seasons) | Monthly leaderboard reset with a recorded champion |
 
 ## Notifications & Admin
 
 | Topic | Description |
 |-------|-------------|
 | [Notifications](Notifications) | Built-in alerts, scheduled notifications, actionable callbacks, and bus events |
-| [Weekly Digest](Weekly-Digest) | A weekly summary sent to parents |
+| [Quiet Hours](Quiet-Hours) | Per-child do-not-disturb windows that suppress notifications |
+| [Reminder Escalation](Reminder-Escalation) | Nudge → reminder → parent alert for an unfinished mandatory chore |
+| [Weekly Digest](Weekly-Digest) | A weekly summary sent to parents, plus a monthly report |
 | [Admin Audit Log](Admin-Audit-Log) | Who changed what, and when |
 | [Backup & Restore](Backup-and-Restore) | Export and import your TaskMate configuration |
 
@@ -66,11 +73,13 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 
 | Topic | Description |
 |-------|-------------|
-| [Dashboard Cards](Dashboard-Cards) | All 18 Lovelace cards |
+| [Dashboard Cards](Dashboard-Cards) | All 20 Lovelace cards |
 | [Card Design Styles](Card-Design-Styles) | Per-card visual themes: Classic, Playroom, Console, Clean Pro |
+| [Configuration Entities](Configuration-Entities) | Key settings exposed as HA number/select entities |
+| [Voice Assistants](Voice-Assistants) | Ask Assist about chores and points with conversation intents |
 | [Services](Services) | All callable services with examples |
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
-| [Automations](Automations) | Bus events, internal tasks, and example automations |
+| [Automations](Automations) | Bus events, blueprint pack, internal tasks, and example automations |
 | [Localization](Localization) | Supported languages and translation |
 | [Troubleshooting](Troubleshooting) | Common issues and fixes |
 | [FAQ](FAQ) | Frequently asked questions |
@@ -117,9 +126,15 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 
 **Bonus Subtasks** — Optional extra-credit tasks within a chore that unlock after the parent chore is completed.
 
+**Allowance** — Convert a child's points into a real-money allowance at a fixed rate, recorded in a payout ledger. See [Allowance](Allowance).
+
+**Family Goals** — A single shared target the whole family contributes to; when their combined points reach it, everyone earns the reward. See [Family Goals](Family-Goals).
+
+**Chore Dependencies** — A chore can stay locked until its prerequisite chores are approved that day, letting you build ordered chains. See [Chore Dependencies](Chore-Dependencies).
+
 ---
 
 ## Version
-Current: **4.3.0**  
+Current: **4.4.0**  
 Requires: Home Assistant 2024.1+  
 License: MIT

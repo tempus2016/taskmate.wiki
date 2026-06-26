@@ -36,6 +36,11 @@ TaskMate ships with these built-in notification types:
 | **Level Up** | `level_up` | Both | No | No | Off |
 | **Celebration** | `celebration` | Both | No | No | Off |
 | **Weekly Digest** | `weekly_digest` | Parents | No | No | Off |
+| **Mandatory Reminder** | `mandatory_reminder` | Children | No | No | Off |
+| **Mandatory Parent Alert** | `mandatory_parent_alert` | Parents | No | No | Off |
+| **Monthly Report** | `monthly_report` | Parents | No | No | Off |
+| **Season Champion** | `season_champion` | Both | No | No | Off |
+| **Family Goal Reached** | `family_goal_reached` | Both | No | No | Off |
 
 ### Bedtime Reminder
 
@@ -82,6 +87,26 @@ The matching `taskmate_celebration` bus event always fires regardless of this no
 
 A Sunday-evening recap sent to parents summarising each child's week. **Off by default.** See [Weekly Digest](Weekly-Digest) for the schedule, contents and configuration.
 
+### Mandatory Reminder
+
+Nudges a child whose [mandatory chore](Mandatory-Chores) is overdue, then reminds them again after the escalation delay. Sent only to the affected child, and held back during that child's [quiet hours](Quiet-Hours). **Off by default.** This is the child-facing half of the [Reminder Escalation](Reminder-Escalation) ladder.
+
+### Mandatory Parent Alert
+
+Alerts a parent when a child's [mandatory chore](Mandatory-Chores) is still incomplete after the parent escalation delay. **Off by default.** This is the top rung of the [Reminder Escalation](Reminder-Escalation) ladder.
+
+### Monthly Report
+
+A per-child recap of the previous calendar month — chores completed, points earned, level and best streak — sent to parents on the **1st of each month**. It is the longer-period sibling of the weekly digest. **Off by default.** See [Weekly Digest](Weekly-Digest).
+
+### Season Champion
+
+Announces the winner of the previous month's leaderboard at the start of a new month. **Off by default.**
+
+### Family Goal Reached
+
+Fires when the family hits a shared points goal. **Off by default.**
+
 ---
 
 ## Notification Messages
@@ -100,6 +125,11 @@ Each built-in type has a fixed message template:
 | Level Up | `"{child_name} reached level {level}! 🎉"` |
 | Celebration | `"🎉 {message}"` |
 | Weekly Digest | `"TaskMate weekly digest:\n{summary}"` |
+| Mandatory Reminder | `"{child_name}, you still need to do '{chore_name}'."` |
+| Mandatory Parent Alert | `"{child_name} still hasn't done the mandatory chore '{chore_name}'."` |
+| Monthly Report | `"TaskMate {month} report:\n{summary}"` |
+| Season Champion | `"🏆 {child_name} won the {month} leaderboard with {points} {points_name}!"` |
+| Family Goal Reached | `"🎉 Family goal reached: {goal_name}! Time for {goal_reward}."` |
 
 ---
 
@@ -325,7 +355,9 @@ Unlike the old single-service setting, the v3.9.0 notification system natively s
 
 - [Admin Panel](Admin-Panel) — where to configure notifications
 - [Achievement Badges](Achievement-Badges) — badge_earned notifications
-- [Weekly Digest](Weekly-Digest) — the Sunday parent summary
+- [Weekly Digest](Weekly-Digest) — the Sunday parent summary (and monthly report)
+- [Quiet Hours](Quiet-Hours) — per-child do-not-disturb window
+- [Reminder Escalation](Reminder-Escalation) — the mandatory-chore nudge → reminder → parent-alert ladder
 - [Automations](Automations) — full event reference and automation examples
 - [Services](Services) — underlying services
 - [Settings](Settings) — legacy notification service setting

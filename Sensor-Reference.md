@@ -40,6 +40,9 @@ The main overview sensor. Carries scalar stats and the compact per-child summary
 | `vacation_name` | string | Name of the active vacation period (empty when none) |
 | `vacation_end` | string | ISO end date of the active vacation period (empty when none) |
 | `vacation_periods` | list | All configured vacation periods — each has `id`, `name`, `start`, `end`. See [Vacation Mode](Vacation-Mode) |
+| `family_goal` | object | (v4.4.0) Shared co-op [family goal](Family-Goals) state — `enabled` (bool), `name` (string), `target` (int), `reward` (string), `progress` (int — combined current points), `achieved` (bool). See [Family Goals](Family-Goals) |
+| `season_month` | string | (v4.4.0) Current leaderboard season month, `YYYY-MM` |
+| `season_champions` | list | (v4.4.0) Past monthly leaderboard champions (newest first, up to 12). See [Leaderboard Seasons](Leaderboard-Seasons) |
 
 > **Note:** Level/XP, quest, challenge, and avatar-unlock data are carried **per child** inside the `children` array (see below), not as top-level attributes. See [Levels and XP](Levels-and-XP), [Quests](Quests), [Challenges](Challenges), [Avatars](Avatars).
 
@@ -64,6 +67,7 @@ Each entry in the `children` array:
 | `total_chores_completed` | int | All-time completions |
 | `current_streak` | int | Current consecutive day streak |
 | `best_streak` | int | Best streak ever |
+| `season_points` | int | (v4.4.0) Points earned this leaderboard season (current month). See [Leaderboard Seasons](Leaderboard-Seasons) |
 | `pending_points` | int | Points held by pending approvals |
 | `committed_points` | int | Points reserved by pending reward claims |
 | `chore_order` | list | Custom chore display order |
@@ -404,6 +408,7 @@ Recent completion and transaction history.
 | `recent_completions` | list | Up to 35 most recent completions (see `recent_completions` array above) |
 | `recent_transactions` | list | Up to 20 most recent point adjustments and reward events (see `recent_transactions` array above) |
 | `career_score_history` | dict | `{child_id: [...]}` — recorded career-score snapshots per child, for trend charts |
+| `photo_gallery` | list | (v4.4.0) Recent completions carrying a [photo proof](Photo-Proof) (newest first, up to 40) — each has `completion_id`, `child_name`, `chore_name`, `approved`, `completed_at`, `photo_url` (raw unsigned `/api/taskmate/photo/<file>` path) |
 
 ---
 
@@ -521,6 +526,33 @@ One read-only calendar entity per child, created by the calendar platform and ad
 | `calendar.taskmate_<child>` | Friendly name `TaskMate <child>` (icon `mdi:calendar-account`). Projects the child's upcoming chore occurrences from the recurrence/assignment engine — timed events inside the chore's time-of-day window, or all-day events for `anytime` chores. [Away](Vacation-Mode) periods appear as coalesced multi-day "Away" all-day events (chores are hidden on away days). The entity state is the current or next upcoming event. |
 
 Read-only — completing a chore from the calendar is not supported. See [Calendar](Calendar).
+
+---
+
+## To-Do Entities (v4.4.0)
+
+One to-do list entity per child, created by the `todo` platform and added automatically as children are created:
+
+| Entity | Description |
+|--------|-------------|
+| `todo.taskmate_<child>` | Friendly name = the child's name. Lists the chores the child still needs to do today. Checking an item off **completes** that chore for the child — so the native HA to-do card and voice assistants can drive TaskMate without the custom cards. Supports the `UPDATE_TODO_ITEM` feature only (no add/delete). |
+
+See [Configuration Entities](Configuration-Entities).
+
+---
+
+## Configuration Entities (v4.4.0)
+
+Key settings are surfaced as `number` and `select` entities so they can be read and changed from automations, scripts, and the HA UI without a service call. Values persist through the same settings store the admin panel uses, so panel and entity stay in sync.
+
+| Entity | Type | Range / Options | Default | Setting |
+|--------|------|-----------------|---------|---------|
+| `number.taskmate_weekend_multiplier` | number | 1.0–5.0 (step 0.5) | 1.0 | `weekend_multiplier` |
+| `number.taskmate_perfect_week_bonus` | number | 0–1000 (step 1) | 0 | `perfect_week_bonus` |
+| `select.taskmate_streak_reset_mode` | select | `reset` / `pause` | `reset` | `streak_reset_mode` |
+| `select.taskmate_card_design` | select | `classic` / `playroom` / `console` / `cleanpro` | `classic` | `card_design` |
+
+See [Configuration Entities](Configuration-Entities) and [Settings](Settings).
 
 ---
 

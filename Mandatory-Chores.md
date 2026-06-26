@@ -23,6 +23,10 @@ Detection runs at the end of each period. A midnight pass handles **Anytime** ch
 
 See [Chore Scheduling](Chore-Scheduling) for how time-of-day periods work.
 
+## Escalating a miss
+
+An open miss can also step up its reminders over time so it doesn't sit unnoticed until you review it. The [Reminder Escalation](Reminder-Escalation) ladder nudges the child first, reminds them again after a configurable delay, and finally alerts a parent if the chore is still not done. The escalation notifications are off by default — see [Reminder Escalation](Reminder-Escalation) to enable and tune them.
+
 ## Reviewing a miss
 
 The review item appears on the [Approvals Card](Approvals-Card) under a section titled **"Mandatory — needs review"**, at the top of the card.
@@ -78,6 +82,7 @@ Each entry in `mandatory_misses` has these fields:
 ## Related
 
 - [Penalties](Penalties) — fixed, named point deductions
+- [Reminder Escalation](Reminder-Escalation) — nudge → reminder → parent-alert ladder for overdue misses
 - [Approvals Card](Approvals-Card) — where misses are reviewed
 - [Chores](Chores) — the chore editor and chore fields
 - [Chore Scheduling](Chore-Scheduling) — time-of-day periods and recurrence
