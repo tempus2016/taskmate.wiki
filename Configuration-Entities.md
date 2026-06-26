@@ -8,10 +8,8 @@ These entities and the Admin Panel are two views of the **same** stored settings
 
 | Entity | Friendly name | Range | Step | Default | Controls |
 |--------|---------------|-------|------|---------|----------|
-| `number.taskmate_weekend_multiplier` | Weekend multiplier | 1.0–5.0 | 0.5 | 1.0 | Multiplier applied to chore points on Saturday and Sunday. Set `1.0` to disable. See [Bonus Points](Bonus-Points). |
-| `number.taskmate_perfect_week_bonus` | Perfect week bonus | 0–1000 | 1 | 0 | Points awarded to a child who completes at least one chore every day Mon–Sun. See [Bonus Points](Bonus-Points). |
-
-> **Note:** the *entity's* reset value is shown above. Until you set these explicitly, the bonus logic falls back to its own built-in defaults — a **2×** weekend multiplier and a **50-point** perfect-week bonus (see [Settings](Settings) and [Bonus Points](Bonus-Points)). Set each entity to the value you want to make it explicit.
+| `number.taskmate_weekend_multiplier` | Weekend multiplier | 1.0–5.0 | 0.5 | 2.0 | Multiplier applied to chore points on Saturday and Sunday. Set `1.0` to disable. See [Bonus Points](Bonus-Points). |
+| `number.taskmate_perfect_week_bonus` | Perfect week bonus | 0–1000 | 1 | 50 | Points awarded to a child who completes at least one chore every day Mon–Sun. See [Bonus Points](Bonus-Points). |
 
 ---
 
