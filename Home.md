@@ -135,6 +135,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **4.4.1**  
+Current: **4.4.2**  
 Requires: Home Assistant 2024.1+  
 License: MIT
