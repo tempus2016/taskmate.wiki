@@ -58,6 +58,9 @@ Tapping ✓ calls `taskmate.approve_chore`. Tapping ✗ calls `taskmate.reject_c
 
 Completions that require photo proof show an **evidence-photo thumbnail** on the row; tapping it opens the full image.
 
+### Approve All (v4.4.3+)
+When two or more chore completions are pending, an **Approve All** button appears in the chore-approvals section so you can clear the whole queue in one tap instead of approving each row. It calls the `taskmate/approve_all_chores` WebSocket command, which approves every currently-pending completion and runs the full award/badge/quest/streak/celebration side-effects on each — identical to approving them one by one. The same button is also available on the TaskMate panel's pending-approvals view. Reward claims and mandatory-review items are unaffected; you still action those individually.
+
 ### Empty state
 When nothing is pending, the card shows *"All caught up!"* with a check icon.
 
@@ -98,6 +101,6 @@ header_color: "#3498db"
 
 ## Related
 
-- [Services](Services) — `approve_chore`, `reject_chore`, `approve_reward`, `reject_reward`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`
+- [Services](Services) — `approve_chore`, `approve_all_chores`, `reject_chore`, `approve_reward`, `reject_reward`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`
 - [Mandatory Chores](Mandatory-Chores) — the "Mandatory — needs review" section explained
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for pool-mode Redeem claims
