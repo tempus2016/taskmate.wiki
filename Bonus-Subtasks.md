@@ -38,6 +38,7 @@ Subtasks are stored as a list on the chore object (`bonus_subtasks`). Each subta
 2. **Child completes a subtask** — the subtask appears as completable on the child card after the parent chore is done
 3. **Approval follows the parent chore's setting** — if the parent requires approval, the subtask completion is also pending until approved
 4. **Points are separate** — subtask points are awarded independently from the parent chore's points
+5. **Tap again to undo** *(v4.4.4+)* — tapping a completed bonus subtask a second time un-completes it, reversing just that subtask's points and leaving the parent chore done. This mirrors the tap-to-undo behaviour of top-level chores and works on the classic and all designed card styles. As with a chore undo, it removes already-awarded points and so is admin/parent-only.
 
 ### Approval Display
 

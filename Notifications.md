@@ -164,6 +164,12 @@ Action identifiers follow the format `TASKMATE_APPROVE_{entry_id}` and `TASKMATE
 
 > **Requirement:** The HA Companion app must be installed on the parent's device and the notify service must be a `mobile_app` service.
 
+### Auto-clearing when reviewed *(v4.4.4+)*
+
+Once a pending chore or reward is reviewed — approved **or** rejected, individually or via **Approve All** — TaskMate automatically dismisses its push from the Companion app, so a big approval sweep no longer leaves a pile of stale notifications on the phone. This is done by re-sending the notification's `tag` with the Companion app's `clear_notification` message.
+
+Clearing is limited to `mobile_app.*` notify targets. Other backends (Telegram, email, persistent) are never sent a clear request — they would render it as literal text — so there is no extra notification noise and no per-recipient toggle is needed.
+
 ### Graceful Fallback for Non-mobile_app Backends
 
 Tap actions only render in the HA Companion app. Other notify backends — Telegram, email, SMS, and so on — silently ignore them. Rather than send dead buttons to those recipients, TaskMate detects a non-`mobile_app` notify service and instead appends a hint to the message:
