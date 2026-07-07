@@ -67,6 +67,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Reminder Escalation](Reminder-Escalation) | Nudge → reminder → parent alert for an unfinished mandatory chore |
 | [Weekly Digest](Weekly-Digest) | A weekly summary sent to parents, plus a monthly report |
 | [Admin Audit Log](Admin-Audit-Log) | Who changed what, and when |
+| [Parent Access](Parent-Access) | Give a second parent day-to-day control without HA admin rights |
 | [Backup & Restore](Backup-and-Restore) | Export and import your TaskMate configuration |
 
 ## Reference
@@ -135,6 +136,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **4.4.4**  
+Current: **4.5.0**  
 Requires: Home Assistant 2024.1+  
 License: MIT
