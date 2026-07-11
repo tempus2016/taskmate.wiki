@@ -12,6 +12,14 @@ Click it to open the panel at `/taskmate-admin`.
 
 ---
 
+## Navigation
+
+On the **desktop**, sections are grouped in a left-hand rail — **Today** (Activity), **Manage** (Children, Chores, Rewards, Penalties, Bonuses, Groups, Quests, Challenges, Badges, Templates) and **System** (Notifications, Settings) — each showing a live count badge.
+
+On **mobile** (added in v4.5.1), that rail collapses into a **section picker**: a bar showing the current section. Tap it to open the same grouped list and jump straight to any section in one tap — no more swiping across a horizontal tab strip to reach Settings.
+
+---
+
 ## What You Can Do
 
 The admin panel provides full management for every aspect of TaskMate:
