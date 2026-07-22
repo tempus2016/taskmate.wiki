@@ -48,7 +48,7 @@ This was a known issue that has been fixed across two releases:
 ## Chore Description Not Showing
  
 **Checklist:**
-1. The chore must have a description set — go to **Manage Chores**, edit the chore, check the Description field
+1. The chore must have a description set — open the **TaskMate** panel → **Chores**, edit the chore, check the Description field
 2. **Show chore description** must be enabled in the child card editor (it's off by default)
  
 ---
@@ -99,7 +99,7 @@ TaskMate uses the Home Assistant configured timezone for all date comparisons.
 All reward costs are fixed values set by the parent — there is no dynamic calculation.
  
 **Checklist:**
-1. Go to **Manage Rewards** → edit the reward → check the **Points Cost** field
+1. Open the **TaskMate** panel → **Rewards** → edit the reward → check the **Points cost** field
 2. Verify the child has enough points — check `sensor.taskmate_overview` → `children` → `points` for that child
 3. If the child has a pending reward claim, those points are committed and shown as `committed_points` — they can't be used for another claim until the first is approved or rejected
  
@@ -151,7 +151,7 @@ Restart HA and check **Settings → System → Logs** for detailed output from t
 - Chores that auto-approve (Requires Approval = off) never trigger a notification
  
 **Push notifications not arriving:**
-- Go to **Settings → Integrations → TaskMate → Configure → Settings** and verify the Notification Service is set correctly
+- Go to the **TaskMate** panel → **Settings** and verify the Notification Service is set correctly
 - The format must be `notify.service_name` e.g. `notify.mobile_app_johns_phone`
 - Test the service directly: **Developer Tools → Services** → call `notify.mobile_app_johns_phone` with a test message
 - If you want to notify multiple people, create a notify group in `configuration.yaml` and use `notify.group_name`

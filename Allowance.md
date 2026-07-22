@@ -2,7 +2,7 @@ Allowance turns saved-up points into a real-money pocket-money payout. When a ch
 
 ![The Children tab](images/panel-children.png)
 
-Allowance is **opt-in** and configured in **Settings → Integrations → TaskMate → Configure → Settings**, in the **Allowance** section of the Admin Panel.
+Allowance is **opt-in** and configured in the **TaskMate** panel → **Settings**, in the **Allowance** section of the Admin Panel.
 
 ---
 

@@ -57,7 +57,7 @@ Every card left on *Use global default* updates together when you change this se
 
 ## Scope & Safety
 
-- The styles apply to **all 18 TaskMate cards**.
+- The styles apply to **all 21 TaskMate cards**.
 - Design tokens are **scoped per card** (shadow-DOM scoped), so mixing styles across a single dashboard is safe — a Console child card next to a Clean Pro rewards card both render correctly.
 - Styling never leaks into the rest of Home Assistant; only TaskMate cards are affected.
 - Each style has light and dark variants that follow your Home Assistant light/dark setting automatically.
@@ -66,7 +66,7 @@ Every card left on *Use global default* updates together when you change this se
 
 ## Related
 
-- [Dashboard Cards](Dashboard-Cards) — all 18 cards and their config options
+- [Dashboard Cards](Dashboard-Cards) — all 21 cards and their config options
 - [Settings](Settings) — the global **Default card design** selector
 
 ---

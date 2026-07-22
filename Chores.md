@@ -2,7 +2,7 @@
 
 ![The Chores tab](images/panel-chores.png)
  
-Access via **Settings → Integrations → TaskMate → Configure → Manage Chores**.
+Managed from the **TaskMate** panel in the Home Assistant sidebar, under **Chores**.
  
 You can add chores one at a time or in bulk (multiple chores with the same settings in one step).
  

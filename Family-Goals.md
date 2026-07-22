@@ -4,7 +4,7 @@ A Family Goal is a single shared target the whole family works toward together. 
 
 Where [Pool Mode](Pool-Mode-(Savings-Jars)) lets a group of children save toward one reward jar, a Family Goal measures **everyone's combined balance** family-wide, with no deposits to make — it simply tracks the total.
 
-Family Goals are **opt-in** and configured in **Settings → Integrations → TaskMate → Configure → Settings**, in the **Family goal** section of the Admin Panel.
+Family Goals are **opt-in** and configured in the **TaskMate** panel → **Settings**, in the **Family goal** section of the Admin Panel.
 
 ---
 

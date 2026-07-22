@@ -1,4 +1,4 @@
-TaskMate has three bonus point systems on top of regular chore completion. All are configured in **Settings → Integrations → TaskMate → Configure → Settings**.
+TaskMate has three bonus point systems on top of regular chore completion. All are configured in the **TaskMate** panel → **Settings**.
 
 ![Bonus settings](images/panel-settings.png)
  

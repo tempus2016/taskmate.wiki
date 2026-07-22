@@ -1,31 +1,33 @@
-## Quick Start
+Dynamic visibility lets a chore show or hide itself based on the state of any
+Home Assistant entity. This guide walks through configuring it end to end.
 
 ![The Chores tab](images/panel-chores.png)
 
+## Quick Start
+
 ### Step-by-Step Setup
 
-1. **Go to Integration Settings**
-   - Open Home Assistant
-   - Navigate to **Settings → Devices & Services → Integrations**
-   - Find **TaskMate** and click **Configure**
+1. **Open the TaskMate panel**
+   - Click **TaskMate** in the Home Assistant sidebar
 
-2. **Open Chore Management**
-   - Click **Manage Chores**
-   - Either **Add Single Chore** (create new) or select a chore to **Edit**
+2. **Go to Chores**
+   - Either **+ Add chore** to create one, or click the **✏** button on an
+     existing chore's row to edit it
 
-3. **Configure Step 1 - Basic Details**
-   - Fill in chore name, points, time category, etc.
-   - Scroll down to the **Visibility** section
-   - Set your visibility fields (see below)
-   - Click **Next** for Step 2
+3. **Open the visibility settings**
+   - In the chore dialog, expand **Advanced — visibility & calendar publishing**
+   - Set the three visibility fields (see below)
 
-4. **Complete Step 2 - Scheduling**
-   - Set your schedule (specific days or recurring)
-   - Click **Submit**
+4. **Save**
+   - Save the chore; the change takes effect on the next refresh
 
 5. **Test**
    - Open a child card
-   - Verify the chore appears/disappears based on your condition
+   - Verify the chore appears and disappears as the entity changes
+
+> Older versions of TaskMate configured chores through
+> **Settings → Devices & Services → TaskMate → Configure**. That wizard is gone —
+> everything is managed from the TaskMate panel now.
 
 ---
 
@@ -49,7 +51,7 @@
 3. Copy the entity ID from the left column
 4. Paste into the visibility field
 
-**Leaving it blank:** If you leave this field empty, visibility filtering is disabled and the chore always shows.
+**Leaving it blank:** If you leave this field empty, visibility filtering is disabled and the chore always shows. Setting the operator to **None** has the same effect, and is what a chore starts with.
 
 ---
 
@@ -61,6 +63,7 @@
 
 | Operator | Best For | Example |
 |----------|----------|---------|
+| `None` | **The default.** No visibility check — the chore always shows | — |
 | `Equals` | String matching | `binary_sensor.door` = `open` |
 | `Not Equal` | Inverse conditions | `input_boolean.guest_mode` ≠ `on` |
 | `≥` (Greater or equal) | Minimum numeric threshold | `sensor.battery` ≥ `80` |
@@ -364,15 +367,17 @@ Configured value: "home"  (different case)
 
 ---
 
-### ❌ Mistake 4: Forgetting Exact State Value
+### ❌ Mistake 4: Guessing the State Value
 
-**Problem:** Guessing the state value
+**Problem:** Assuming a state that the entity never reports
 ```
 Guessed: "running"
-Actual state: "Running"  (capitalized)
+Actual state: "active"
 ```
 
-**Fix:** Check Developer Tools > States for the exact value.
+**Fix:** Check Developer Tools → States for the value the entity actually
+reports. Case does not matter — `Running` and `running` both match — but the
+word itself has to be right.
 
 ---
 
@@ -473,7 +478,15 @@ If not, the condition is set incorrectly
 3. ✓ Entity actually exists in Home Assistant
 4. ✓ Entity is not in "unavailable" state
 
-**Note:** If an entity becomes unavailable, the chore defaults to visible for safety.
+**Note:** If the entity **does not exist at all** (deleted, renamed, or a typo in
+the entity id) the chore defaults to **visible**, so a broken reference can never
+silently hide a family's chores.
+
+An entity that exists but reports `unavailable` or `unknown` is different: that
+is just a state string, and it is compared like any other. It will not match
+`on`, so the chore **hides**. If an integration dropping offline should not hide
+a chore, point the condition at something more stable — or use `Not Equal` so an
+unexpected state leaves the chore showing.
 
 ---
 
@@ -487,10 +500,41 @@ If not, the condition is set incorrectly
 
 ---
 
+---
+
+## Two Behaviours Worth Knowing
+
+### The value field can carry its own operator
+
+If the **Value to Compare** field starts with `>=`, `<=`, `>`, `<` or `!=`, that
+prefix is used as the operator and **overrides the dropdown**. Setting the
+operator to `Equals` and typing `>=50` into the value gives you `≥ 50`, not a
+string match on the literal text `>=50`.
+
+| Value typed | Behaves as |
+|-------------|-----------|
+| `>=10` | Operator `≥`, threshold `10` |
+| `<20` | Operator `<`, threshold `20` |
+| `!=off` | Operator `Not Equal`, value `off` |
+
+This is handy for quick edits, and a trap if you did not expect it.
+
+### Attributes are matched too, not just the state
+
+If the entity's **state** does not match, TaskMate then checks **every attribute
+value** on that entity for a match. So a condition of `home` will also match an
+entity whose state is something else but which carries an attribute equal to
+`home`.
+
+That makes some conditions work that otherwise look like they shouldn't — and it
+can also cause a surprise match. If you need a strict test, pick an entity whose
+state alone carries the meaning.
+
+
 ## Getting Help
 
-- [[Dynamic Chore Visibility]] — Feature overview
-- [[Visibility Operators Reference]] — Detailed operator guide
+- [Dynamic Chore Visibility](Dynamic-Chore-Visibility) — Feature overview
+- [Visibility Operators Reference](Visibility-Operators-Reference) — Detailed operator guide
 - [Home Assistant Developer Tools](https://www.home-assistant.io/docs/tools/dev-tools/) — Finding entities
 - [TaskMate GitHub Issues](https://github.com/tempus2016/taskmate/issues) — Report bugs
 
@@ -498,6 +542,6 @@ If not, the condition is set incorrectly
 
 ## See Also
 
-- [[Configuration Guide]] — Full TaskMate setup
-- [[Dynamic Chore Visibility]] — Feature overview
-- [[Visibility Operators Reference]] — Operator details
+- [Getting Started](Getting-Started) — full TaskMate setup
+- [Dynamic Chore Visibility](Dynamic-Chore-Visibility) — Feature overview
+- [Visibility Operators Reference](Visibility-Operators-Reference) — Operator details

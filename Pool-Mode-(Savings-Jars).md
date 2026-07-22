@@ -27,9 +27,9 @@ Wallet-mode rewards (the classic 2.x behaviour) and pool-mode rewards can coexis
 
 ## Enabling Pool Mode
 
-### Recommended: per reward (Settings → Manage Rewards)
+### Recommended: per reward (TaskMate panel → Rewards)
 
-1. Go to **Settings** → TaskMate → **Manage Rewards**
+1. Open the **TaskMate** panel → **Rewards**
 2. Add a new reward, or edit an existing one
 3. Tick **"Pool Reward (Savings Jar)"**
 4. Save

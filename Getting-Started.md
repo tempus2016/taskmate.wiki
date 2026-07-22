@@ -18,70 +18,84 @@ This guide walks you through setting up TaskMate for the first time after instal
  
 ---
  
-## Step 2 — Open the Configuration Menu
- 
-Click **Configure** on the TaskMate card in Settings → Devices & Services.
- 
-You will see the main menu:
- 
-| Option | Purpose |
-|--------|---------|
-| **Manage Children** | Add, edit, or remove children |
-| **Manage Chores** | Create and configure chores |
-| **Manage Rewards** | Create rewards children can earn |
-| **Settings** | Bonus points, streak mode, history, currency |
- 
+## Step 2 — Open the TaskMate Panel
+
+After setup, **TaskMate** appears in the Home Assistant sidebar. Everything is
+managed from there.
+
+![The TaskMate panel](images/panel-children.png)
+
+The panel is organised into three groups:
+
+| Group | Contains |
+|-------|----------|
+| **Today** | Activity (approvals and recent events) and [Insights](Insights) |
+| **Manage** | Children, Chores, Rewards, Penalties, Bonuses, Groups, Quests, Challenges, Badges, Templates |
+| **System** | Notifications, Audit, Settings |
+
+> Older versions of TaskMate were configured through
+> **Settings → Devices & Services → TaskMate → Configure**. That menu is gone;
+> the panel replaced it.
+
 ---
- 
+
 ## Step 3 — Add Your Children
- 
-1. Click **Manage Children** → **Add New Child**
-2. Enter the child's name
-3. Choose an avatar icon (there are many fun options — animals, robots, characters)
-4. Click **Submit**
- 
+
+1. Go to **Children**
+2. Click **+ Add child**
+3. Enter the child's name and pick an avatar
+4. Save
+
 Repeat for each child. Each child gets their own:
 - Points balance
 - Streak counter
 - Chore completion history
 - Custom chore order
- 
+
 ---
- 
+
 ## Step 4 — Create Some Chores
- 
-1. Click **Manage Chores** → **Add Single Chore** (or **Add Multiple Chores** for bulk entry)
-2. Fill in the fields:
+
+1. Go to **Chores**
+2. Click **+ Add chore** (or **Bulk add** to create several at once, or
+   **Create from template** to start from a built-in pack)
+3. Fill in the fields:
    - **Name** — e.g. "Make Bed"
    - **Points** — how many points completing this chore earns
-   - **Time of Day** — Morning, Afternoon, Evening, Night, or Anytime
-   - **Scheduling Mode** — Specific Days (choose which days it appears) or Recurring (set a repeating interval)
-   - **Requires Approval** — whether a parent must approve before points are awarded
-3. Click **Submit** — if you selected a scheduling mode, a second page appears to configure the days or recurrence interval
- 
+   - **Time of day** — Morning, Afternoon, Evening, Night, or Anytime
+   - **Schedule** — specific days, a recurring interval, or a one-shot task
+   - **Requires approval** — whether a parent must approve before points are awarded
+4. Save
+
+Further options — dependencies, weather conditions, visibility, bonus sub-tasks,
+scheduled changes — live under the **Advanced** sections of the same dialog.
+
 > **Tip:** Start with 3–5 chores. You can add more any time.
- 
+
 See [Chores](Chores) for a full explanation of every field.
- 
+
 ---
- 
+
 ## Step 5 — Create a Reward
- 
-1. Click **Manage Rewards** → **Add New Reward**
-2. Enter a name, description, and choose an icon
-3. Set **Points Cost** — how many points the reward costs to claim
-4. Optionally enable **Is Jackpot** to pool all assigned children's points together toward a shared goal
-5. Click **Submit**
- 
-See [Rewards](Rewards) for full details on jackpot rewards and the claim approval flow.
- 
+
+1. Go to **Rewards**
+2. Click **+ Add reward**
+3. Enter a name and choose an icon
+4. Set the **points cost**
+5. Optionally make it a **jackpot** so assigned children pool their points
+   toward a shared goal
+6. Save
+
+See [Rewards](Rewards) for jackpot rewards, spending caps and the claim
+approval flow.
+
 ---
- 
+
 ## Step 6 — Add Cards to Your Dashboard
  
 1. Edit your Lovelace dashboard
 2. Click **+ Add Card**
-3. Search for "taskmate" — you'll see all 18 cards listed
+3. Search for "taskmate" — you'll see all 21 cards listed
 4. Add the **Child Card** for your child's view — configure it with:
    - Entity: `sensor.taskmate_overview`
    - Child: select the child

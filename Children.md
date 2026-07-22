@@ -2,7 +2,7 @@
 
 ![Managing children in the admin panel](images/panel-children.png)
  
-Access via **Settings → Integrations → TaskMate → Configure → Manage Children**.
+Access via the **TaskMate** panel → **Children**.
  
 ---
  
@@ -106,7 +106,7 @@ Each child stores the following data internally:
  
 ## Editing a Child
  
-1. **Manage Children** — select the child from the list
+1. Open the **TaskMate** panel → **Children** — select the child from the list
 2. Change the name or avatar
 3. Choose action: **Save Changes** or **Delete Child**
  

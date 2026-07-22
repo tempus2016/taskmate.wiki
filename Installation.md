@@ -32,7 +32,7 @@ config/
         ├── sensor.py
         ├── www/
         │   ├── taskmate-child-card.js
-        │   └── ... (all 17 card files)
+        │   └── ... (all 21 card files)
         └── ...
 ```
  
@@ -53,7 +53,7 @@ After restarting, add the integration:
  
 ## Lovelace Resources
  
-TaskMate automatically registers all 18 Lovelace card resources when it loads. You do **not** need to add them manually in storage mode.
+TaskMate automatically registers all 21 Lovelace card resources when it loads. You do **not** need to add them manually in storage mode.
  
 On every restart, TaskMate will:
 - Add any missing card resources

@@ -81,7 +81,7 @@ Without a `child_id`, the card shows a **child picker** and defaults to the firs
 
 Pool Mode is controlled at two levels:
 
-- **Per reward** (Settings → Manage Rewards → toggle "Pool Reward"). Rewards with the flag show deposit buttons; rewards without continue to show Claim.
+- **Per reward** (**TaskMate** panel → **Rewards** → toggle "Pool Reward"). Rewards with the flag show deposit buttons; rewards without continue to show Claim.
 - **Per card** (`enable_pool_mode: true`). Forces every reward on this specific card into Pool Mode regardless of the per-reward flag.
 
 See [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) for the full guide.

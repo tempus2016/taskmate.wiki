@@ -450,5 +450,5 @@ While single conditions are supported, you can simulate AND/OR by:
 
 ## See Also
 
-- [[Dynamic Chore Visibility]] — Feature overview and setup
-- [[Configuration Guide]] — Complete TaskMate setup
+- [Dynamic Chore Visibility](Dynamic-Chore-Visibility) — Feature overview and setup
+- [Getting Started](Getting-Started) — complete TaskMate setup

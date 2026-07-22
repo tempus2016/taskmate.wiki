@@ -142,10 +142,10 @@ Visibility checks happen every **30 seconds** (coordinator refresh interval). Th
 
 ## Setting Up Visibility
 
-1. Go to **Settings → Integrations → TaskMate → Configure**
-2. Select **Manage Chores**
-3. Create a new chore or edit an existing one
-4. In **Step 1**, set the optional visibility fields:
+1. Open **TaskMate** in the Home Assistant sidebar
+2. Go to **Chores**
+3. Click **+ Add chore**, or the **✏** button on an existing chore's row
+4. Expand **Advanced — visibility & calendar publishing** and set:
    - **Show when entity is** — Enter your entity ID
    - **How to compare** — Select the operator
    - **Value to compare** — Enter the target value

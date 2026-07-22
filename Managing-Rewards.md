@@ -4,7 +4,7 @@ Rewards are the things children earn points toward (movie night, an hour of scre
 
 ## Where to find it
 
-**Settings → Devices & Services → TaskMate → Configure → Manage Rewards**
+the **TaskMate** panel → **Rewards**
 
 The menu lists all existing rewards plus an **Add New Reward** option.
 
@@ -63,7 +63,7 @@ On the chosen boundary TaskMate resets the reward's **Quantity** back to the Res
 
 ## Per-period spending cap (v4.0.0)
 
-The spending cap is **not** set on individual rewards — it is a family-wide control in **Settings → Devices & Services → TaskMate → Configure → Settings**, under **History & streaks**:
+The spending cap is **not** set on individual rewards — it is a family-wide control in the **TaskMate** panel → **Settings**, under **History & streaks**:
 
 1. Turn on **Spending cap**
 2. Set **Cap (pts)** — the maximum points each child may spend on rewards per period (`0` disables it)

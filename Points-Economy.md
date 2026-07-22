@@ -1,6 +1,6 @@
 TaskMate's points economy is more than chores in and rewards out. From v4.0.0 a set of **automatic point mechanics** run quietly in the background — paying interest on savings, optionally shrinking idle balances, and handing out the occasional surprise — plus a parent gate to reverse a mistake. This page is the hub for those mechanics.
 
-All of these are **opt-in** and configured in **Settings → Integrations → TaskMate → Configure → Settings**, under the **History & streaks** section of the Admin Panel.
+All of these are **opt-in** and configured in the **TaskMate** panel → **Settings**, under the **History & streaks** section of the Admin Panel.
 
 For the manual point-awarding systems (weekend multiplier, streaks, perfect week) see [Bonus Points](Bonus-Points). For child-to-child transfers see [Gifting Points](Gifting-Points).
 

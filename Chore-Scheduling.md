@@ -95,7 +95,7 @@ A one-shot chore is a single-use task that is valid only for the day it is creat
 
 ### Setup
 
-1. Go to **Manage Chores → Add Single Chore**
+1. Open the **TaskMate** panel → **Chores** → **+ Add chore**
 2. Fill in the chore details (name, points, etc.)
 3. For **Schedule Mode**, select **"One-time task (single day)"**
 4. The chore is created immediately — no second scheduling step is needed
@@ -144,7 +144,7 @@ When a one-shot chore is assigned to multiple children:
 
 Parents can re-use a one-shot chore at a later date:
 
-1. Go to **Manage Chores** — disabled chores show **(disabled)** next to their name
+1. Open the **TaskMate** panel → **Chores** — disabled chores show **(disabled)** next to their name
 2. Select the disabled chore
 3. Choose the **"Re-enable Chore"** action
 4. The chore re-enables with today's date as the new `created_date`
