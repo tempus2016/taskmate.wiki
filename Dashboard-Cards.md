@@ -291,7 +291,7 @@ header_color: "#c0392b"
 type: custom:taskmate-overview-card
 entity: sensor.taskmate_overview
 title: TaskMate
-approvals_entity: sensor.pending_approvals  # optional — override for pending approvals count
+approvals_entity: sensor.taskmate_pending_approvals  # optional — override for pending approvals count
 header_color: "#8e44ad"
 ```
  

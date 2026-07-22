@@ -144,11 +144,11 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `cost` | int | Points cost |
 | `claimed_at` | string | ISO datetime |
 
-## `sensor.pending_approvals`
+## `sensor.taskmate_pending_approvals`
 
 **State**: total pending (chores + claims).
 
-Attributes include `pending_chore_completions`, `pending_reward_claims`, `pending_mandatory_misses` (count), `chore_completions` (enriched list), `reward_claims` (enriched list), and `mandatory_misses` (enriched list of [mandatory-miss](Mandatory-Chores) review items — each has `id`, `chore_id`, `child_id`, `chore_name`, `child_name`, `due_date`, `period_id`, `penalty_points`, `postpone_count`, `created_at`). See [Sensor Reference](Sensor-Reference#sensorpending_approvals) and [Mandatory Chores](Mandatory-Chores).
+Attributes include `pending_chore_completions`, `pending_reward_claims`, `pending_mandatory_misses` (count), `chore_completions` (enriched list), `reward_claims` (enriched list), and `mandatory_misses` (enriched list of [mandatory-miss](Mandatory-Chores) review items — each has `id`, `chore_id`, `child_id`, `chore_name`, `child_name`, `due_date`, `period_id`, `penalty_points`, `postpone_count`, `created_at`). See [Sensor Reference](Sensor-Reference#sensortaskmate_pending_approvals) and [Mandatory Chores](Mandatory-Chores).
 
 ## Per-child sensors
 

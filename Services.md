@@ -394,7 +394,7 @@ Apply a penalty to a child — deducts points and logs a `PointsTransaction` to 
 
 ## Mandatory chore review services (v4.2.0)
 
-When a [mandatory chore](Mandatory-Chores) is left incomplete and its time-period window closes, TaskMate records a **mandatory-miss** review item (one per chore/child/day). These services resolve a pending miss; each clears the review item. Find the `miss_id` in the `mandatory_misses` list on [`sensor.pending_approvals`](Sensor-Reference#sensorpending_approvals). See [Mandatory Chores](Mandatory-Chores).
+When a [mandatory chore](Mandatory-Chores) is left incomplete and its time-period window closes, TaskMate records a **mandatory-miss** review item (one per chore/child/day). These services resolve a pending miss; each clears the review item. Find the `miss_id` in the `mandatory_misses` list on [`sensor.taskmate_pending_approvals`](Sensor-Reference#sensortaskmate_pending_approvals). See [Mandatory Chores](Mandatory-Chores).
 
 ### `taskmate.apply_mandatory_penalty`
 Deduct the configured penalty points for a missed mandatory chore and clear the review item.

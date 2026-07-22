@@ -2,16 +2,25 @@
 
 ![TaskMate installed, shown on its Home Assistant integration page](images/ha-integration-entry.png)
  
-TaskMate is not currently in the HACS default store. Add it as a custom repository:
+TaskMate is a **default HACS integration** — no custom repository is needed:
  
 1. Open **HACS** in your Home Assistant sidebar
-2. Click **Integrations**
-3. Click the ⋮ menu (top right) → **Custom repositories**
-4. Enter `https://github.com/tempus2016/taskmate`
-5. Set category to **Integration**
-6. Click **Add**
-7. Search for **TaskMate** and click **Download**
-8. **Restart Home Assistant**
+2. Search for **TaskMate**
+3. Click **Download**
+4. **Restart Home Assistant**
+ 
+<details>
+<summary>Installing as a custom repository (legacy)</summary>
+ 
+TaskMate was accepted into the HACS default list, so this is no longer required.
+It is kept here only for reference — existing custom-repository installs keep
+working and keep receiving releases.
+ 
+1. **HACS** → ⋮ menu → **Custom repositories**
+2. Enter `https://github.com/tempus2016/taskmate`
+3. Set category to **Integration** → **Add**
+ 
+</details>
  
 ---
  
@@ -100,9 +109,17 @@ lovelace:
       type: module
     - url: /taskmate/taskmate-calendar-card.js
       type: module
+    - url: /taskmate/taskmate-routine-card.js
+      type: module
+    - url: /taskmate/taskmate-badges-card.js
+      type: module
+    - url: /taskmate/taskmate-family-goal-card.js
+      type: module
+    - url: /taskmate/taskmate-photo-gallery-card.js
+      type: module
 ```
 
-> **Note:** Three global support modules (`taskmate-localize.js`, `taskmate-config-sounds.js`, `taskmate-attr-resolver.js`) are registered automatically via `add_extra_js_url()` and do not need to be listed as Lovelace resources.
+> **Note:** Three global support modules (`taskmate-config-sounds.js`, `taskmate-localize.js`, `taskmate-design.js`) are registered automatically via `add_extra_js_url()` and do not need to be listed as Lovelace resources. `taskmate-attr-resolver.js` is a normal Lovelace resource and is registered with the cards.
  
 ---
  

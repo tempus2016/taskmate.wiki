@@ -1,12 +1,12 @@
-Rewards are the things children earn points toward (movie night, an hour of screen time, a LEGO set…). They're created and edited from the TaskMate Settings menu.
+Rewards are the things children earn points toward (movie night, an hour of screen time, a LEGO set…). They're created and edited from the Rewards tab of the TaskMate panel.
 
 ![The Rewards tab](images/panel-rewards.png)
 
 ## Where to find it
 
-the **TaskMate** panel → **Rewards**
+Open the **TaskMate** panel in the Home Assistant sidebar and go to **Rewards**.
 
-The menu lists all existing rewards plus an **Add New Reward** option.
+The tab lists all existing rewards, with **+ Add reward** to create one.
 
 ## Reward form fields
 
@@ -35,12 +35,7 @@ See [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) for full semantics.
 
 ## Editing an existing reward
 
-Pick any reward from the menu to edit it. The form is identical to the Add form but pre-filled.
-
-At the bottom, the **Action** selector offers:
-
-- **Save** — persist your changes
-- **Delete** — remove the reward
+Click a reward's **✏** button to edit it. The dialog is identical to the add form but pre-filled, with **Save** to persist changes and **Delete** to remove the reward.
 
 ### What happens when you delete a reward
 

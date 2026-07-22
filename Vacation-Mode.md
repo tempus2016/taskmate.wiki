@@ -67,8 +67,6 @@ Both `sensor.taskmate_overview` and the chores sensor expose the current vacatio
 
 ---
 
----
-
 ## Guests Use the Same Mechanism
 
 When a [guest profile](Guest-Child-Profiles) reaches its end date it is **archived**, which reuses this same availability path. Every chore, streak and rotation rule already treats an archived guest exactly as it treats a child who is away — there is no second code path that could disagree.

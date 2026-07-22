@@ -15,7 +15,7 @@ The entity name is wrong or the integration isn't loaded.
  
 **Fix:**
 1. Go to **Developer Tools → States** and search for `taskmate` — verify the entity exists
-2. Make sure you're using `sensor.taskmate_overview` (not `sensor.pending_approvals`)
+2. Make sure you're using `sensor.taskmate_overview` (not `sensor.taskmate_pending_approvals`)
 3. If the entity doesn't exist, check **Settings → Devices & Services** — is TaskMate listed?
 4. If TaskMate is listed but entities are missing, try reloading the integration
  

@@ -1,6 +1,5 @@
 **TaskMate panel → Insights.** Four reports that answer the questions the raw numbers don't.
 
-
 | Report | Question it answers |
 |--------|--------------------|
 | [Fairness](#fairness--who-is-actually-doing-the-work) | Am I dumping everything on the eldest? |

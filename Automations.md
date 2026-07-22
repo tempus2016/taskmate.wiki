@@ -406,7 +406,7 @@ Show a badge on your parent dashboard that turns red when approvals are pending.
 ```yaml
 # In your dashboard YAML
 - type: entity
-  entity: sensor.pending_approvals
+  entity: sensor.taskmate_pending_approvals
   name: Pending
   icon: mdi:clipboard-clock
   state_color: true
@@ -422,7 +422,7 @@ Or use a conditional card to show a banner:
   card:
     type: markdown
     content: >
-      ## ⚠️ {{ states('sensor.pending_approvals') }} item(s) need your attention
+      ## ⚠️ {{ states('sensor.taskmate_pending_approvals') }} item(s) need your attention
     card_mod:
       style: |
         ha-card {
@@ -445,11 +445,11 @@ trigger:
 condition:
   - condition: template
     value_template: >
-      {{ state_attr('sensor.pending_approvals', 'chore_completions') | length > 0 }}
+      {{ state_attr('sensor.taskmate_pending_approvals', 'chore_completions') | length > 0 }}
 action:
   - repeat:
       for_each: >
-        {{ state_attr('sensor.pending_approvals', 'chore_completions') |
+        {{ state_attr('sensor.taskmate_pending_approvals', 'chore_completions') |
            selectattr('completed_at', 'lt', (now() - timedelta(hours=24)).isoformat()) |
            list }}
       sequence:

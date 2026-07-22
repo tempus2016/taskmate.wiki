@@ -268,7 +268,7 @@ Active or paused timed task sessions:
  
 ---
  
-## sensor.pending_approvals
+## sensor.taskmate_pending_approvals
  
 Numeric count of total pending items.
  

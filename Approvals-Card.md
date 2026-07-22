@@ -13,7 +13,7 @@ entity: sensor.taskmate_overview
 
 The card works with either:
 - `sensor.taskmate_overview` (reads `todays_completions` filtered to unapproved + `pending_reward_claims`)
-- `sensor.pending_approvals` (reads `chore_completions` + `reward_claims`)
+- `sensor.taskmate_pending_approvals` (reads `chore_completions` + `reward_claims`)
 
 ## Configuration
 

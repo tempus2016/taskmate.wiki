@@ -20,7 +20,7 @@ These entities and the Admin Panel are two views of the **same** stored settings
 | Entity | Friendly name | Options | Default | Controls |
 |--------|---------------|---------|---------|----------|
 | `select.taskmate_streak_reset_mode` | Streak reset mode | `reset`, `pause` | `reset` | What happens when a child misses a day. **reset**: the streak goes back to 0. **pause**: the streak freezes and resumes on the next completion. |
-| `select.taskmate_card_design` | Card design | `classic`, `playroom`, `console`, `cleanpro` | `classic` | The global default visual style for TaskMate cards. See [Card Design Styles](Card-Design-Styles). |
+| `select.taskmate_card_design` | Card design | `classic`, `playroom`, `console`, `cleanpro`, `accessible` | `classic` | The global default visual style for TaskMate cards. See [Card Design Styles](Card-Design-Styles). |
 
 The entity IDs above use each setting's translation key. If you've renamed entities in Home Assistant, your IDs may differ — look them up under **Settings → Devices & services → Entities** and filter by the **TaskMate** device.
 

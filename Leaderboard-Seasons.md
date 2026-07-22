@@ -50,8 +50,6 @@ When `sort_by: "season"` is active, children are ordered by their `season_points
 
 ---
 
----
-
 ## Guests Don't Compete
 
 Children marked as **guests** are left out of the leaderboard entirely. A cousin staying for a week shouldn't win the month, and their going home shouldn't read as everyone else suddenly gaining ground.

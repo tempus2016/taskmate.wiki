@@ -57,7 +57,7 @@ A mandatory chore is shown distinctly on the child card so kids can see at a gla
 
 ## Sensor exposure
 
-`sensor.pending_approvals` carries the open misses:
+`sensor.taskmate_pending_approvals` carries the open misses:
 
 | Attribute | Type | Description |
 | --- | --- | --- |
