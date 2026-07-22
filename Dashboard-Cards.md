@@ -1,4 +1,4 @@
-TaskMate includes 20 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 21 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -6,10 +6,10 @@ All cards support a `header_color` config option — a hex colour for the card h
  
 ## Card design
 
-Every card accepts an optional `card_design` config key — `classic` / `playroom` / `console` / `cleanpro` / `global` — and exposes a **Card design** dropdown in its GUI editor. Leave it on *Use global default* (or omit the key) to follow the dashboard-wide default; set it to any single style to skin that one card. See [Card Design Styles](Card-Design-Styles).
+Every card accepts an optional `card_design` config key — `classic` / `playroom` / `console` / `cleanpro` / `accessible` / `global` — and exposes a **Card design** dropdown in its GUI editor. Leave it on *Use global default* (or omit the key) to follow the dashboard-wide default; set it to any single style to skin that one card. See [Card Design Styles](Card-Design-Styles).
 
 ```yaml
-card_design: playroom   # classic | playroom | console | cleanpro | global
+card_design: playroom   # classic | playroom | console | cleanpro | accessible | global
 ```
 
 ---
@@ -28,6 +28,7 @@ Everything else is optional and can be added later as you explore:
 
 | Card | Best for |
 |------|----------|
+| Routine Card | Walking a young child through a morning or bedtime sequence, one task at a time |
 | Badges Card | Showing earned and locked achievement badges with tier filtering |
 | Approvals Card | Dedicated approval screen (instead of the tab in Parent Dashboard) |
 | Points Card | Quick +/- point adjustments with custom amounts |
@@ -118,6 +119,31 @@ header_color: "#9b59b6"
  
 ---
  
+## Routine Card
+
+**Purpose:** A guided, one-task-at-a-time flow for morning and bedtime routines — a single task with a big **Done** button, a progress bar and a celebration at the end. See [Routine Mode](Routine-Mode).
+
+**Default header colour:** Purple `#7c3aed`
+
+```yaml
+type: custom:taskmate-routine-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # required
+time_category: morning        # morning | afternoon | evening | night | anytime | all
+title: Morning routine        # optional
+card_design: global           # optional
+```
+
+| Control | Effect |
+|---------|--------|
+| **Done** | Completes the chore and moves to the next one |
+| **Skip for now** | Moves on without completing — the task stays outstanding |
+| **Back** | Returns to the previous task, so a mis-tap is recoverable |
+
+**`time_category` is exact** — a `morning` routine shows only morning chores, not `anytime` ones. Use `all` for everything.
+
+---
+
 ## Rewards Card
  
 **Purpose:** Shows available rewards with progress bars. Children can claim rewards from this card.

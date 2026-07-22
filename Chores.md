@@ -325,4 +325,17 @@ Each chore has an auto-generated 8-character ID (e.g. `b3f9a12c`). This ID is us
 - The `assigned_to` field in child records
 - Chore order lists
  
-To find a chore's ID: Developer Tools → States → `sensor.taskmate_overview` → expand attributes → look in the `chores` array.
+To find a chore's ID: Developer Tools → States → `sensor.taskmate_overview` → expand attributes → look in the `chores` array. 
+---
+ 
+## Related
+ 
+- [Chore Scheduling](Chore-Scheduling) — specific days, recurring, one-shot, rotation and first-come modes
+- [Chore Dependencies](Chore-Dependencies) — lock a chore until its prerequisites are approved
+- [Dynamic Chore Visibility](Dynamic-Chore-Visibility) — gate a chore on a Home Assistant entity state
+- [Weather-Aware Chores](Weather-Aware-Chores) — hide outdoor chores when the weather is unsuitable
+- [Reactive Chores](Reactive-Chores) — automation-raised chores with a deadline and a speed bonus
+- [Scheduled Config Changes](Scheduled-Config-Changes) — queue an edit to take effect on a future date
+- [Chore Roulette](Chore-Roulette) — spin for a random outstanding chore with a multiplier
+- [Insights](Insights) — the friction report, for chores that never get done
+- [Services](Services) — the full service reference

@@ -131,5 +131,6 @@ Pending reward claims reserve points but do not deduct them until the parent app
 - [Levels and XP](Levels-and-XP) — how lifetime points drive levels
 - [Avatars](Avatars) — avatar catalogue and unlock requirements
 - [Quiet Hours](Quiet-Hours) — the per-child do-not-disturb window
+- [Guest Child Profiles](Guest-Child-Profiles) — temporary profiles for visitors that expire on their own
 - [Settings](Settings) — XP-per-level and other per-family settings
 - [Sensor Reference](Sensor-Reference) — per-child sensor attributes

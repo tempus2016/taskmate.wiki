@@ -30,6 +30,10 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Vacation Mode](Vacation-Mode) | Pause chores and freeze streaks during time off |
 | [Calendar](Calendar) | Per-child HA calendar entities, plus an ICS subscription feed |
 | [Dynamic Chore Visibility](Dynamic-Chore-Visibility) | Show/hide chores based on HA entity state |
+| [Weather-Aware Chores](Weather-Aware-Chores) | Hide outdoor chores when the weather is unsuitable |
+| [Reactive Chores](Reactive-Chores) | Automation-raised chores with a deadline and a speed bonus |
+| [Scheduled Config Changes](Scheduled-Config-Changes) | Queue an edit to take effect on a future date |
+| [Chore Roulette](Chore-Roulette) | Spin for a random outstanding chore with a points multiplier |
 
 ## Points, Rewards & Economy
 
@@ -45,6 +49,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Gifting Points](Gifting-Points) | Parent-controlled child-to-child point transfers |
 | [Allowance](Allowance) | Convert points into a real-money allowance with a payout ledger |
 | [Family Goals](Family-Goals) | A shared co-op target the whole family works toward together |
+| [Timed Unlock Rewards](Timed-Unlock-Rewards) | Spend points to unlock a device for a while, on a parent allowlist |
 
 ## Gamification
 
@@ -67,6 +72,8 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Reminder Escalation](Reminder-Escalation) | Nudge → reminder → parent alert for an unfinished mandatory chore |
 | [Weekly Digest](Weekly-Digest) | A weekly summary sent to parents, plus a monthly report |
 | [Admin Audit Log](Admin-Audit-Log) | Who changed what, and when |
+| [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) | Route approvals to whoever is home, or round-robin |
+| [Insights](Insights) | Fairness, friction, week-ahead and health reports |
 | [Parent Access](Parent-Access) | Give a second parent day-to-day control without HA admin rights |
 | [Backup & Restore](Backup-and-Restore) | Export and import your TaskMate configuration |
 
@@ -74,8 +81,14 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 
 | Topic | Description |
 |-------|-------------|
-| [Dashboard Cards](Dashboard-Cards) | All 20 Lovelace cards |
-| [Card Design Styles](Card-Design-Styles) | Per-card visual themes: Classic, Playroom, Console, Clean Pro |
+| [Dashboard Cards](Dashboard-Cards) | All 21 Lovelace cards |
+| [Routine Mode](Routine-Mode) | Guided one-task-at-a-time flow for morning and bedtime |
+| [Pre-Reader Mode](Pre-Reader-Mode) | Picture-only child card for children who can't read yet |
+| [Card Design Styles](Card-Design-Styles) | Per-card visual themes: Classic, Playroom, Console, Clean Pro, Accessible |
+| [Read Aloud](Read-Aloud) | Speak a child's outstanding chores to a media player |
+| [Template Packs](Template-Packs) | Export and import shareable chore-template packs |
+| [Printable Weekly Chart](Printable-Weekly-Chart) | A fridge-ready A4 chore chart |
+| [Guest Child Profiles](Guest-Child-Profiles) | Temporary profiles for visitors that expire on their own |
 | [Configuration Entities](Configuration-Entities) | Key settings exposed as HA number/select entities |
 | [Voice Assistants](Voice-Assistants) | Ask Assist about chores and points with conversation intents |
 | [Services](Services) | All callable services with examples |
@@ -133,9 +146,11 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 
 **Chore Dependencies** — A chore can stay locked until its prerequisite chores are approved that day, letting you build ordered chains. See [Chore Dependencies](Chore-Dependencies).
 
+**Insights** — Four on-demand reports that read your setup back to you: who is actually doing the work, which chores never get done, what's coming next week, and whether anything is misconfigured. See [Insights](Insights).
+
 ---
 
 ## Version
-Current: **4.5.1**  
+Current: **5.0.0**  
 Requires: Home Assistant 2024.1+  
 License: MIT

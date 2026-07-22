@@ -362,6 +362,7 @@ Unlike the old single-service setting, the v3.9.0 notification system natively s
 - [Admin Panel](Admin-Panel) — where to configure notifications
 - [Achievement Badges](Achievement-Badges) — badge_earned notifications
 - [Weekly Digest](Weekly-Digest) — the Sunday parent summary (and monthly report)
+- [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) — route approvals to whoever is home, or round-robin
 - [Quiet Hours](Quiet-Hours) — per-child do-not-disturb window
 - [Reminder Escalation](Reminder-Escalation) — the mandatory-chore nudge → reminder → parent-alert ladder
 - [Automations](Automations) — full event reference and automation examples

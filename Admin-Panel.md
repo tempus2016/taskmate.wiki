@@ -206,6 +206,9 @@ All management — children, chores, rewards, penalties/bonuses, task groups, se
 
 - [Getting Started](Getting-Started) — initial setup
 - [Settings](Settings) — all configurable settings
+- [Insights](Insights) — fairness, friction, week-ahead and health reports
+- [Printable Weekly Chart](Printable-Weekly-Chart) — a fridge-ready A4 chore chart
+- [Template Packs](Template-Packs) — export and import shareable chore-template packs
 - [Admin Audit Log](Admin-Audit-Log) — who changed what, and when
 - [Backup and Restore](Backup-and-Restore) — export / import your setup
 - [Services](Services) — the WebSocket API the panel uses internally

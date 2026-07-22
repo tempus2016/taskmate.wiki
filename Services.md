@@ -601,6 +601,40 @@ data:
 
 See [Notifications](Notifications) for the full list of notification type IDs.
 
+### `taskmate.read_aloud` (v5.0.0)
+Speak a child's outstanding chores to a media player. See [Read Aloud](Read-Aloud).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+| `media_player` | | Media player to speak on. Falls back to the Settings default. |
+| `tts_entity` | | TTS engine to use. Falls back to Settings, then to the only one installed. |
+| `message` | | Speak this instead of the generated chore summary. |
+
+```yaml
+service: taskmate.read_aloud
+data:
+  child_id: ef19c56175c14bd9
+  media_player: media_player.kitchen
+```
+
+The wording comes from parent-editable templates in Settings, not from TaskMate's translations. See [Read Aloud](Read-Aloud) for the placeholders.
+
+### `taskmate.spin_roulette` (v5.0.0)
+Spin the chore roulette for a child: picks a random outstanding chore and applies a multiplier to it. See [Chore Roulette](Chore-Roulette).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+
+```yaml
+service: taskmate.spin_roulette
+data:
+  child_id: ef19c56175c14bd9
+```
+
+Roulette must be enabled in Settings. Only chores the child can actually do right now are eligible, and the daily spin allowance is enforced.
+
 ## Service Side Effects
 
 Several services trigger additional actions beyond their primary purpose:
@@ -648,7 +682,7 @@ Several services trigger additional actions beyond their primary purpose:
 
 The full set of `taskmate.*` services registered by the integration:
 
-`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `approve_all_chores`, `reject_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `record_allowance_payout`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`.
+`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `approve_all_chores`, `reject_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `record_allowance_payout`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`, `read_aloud`, `spin_roulette`.
 
 ## Related
 
@@ -658,3 +692,5 @@ The full set of `taskmate.*` services registered by the integration:
 - [Mandatory Chores](Mandatory-Chores) — feature context for the mandatory-miss review services (v4.2.0)
 - [Points Economy](Points-Economy) — context for the undo services
 - [Allowance](Allowance) — feature context for the allowance payout service (v4.4.0)
+- [Read Aloud](Read-Aloud), [Chore Roulette](Chore-Roulette) — v5.0.0 feature pages
+- [Reactive Chores](Reactive-Chores) — `add_chore` with `expires_in_minutes` and `speed_bonus_points`

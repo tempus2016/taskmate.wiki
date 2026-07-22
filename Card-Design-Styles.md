@@ -6,7 +6,7 @@ Every TaskMate card can be themed independently, with a global default that any 
 
 ---
 
-## The Four Styles
+## The Five Styles
 
 | Style | Feel | Accent | Fonts |
 |-------|------|--------|-------|
@@ -14,6 +14,7 @@ Every TaskMate card can be themed independently, with a global default that any 
 | **Playroom** | Warm, rounded, picture-book — soft cream backgrounds | Purple | Baloo 2 / Nunito |
 | **Console** | Dark, neon-accented game-HUD with glow effects | Cyan | Space Grotesk / Inter / JetBrains Mono |
 | **Clean Pro** | Minimal, flat, professional SaaS with low-contrast shadows | Blue | Manrope / Inter |
+| **Accessible** | High contrast, colour-blind safe, dyslexia-friendly type | Okabe-Ito blue | Atkinson Hyperlegible |
 
 **Classic** is the default and is left exactly as it was — existing dashboards look identical until you opt in to another style.
 
@@ -28,6 +29,7 @@ Each card's visual (GUI) editor has a **Card design** dropdown with options:
 - *Playroom*
 - *Console*
 - *Clean Pro*
+- *Accessible*
 
 Or set it in YAML with the `card_design` config key:
 
@@ -37,7 +39,7 @@ entity: sensor.taskmate_overview
 card_design: playroom
 ```
 
-**Accepted values:** `classic | playroom | console | cleanpro | global`. An absent value (or `global`) means the card follows the global default.
+**Accepted values:** `classic | playroom | console | cleanpro | accessible | global`. An absent value (or `global`) means the card follows the global default.
 
 ---
 
@@ -66,3 +68,18 @@ Every card left on *Use global default* updates together when you change this se
 
 - [Dashboard Cards](Dashboard-Cards) — all 18 cards and their config options
 - [Settings](Settings) — the global **Default card design** selector
+
+---
+
+## Accessible
+
+> **New in v5.0.0** (#704)
+
+A fifth style built for readability rather than personality. Pick it per card or as the global default, exactly like the others.
+
+- **Colour-blind safe.** Uses the Okabe-Ito palette, which stays distinguishable under protanopia, deuteranopia and tritanopia.
+- **High contrast.** Near-black on white — roughly 19:1, comfortably past WCAG AAA — with heavy borders so meaning never rests on hue alone.
+- **Dyslexia-friendly type.** Atkinson Hyperlegible, drawn for low vision: its letterforms stay distinct where similar glyphs (I/l/1, O/0) usually collapse into each other.
+- **Dark variant included.** `#0A0A0A` rather than pure black, which blooms on OLED and is harsh with astigmatism.
+
+It applies to every card, including [Routine Mode](Routine-Mode) and [Pre-Reader Mode](Pre-Reader-Mode) — the two most likely to be used by a child who needs it.

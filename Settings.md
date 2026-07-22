@@ -119,7 +119,7 @@ v4.0.0 generalises the four fixed windows above into a fully **customisable peri
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
-| **Default card design** (`card_design`) | `classic` | `classic` / `playroom` / `console` / `cleanpro` | The style new cards use unless overridden per card. A selector offering Classic / Playroom / Console / Clean Pro. Every card left on *Use global default* follows this value. See [Card Design Styles](Card-Design-Styles). |
+| **Default card design** (`card_design`) | `classic` | `classic` / `playroom` / `console` / `cleanpro` / `accessible` | The style new cards use unless overridden per card. A selector offering Classic / Playroom / Console / Clean Pro / Accessible. Every card left on *Use global default* follows this value. See [Card Design Styles](Card-Design-Styles). |
 
 ### Allowance (v4.4.0)
 
@@ -178,6 +178,49 @@ Define named **vacation periods** (`vacation_periods`) — each with `id`, `name
 
 ---
 
+### Chore Roulette (v5.0.0)
+
+Off by default. Also needs `show_roulette: true` on the child card — it is doubly opt-in, so an existing dashboard never sprouts a new button. See [Chore Roulette](Chore-Roulette).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Roulette enabled** (`roulette_enabled`) | `false` (off) | on / off | Master toggle |
+| **Roulette multiplier** (`roulette_multiplier`) | `3.0` | ≥ 1.0 | Points multiplier on the chore that comes up. Values below 1 are clamped to 1 — spinning should never punish the child. |
+| **Daily spins** (`roulette_daily_spins`) | `1` | — | How many spins each child gets per day |
+
+### Unlock Allowlist (v5.0.0)
+
+The entities a [timed unlock reward](Timed-Unlock-Rewards) is permitted to turn on. An entry can be a full entity id (`switch.xbox`) or a bare domain (`switch`).
+
+**An empty allowlist permits nothing.** This gates household devices, so the safe default when unconfigured is "no".
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Unlock allowlist** (`unlock_allowlist`) | empty | Entity ids or domains a reward may unlock |
+
+### Read Aloud (v5.0.0)
+
+Wording comes from these parent-editable templates rather than TaskMate's translations — the frontend locales don't reach the backend, and a family may want phrasing that isn't one of the eight shipped languages. See [Read Aloud](Read-Aloud).
+
+| Setting | Default | Placeholders |
+|---------|---------|--------------|
+| **Default media player** (`read_aloud_media_player`) | empty | — |
+| **Default TTS entity** (`read_aloud_tts_entity`) | empty | — |
+| `read_aloud_template` | `{name}, you have {count} things left: {chores}.` | `{name}` `{count}` `{chores}` |
+| `read_aloud_one_template` | `{name}, you have one thing left: {chores}.` | same |
+| `read_aloud_done_template` | `{name}, you're all done. Nice one!` | same |
+| `read_aloud_joiner` | `and` | joins the last two chores |
+
+A template with a bad placeholder logs a warning and falls back to the built-in wording rather than silencing the feature.
+
+### Parent Approval Routing (v5.0.0)
+
+Who gets buzzed when an approval is waiting. See [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Parent routing** (`parent_routing`) | `all` | `all` / `home` / `round_robin` | `all` notifies every enabled parent; `home` only those whose presence entity says they're here; `round_robin` one parent per notification, rotating. Every fallback errs towards over-notifying. |
+
 ## Where Settings Apply
 
 - **Currency name and icon** — shown on all cards, sensors, and notifications
@@ -221,4 +264,8 @@ Define named **vacation periods** (`vacation_periods`) — each with `id`, `name
 - [Weekly Digest](Weekly-Digest) — the Sunday parent summary
 - [Notifications](Notifications) — notification setup and examples
 - [Calendar](Calendar) — per-child calendar entities and publishing details
+- [Chore Roulette](Chore-Roulette) — the roulette multiplier and daily spins
+- [Timed Unlock Rewards](Timed-Unlock-Rewards) — the unlock allowlist
+- [Read Aloud](Read-Aloud) — the spoken-summary templates
+- [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) — the `parent_routing` setting
 - [Getting Started](Getting-Started) — initial currency setup

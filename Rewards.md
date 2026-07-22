@@ -129,4 +129,5 @@ Restock only makes sense for rewards with a limited **Quantity**. See [Managing 
 
 - [Managing Rewards](Managing-Rewards) — create and edit rewards
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — the savings-jar feature
+- [Timed Unlock Rewards](Timed-Unlock-Rewards) — spend points to unlock a device for a while
 - [Services](Services) — underlying services the card calls

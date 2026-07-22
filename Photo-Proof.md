@@ -82,4 +82,5 @@ See [Dashboard Cards](Dashboard-Cards) for the full list of TaskMate cards.
 
 - [Chores](Chores) — chore configuration, approvals, and completing on behalf
 - [Approvals-Card](Approvals-Card) — where the thumbnail appears for review
+- [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) — who receives the approval push
 - [Services](Services) — full `complete_chore` reference
