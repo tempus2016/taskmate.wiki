@@ -221,7 +221,7 @@ Revoking a badge from the Award History tab automatically reverses any point bon
 
 Each child gets a dedicated badge sensor:
 
-**Entity:** `sensor.taskmate_badges_<child_slug>`
+**Entity:** `sensor.taskmate_<child_slug>_badges`
 
 | Field | Description |
 |-------|-------------|

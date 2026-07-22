@@ -211,7 +211,7 @@ Parents only receive notifications from types with audience `parent` or `both`.
 The routing matrix controls which recipients get which notification types. It is configured in the **Admin Panel → Notifications → Recipient Matrix**.
 
 The matrix is a table with:
-- **Rows** = notification types (6 built-in)
+- **Rows** = notification types (15 built-in)
 - **Columns** = recipients (all children + all parent recipients)
 - **Cells** = enable/disable checkbox per type per recipient
 
@@ -278,6 +278,11 @@ Each notification type fires a matching `taskmate_<type_id>` event:
 | `taskmate_level_up` | Child gained an XP level |
 | `taskmate_celebration` | A notable moment (level-up, quest/challenge complete, …) |
 | `taskmate_weekly_digest` | Weekly digest dispatched |
+| `taskmate_mandatory_reminder` | Mandatory-chore nudge sent to a child |
+| `taskmate_mandatory_parent_alert` | Mandatory chore still undone after the parent delay |
+| `taskmate_monthly_report` | Monthly report dispatched |
+| `taskmate_season_champion` | Previous month's leaderboard champion announced |
+| `taskmate_family_goal_reached` | Combined family points reached the goal |
 | `taskmate_custom_notification` | Custom notification dispatched |
 
 ### Event Data
@@ -340,12 +345,11 @@ Regardless of routing configuration, TaskMate always creates a **persistent noti
 
 ## Migration from Pre-v3.9.0
 
-If you previously used the single **Notification Service** setting in the config flow, that setting still works but is now supplemented by the full notification system. For the best experience:
+If you previously used the single **Notification Service** setting, it still works as a fallback — it now lives in the panel's **Settings** tab rather than the removed config flow. For the best experience:
 
 1. Open the **Admin Panel → Notifications tab**
 2. Add yourself as a Parent Recipient with your notify service
 3. Configure the routing matrix to your preferences
-4. The old Notification Service setting in the config flow continues to work as a fallback
 
 ---
 
@@ -356,8 +360,6 @@ Unlike the old single-service setting, the v3.9.0 notification system natively s
 1. Add each parent as a **Parent Recipient** in the Notifications tab
 2. Set each parent's `notify_service` to their device (e.g. `notify.mobile_app_dads_phone`, `notify.mobile_app_mums_phone`)
 3. Enable/disable specific notification types per parent in the routing matrix
-
----
 
 ---
 
@@ -386,6 +388,8 @@ everybody is told rather than nobody. See
 
 Child notifications are never affected by any of this — a reminder for a child
 must always reach that child.
+
+---
 
 ## Related
 

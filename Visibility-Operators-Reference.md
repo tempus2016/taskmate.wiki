@@ -2,6 +2,7 @@
 
 | Operator | Symbol | Use Case | Example |
 |----------|--------|----------|---------|
+| **None** | — | **The default.** No visibility check — the chore always shows | — |
 | **Equals** | `=` | Exact text match | Entity: `binary_sensor.door`, State: `open` |
 | **Not Equal** | `≠` | Inverted match | Entity: `input_boolean.guest_mode`, State: `on` |
 | **Greater or Equal** | `≥` | Numeric threshold (at or above) | Entity: `sensor.battery`, State: `80` |
@@ -445,6 +446,19 @@ While single conditions are supported, you can simulate AND/OR by:
 - For numeric operators, ensure the number is valid
 - Wait 30 seconds for the visibility update cycle
 - Reload the TaskMate integration
+
+---
+
+## Attributes Are Matched Too
+
+If the entity's **state** does not match, TaskMate then checks **every attribute
+value** on that entity for a match. A condition of `home` will therefore also
+match an entity whose state is something else but which carries an attribute
+equal to `home`.
+
+This makes some conditions work that otherwise look like they shouldn't — and it
+can also produce a surprise match. If you need a strict test, choose an entity
+whose state alone carries the meaning.
 
 ---
 

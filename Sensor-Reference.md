@@ -472,7 +472,7 @@ Each child gets two sensors:
 
 ## Per-Child Badge Sensors
 
-**`sensor.taskmate_badges_{child_slug}`** — State: count of earned badges.
+**`sensor.taskmate_{child_slug}_badges`** — State: count of earned badges.
 
 | Attribute | Type | Description |
 |-----------|------|-------------|

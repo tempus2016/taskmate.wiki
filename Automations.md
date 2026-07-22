@@ -121,6 +121,41 @@ TaskMate fires Home Assistant bus events for most state changes. Trigger your ow
 | `taskmate_quest_completed` | `child_id`, `child_name`, `quest_id`, `quest_name`, `bonus`, `timestamp` |
 | `taskmate_challenge_completed` | `child_id`, `child_name`, `challenge_id`, `challenge_name`, `scope`, `bonus`, `timestamp` |
 
+### Mandatory chores
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_mandatory_missed` | `miss_id`, `chore_id`, `child_id`, `period_id`, `penalty_points`, `timestamp` |
+| `taskmate_mandatory_penalty_applied` | `miss_id`, `chore_id`, `child_id`, `points`, `timestamp` |
+| `taskmate_mandatory_postponed` | `miss_id`, `chore_id`, `child_id`, `next_period`, `timestamp` |
+| `taskmate_mandatory_dismissed` | `miss_id`, `chore_id`, `child_id`, `timestamp` |
+
+### Allowance, goals & seasons
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_allowance_paid` | `child_id`, `child_name`, `points`, `month`, `timestamp` |
+| `taskmate_family_goal_reached` | `goal_name`, `goal_reward`, `target`, `timestamp` |
+| `taskmate_season_champion` | `month`, `child_id`, `child_name`, `points`, `timestamp` |
+
+### Undo
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_chore_approval_undone` | `child_id`, `child_name`, `chore_id`, `chore_name`, `completion_id`, `timestamp` |
+
+### v5.0.0 events
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_chore_expired` | `chore_id`, `chore_name`, `deadline_at`, `timestamp` — a [reactive chore](Reactive-Chores) passed its deadline |
+| `taskmate_roulette_spun` | `child_id`, `child_name`, `chore_id`, `chore_name`, `multiplier`, `timestamp` — see [Chore Roulette](Chore-Roulette) |
+| `taskmate_unlock_started` | `entity_id`, `reward_id`, `reward_name`, `child_id`, `child_name`, `started_at`, `revert_at` — see [Timed Unlock Rewards](Timed-Unlock-Rewards) |
+| `taskmate_unlock_ended` | same fields as `taskmate_unlock_started`, fired when the timer reverts the entity |
+| `taskmate_scheduled_change_applied` | `change_id`, `chore_id`, `chore_name`, `changes`, `timestamp` — see [Scheduled Config Changes](Scheduled-Config-Changes) |
+| `taskmate_guest_archived` | `child_id`, `child_name`, `expired_on`, `timestamp` — see [Guest Child Profiles](Guest-Child-Profiles) |
+| `taskmate_read_aloud` | `child_id`, `media_player`, `tts_entity`, `message` — see [Read Aloud](Read-Aloud) |
+
 > Notification-type events (`taskmate_pending_chore_approval`, `taskmate_badge_earned`, `taskmate_weekly_digest`, …) carry an extra `recipients` list and are documented in [Notifications](Notifications#bus-events).
 
 ### Example — react to a celebration with lights

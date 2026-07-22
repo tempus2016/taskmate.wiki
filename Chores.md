@@ -40,6 +40,9 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Timed Rate Minutes** | `5` | Rate window size in minutes (timed chores only) |
 | **Daily Cap (minutes)** | `0` | Max daily duration for timed chores. `0` = unlimited |
 | **Bonus Subtasks** | none | Optional extra-credit tasks within this chore — see [Bonus Subtasks](Bonus-Subtasks) |
+| **Weather conditions** | none | Hide the chore in unsuitable weather — see [Weather-Aware Chores](Weather-Aware-Chores) |
+| **Scheduled changes** | none | Queue a field change for a future date — see [Scheduled Config Changes](Scheduled-Config-Changes) |
+| **Visibility entity / operator / value** | none | Gate the chore on a Home Assistant entity — see [Dynamic Chore Visibility](Dynamic-Chore-Visibility) |
  
 ---
  
@@ -73,7 +76,7 @@ How the child card handles chores not due today is controlled by the `due_days_m
 | `dim` | Chores not due today are shown greyed out and non-interactive |
 | `show` | All chores shown regardless of schedule |
  
-> **Note:** Due days are currently set via the config flow. A dedicated UI for due day selection is planned.
+> Due days are picked in the chore dialog's schedule section when the schedule mode is **specific days**.
  
 ---
  
@@ -305,7 +308,7 @@ See [Completion Sounds](Dashboard-Cards#completion-sounds) for descriptions of e
  
 ## Bulk Adding Chores
  
-Use **Add Multiple Chores** to create several chores at once with the same settings. Enter chore names one per line or comma-separated:
+Use **Bulk add** to create several chores at once with the same settings. Enter chore names one per line or comma-separated:
  
 ```
 Make Bed
