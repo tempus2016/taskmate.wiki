@@ -92,6 +92,19 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
 - View award history with AUTO / MANUAL / SILENT source indicators
 - Revoke awarded badges with automatic point bonus reversal
 
+### Insights (v5.0.0+)
+- **Fairness** — each child's share of the work over 7 / 14 / 30 days, flagged when someone is more than 15 percentage points off an even split
+- **Friction** — which chores actually get done versus how often they come up, with a suggested action per chore
+- **Week ahead** — chores and points projected across the next 7 / 14 / 28 days, including rotation
+- **Health** — configuration problems (broken dependencies, deleted children, missing entities) with a **Show me** jump to each
+- See [Insights](Insights)
+
+### Templates (v4.0.0+)
+- Browse built-in chore template packs and create chores from them
+- Save your own chores as a custom template
+- Export custom templates as a shareable pack, and import one somebody else made
+- See [Template Packs](Template-Packs)
+
 ### Notification Management (v3.9.0+)
 - Configure per-child notify services
 - Add, edit, and delete parent recipients
@@ -100,6 +113,7 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
 - Set global streak-at-risk cutoff time
 - Create, edit, and delete custom scheduled notifications with day masks and recipient selection
 - Send a test notification per type to verify routing (see [Notifications](Notifications#testing-a-notification))
+- Choose how parent approvals are routed — everyone, whoever is home, or round-robin (see [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing))
 
 ### Audit Log (v4.0.0+)
 - View a record of every admin change made through the panel (who, what, when)

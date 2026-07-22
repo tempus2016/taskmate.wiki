@@ -187,7 +187,7 @@ Off by default. Also needs `show_roulette: true` on the child card — it is dou
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
 | **Roulette enabled** (`roulette_enabled`) | `false` (off) | on / off | Master toggle |
-| **Roulette multiplier** (`roulette_multiplier`) | `3.0` | ≥ 1.0 | Points multiplier on the chore that comes up. Values below 1 are clamped to 1 — spinning should never punish the child. |
+| **Roulette multiplier** (`roulette_multiplier`) | `2.0` | 1.0–5.0 | Points multiplier on the chore that comes up. Values below 1 are clamped to 1 — spinning should never punish the child. |
 | **Daily spins** (`roulette_daily_spins`) | `1` | — | How many spins each child gets per day |
 
 ### Unlock Allowlist (v5.0.0)

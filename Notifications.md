@@ -359,6 +359,34 @@ Unlike the old single-service setting, the v3.9.0 notification system natively s
 
 ---
 
+---
+
+## Evidence Photos in the Approval Push
+
+When a chore [requires a photo](Photo-Proof), that photo is attached to the
+approval notification itself, so you can see the work and approve straight from
+the lock screen without opening the app.
+
+**This only applies to `mobile_app.*` notify services.** The image is delivered
+through the Home Assistant companion app's own push payload, so a persistent
+notification, a Telegram bridge or an e-mail notifier receives the usual text
+message with no picture.
+
+---
+
+## Routing Parent Approvals
+
+By default every approval buzzes every parent. Two other modes are available
+through the `parent_routing` setting — send only to parents who are currently
+home, or share approvals round-robin between them.
+
+Every fallback deliberately errs towards over-notifying: if nobody is home,
+everybody is told rather than nobody. See
+[Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) for the detail.
+
+Child notifications are never affected by any of this — a reminder for a child
+must always reach that child.
+
 ## Related
 
 - [Admin Panel](Admin-Panel) — where to configure notifications

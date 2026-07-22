@@ -80,6 +80,16 @@ See [Dashboard Cards](Dashboard-Cards) for the full list of TaskMate cards.
 
 ---
 
+---
+
+## The Photo Reaches the Approval Push
+
+The submitted photo is attached to the approval notification, so a parent can see the work and approve from the lock screen.
+
+**Only `mobile_app.*` notify services carry the image** — it rides in the companion app's push payload. A persistent notification or a third-party bridge gets the text message without the picture.
+
+See [Notifications](Notifications#evidence-photos-in-the-approval-push).
+
 ## Related
 
 - [Chores](Chores) — chore configuration, approvals, and completing on behalf
