@@ -23,8 +23,6 @@ This guide walks you through setting up TaskMate for the first time after instal
 After setup, **TaskMate** appears in the Home Assistant sidebar. Everything is
 managed from there.
 
-![The TaskMate panel](images/panel-children.png)
-
 The panel is organised into three groups:
 
 | Group | Contains |

@@ -22,7 +22,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `today_day_of_week` | string | Lowercase day name, e.g. `"friday"` |
 | `points_name` | string | Customisable points currency name |
 | `points_icon` | string | MDI icon string |
-| `card_design` | string | (v4.1.0) Global default [card design style](Card-Design-Styles) — `classic` / `playroom` / `console` / `cleanpro` (default `classic`); cards apply it when they have no per-card override |
+| `card_design` | string | (v4.1.0) Global default [card design style](Card-Design-Styles) — `classic` / `playroom` / `console` / `cleanpro` / `accessible` (default `classic`); cards apply it when they have no per-card override |
 | `children` | list | Per-child objects (see below) |
 | `chores` | list | Per-chore objects |
 | `rewards` | list | Per-reward objects (see below) |
@@ -154,8 +154,8 @@ Attributes include `pending_chore_completions`, `pending_reward_claims`, `pendin
 
 Each child gets two sensors created at onboarding:
 
-- **`sensor.<child_name>_points`** — state is current gross balance; attributes include `child_id`, `child_name`, `avatar`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`
-- **`sensor.<child_name>_stats`** — state is total chores completed; attributes include `child_id`, `child_name`, `avatar`, `points`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`, `assigned_chores` (list of today's assigned chores), `chore_order`
+- **`sensor.taskmate_<child_name>_points`** — state is current gross balance; attributes include `child_id`, `child_name`, `avatar`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`
+- **`sensor.taskmate_<child_name>_stats`** — state is total chores completed; attributes include `child_id`, `child_name`, `avatar`, `points`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`, `assigned_chores` (list of today's assigned chores), `chore_order`
 
 ## Companion sensors
 

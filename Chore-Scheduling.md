@@ -1,4 +1,4 @@
-TaskMate supports two scheduling modes for chores, set during the add/edit chore flow.
+TaskMate supports three scheduling modes for chores — specific days, recurring, and one-shot — set in the chore dialog. A separate **assignment** mode decides *who* gets a chore; see [Assignment Modes](Chores#assignment-modes).
 
 ![Each chore's schedule shown in the Chores tab](images/panel-chores.png)
 
@@ -10,7 +10,7 @@ TaskMate supports two scheduling modes for chores, set during the add/edit chore
  
 The chore appears on selected days of the week. This is the default mode and matches the existing behaviour.
  
-**Setup:** On Step 2 of the chore flow, select which days the chore should appear. Leave empty to show every day.
+**Setup:** In the chore dialog, select which days the chore should appear. Leave empty to show every day.
  
 **Child card behaviour:** Use `due_days_mode` on the child card:
 - `hide` — chores not due today are hidden entirely
@@ -25,7 +25,7 @@ The chore appears on selected days of the week. This is the default mode and mat
  
 The chore has a rolling recurrence window. Once completed, it cannot be done again until the window expires.
  
-**Setup:** Select **Recurring** on Step 1, then on Step 2 configure:
+**Setup:** Select **Recurring** as the schedule mode, then configure:
  
 | Field | Applies To | Description |
 |---|---|---|
@@ -145,8 +145,8 @@ When a one-shot chore is assigned to multiple children:
 Parents can re-use a one-shot chore at a later date:
 
 1. Open the **TaskMate** panel → **Chores** — disabled chores show **(disabled)** next to their name
-2. Select the disabled chore
-3. Choose the **"Re-enable Chore"** action
+2. Open the disabled chore's **⋮** menu
+3. Choose **Activate chore**
 4. The chore re-enables with today's date as the new `created_date`
 
 This effectively gives the chore a fresh 1-day window. The same chore definition (name, points, assignment) is reused without creating a duplicate.

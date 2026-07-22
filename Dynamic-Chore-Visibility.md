@@ -127,9 +127,16 @@ For `Equals` and `Not Equal` operators:
 
 ### Entity Unavailability
 
-If an entity becomes unavailable or its state can't be read:
+If the entity **does not exist at all** — deleted, renamed, or a typo in the id —
+the chore **defaults to visible**, so a broken reference can never silently hide
+a family's chores.
 
-- The chore **defaults to visible** for safety
+An entity that exists but reports `unavailable` or `unknown` is a different
+case: those are ordinary state strings and are compared like any other value.
+They will not match `on`, so the chore **hides**. If an integration dropping
+offline shouldn't hide a chore, point the condition at something more stable, or
+use `Not Equal` so an unexpected state leaves the chore showing.
+
 - Parent services like `taskmate.complete_chore` still work on hidden chores
 - Check Home Assistant's Developer Tools > States to verify entity availability
 
@@ -149,8 +156,7 @@ Visibility checks happen every **30 seconds** (coordinator refresh interval). Th
    - **Show when entity is** — Enter your entity ID
    - **How to compare** — Select the operator
    - **Value to compare** — Enter the target value
-5. Complete **Step 2** (schedule selection)
-6. Save the chore
+5. Save the chore
 
 The chore will now appear/disappear based on the visibility condition.
 
@@ -186,7 +192,8 @@ The chore will always be visible on the child card.
 This means the entity isn't providing data to Home Assistant:
 - Check the integration that provides this entity
 - Restart Home Assistant
-- The chore will default to visible in the meantime
+- Note the chore will **hide**, not show, while the state reads `unavailable` —
+  only a completely missing entity falls back to visible
 
 ### Chore shows for both matching and non-matching states
 

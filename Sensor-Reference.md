@@ -28,7 +28,7 @@ The main overview sensor. Carries scalar stats and the compact per-child summary
 | `total_pending_completions` | int | Chore completions awaiting approval |
 | `points_name` | string | Currency name (e.g. "Stars") |
 | `points_icon` | string | Currency MDI icon (e.g. "mdi:star") |
-| `card_design` | string | Global default [card design style](Card-Design-Styles) — `classic` / `playroom` / `console` / `cleanpro` (default `classic`). Cards apply this when they have no per-card override. See [Card Design Styles](Card-Design-Styles) |
+| `card_design` | string | Global default [card design style](Card-Design-Styles) — `classic` / `playroom` / `console` / `cleanpro` / `accessible` (default `classic`). Cards apply this when they have no per-card override. See [Card Design Styles](Card-Design-Styles) |
 | `today_day_of_week` | string | Current day in HA timezone (e.g. "monday") |
 | `weekend_multiplier` | float | Current weekend multiplier setting |
 | `streak_reset_mode` | string | "reset" or "pause" |
@@ -552,7 +552,7 @@ Key settings are surfaced as `number` and `select` entities so they can be read 
 | `number.taskmate_weekend_multiplier` | number | 1.0–5.0 (step 0.5) | 1.0 | `weekend_multiplier` |
 | `number.taskmate_perfect_week_bonus` | number | 0–1000 (step 1) | 0 | `perfect_week_bonus` |
 | `select.taskmate_streak_reset_mode` | select | `reset` / `pause` | `reset` | `streak_reset_mode` |
-| `select.taskmate_card_design` | select | `classic` / `playroom` / `console` / `cleanpro` | `classic` | `card_design` |
+| `select.taskmate_card_design` | select | `classic` / `playroom` / `console` / `cleanpro` / `accessible` | `classic` | `card_design` |
 
 See [Configuration Entities](Configuration-Entities) and [Settings](Settings).
 

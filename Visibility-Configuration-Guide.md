@@ -128,7 +128,7 @@ Value to Compare: 80 (if you want >= 80%)
    - Name: "Fold Laundry"
    - Points: 10
    - Time Category: Anytime
-   - Continue to Step 1 visibility fields
+   - Expand **Advanced — visibility & calendar publishing**
 
 2. **Set Visibility**
    - **Show When Entity Is:** `binary_sensor.dryer`
@@ -153,7 +153,7 @@ Value to Compare: 80 (if you want >= 80%)
    - Name: "Water Plants"
    - Points: 5
    - Time Category: Morning
-   - Continue to Step 1 visibility fields
+   - Expand **Advanced — visibility & calendar publishing**
 
 2. **Set Visibility**
    - **Show When Entity Is:** `sensor.soil_moisture`
@@ -183,7 +183,7 @@ Value to Compare: 80 (if you want >= 80%)
    - Name: "Lunch Prep"
    - Points: 3
    - Time Category: Morning
-   - Continue to Step 1 visibility fields
+   - Expand **Advanced — visibility & calendar publishing**
 
 3. **Set Visibility**
    - **Show When Entity Is:** `input_boolean.school_day`
@@ -208,7 +208,7 @@ Value to Compare: 80 (if you want >= 80%)
    - Name: "Tidy Room"
    - Points: 8
    - Time Category: Anytime
-   - Continue to Step 1 visibility fields
+   - Expand **Advanced — visibility & calendar publishing**
 
 2. **Set Visibility**
    - **Show When Entity Is:** `input_boolean.guest_mode`
@@ -233,7 +233,7 @@ Value to Compare: 80 (if you want >= 80%)
    - Name: "Yard Work"
    - Points: 15
    - Time Category: Afternoon
-   - Continue to Step 1 visibility fields
+   - Expand **Advanced — visibility & calendar publishing**
 
 2. **Set Visibility**
    - **Show When Entity Is:** `sensor.outdoor_temperature`

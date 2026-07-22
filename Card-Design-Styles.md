@@ -64,13 +64,6 @@ Every card left on *Use global default* updates together when you change this se
 
 ---
 
-## Related
-
-- [Dashboard Cards](Dashboard-Cards) — all 21 cards and their config options
-- [Settings](Settings) — the global **Default card design** selector
-
----
-
 ## Accessible
 
 > **New in v5.0.0** (#704)
@@ -83,3 +76,10 @@ A fifth style built for readability rather than personality. Pick it per card or
 - **Dark variant included.** `#0A0A0A` rather than pure black, which blooms on OLED and is harsh with astigmatism.
 
 It applies to every card, including [Routine Mode](Routine-Mode) and [Pre-Reader Mode](Pre-Reader-Mode) — the two most likely to be used by a child who needs it.
+
+---
+
+## Related
+
+- [Dashboard Cards](Dashboard-Cards) — all 21 cards and their config options
+- [Settings](Settings) — the global **Default card design** selector
