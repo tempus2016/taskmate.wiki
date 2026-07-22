@@ -70,8 +70,6 @@ Each entry in the `children` array:
 | `current_streak` | int | Current consecutive day streak |
 | `best_streak` | int | Best streak ever |
 | `season_points` | int | (v4.4.0) Points earned this leaderboard season (current month). See [Leaderboard Seasons](Leaderboard-Seasons) |
-| `pending_points` | int | Points held by pending approvals |
-| `committed_points` | int | Points reserved by pending reward claims |
 | `chore_order` | list | Custom chore display order |
 | `last_completion_date` | string | ISO date of last completion |
 | `streak_paused` | bool | Whether streak is paused |
@@ -82,6 +80,9 @@ Each entry in the `children` array:
 | `quests` | list | This child's [quest](Quests) progress — each entry has `quest_id`, `name`, `icon`, `total_steps`, `step`, `done`, `times_completed`, `bonus_points`, `next_chore_id` |
 | `challenges` | list | This child's [challenge](Challenges) progress — each entry has `challenge_id`, `name`, `icon`, `scope`, `metric`, `target`, `progress`, `value`, `bonus_points`, `complete`, `awarded` |
 | `avatar_options` | list | The [avatar catalogue](Avatars) resolved for this child — each entry has `id`, `label`, `icon`, `unlocked`, `requirement` (human-readable unlock condition) |
+| `is_guest` | bool | (v5.0.0) Present only for [guest profiles](Guest-Child-Profiles) |
+| `guest_expires_on` | string | (v5.0.0) ISO date the guest profile is archived; present only for guests |
+| `roulette` | object | (v5.0.0) Today's [roulette](Chore-Roulette) pick and `spins_left`; present only while roulette is enabled |
 
 **`quests` entry fields:**
 

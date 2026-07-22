@@ -78,6 +78,9 @@ show_description: false       # show chore description below name
 show_badges: true             # show earned badge strip below points
 show_due_days_only: false     # only show chores due today (ignore time_category filter)
 show_swaps: true              # show the "Take over a chore" swap section
+show_roulette: false          # show the chore-roulette spin button (also needs the global setting)
+pre_reader: false             # picture-only mode for children who can't read yet
+pre_reader_labels: false      # in pre-reader mode, put the chore name back under each tile
 default_sound: coin           # default completion sound
 undo_sound: undo              # sound when undoing
 header_color: "#9b59b6"
@@ -99,6 +102,8 @@ header_color: "#9b59b6"
 - **Difficulty badge** — each chore shows a small badge for its difficulty tier (easy / medium / hard). See [Difficulty Tiers](Difficulty-Tiers)
 - **Mandatory badge** — chores marked mandatory show a **⚠ Mandatory** badge
 - **Take over a chore** — an optional swap section lets a child take over a chore assigned to someone else. Controlled by `show_swaps` (default on). See [Chore Swaps](Chore-Swaps)
+- **Chore roulette** — an optional spin button that picks a random outstanding chore for a multiplier. Needs both `show_roulette: true` here **and** the global roulette setting. Currently renders on the **classic** design only. See [Chore Roulette](Chore-Roulette)
+- **Pre-reader mode** — `pre_reader: true` replaces names and numbers with a big picture and a row of stars, for children who can't read yet. `pre_reader_labels: true` puts the names back underneath. See [Pre-Reader Mode](Pre-Reader-Mode)
  
 **`time_category` values:**
  

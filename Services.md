@@ -74,6 +74,8 @@ Create a chore dynamically (for automations).
 | `difficulty` |  | Difficulty tier — `easy` / `medium` / `hard` (default `medium`). Scales awarded points by the tier multiplier; `medium` = ×1.0 baseline. See [Difficulty Tiers](Difficulty-Tiers). |
 | `one_shot` |  | Single-day auto-expiring chore (boolean, default false) |
 | `requires_approval` |  | Parent approval required (boolean, default true) |
+| `expires_in_minutes` |  | (v5.0.0) Deadline this many minutes from now — makes it a [reactive chore](Reactive-Chores). `0` = no deadline. Max 10080 (a week). A chore with a deadline is automatically one-shot. |
+| `speed_bonus_points` |  | (v5.0.0) Extra points if the chore is completed before the deadline |
 
 ```yaml
 service: taskmate.add_chore
@@ -86,7 +88,7 @@ data:
     - ef19c56175c14bd9
 ```
 
-> **Note:** Advanced chore fields — `expires_on`, photo proof (`require_photo`), time incentives (`due_time` / `early_bonus` / `late_penalty`), and `first_come` assignment mode — are not exposed on the `add_chore` service. Configure them in the [Admin Panel](Admin-Panel) chore editor. See [Difficulty Tiers](Difficulty-Tiers), [Photo Proof](Photo-Proof), and [Chores](Chores).
+> **Note:** Some advanced chore fields — `expires_on`, photo proof (`require_photo`), time incentives (`due_time` / `early_bonus` / `late_penalty`), weather conditions, and `first_come` assignment mode — are not exposed on the `add_chore` service. Configure them in the [Admin Panel](Admin-Panel) chore editor. See [Difficulty Tiers](Difficulty-Tiers), [Photo Proof](Photo-Proof), and [Chores](Chores).
 
 ### `taskmate.skip_chore`
 Skip today's assigned child in a rotation-mode chore and reassign to the next child in the pool.
@@ -496,6 +498,7 @@ Create a custom badge with optional criteria and point bonus.
 | `criteria` | | `[]` | List of `{metric, operator, value}` objects — AND-evaluated |
 | `assigned_to` | | all children | List of child IDs (empty = all) |
 | `notify_on_earn` | | `true` | Fire notifications when earned |
+| `combinator` |  | How criteria combine — `AND` (all must pass, default) or `OR` (any). See [Achievement Badges](Achievement-Badges) |
 
 ```yaml
 service: taskmate.add_badge
@@ -524,6 +527,7 @@ Update an existing badge. Only supplied fields are changed. Built-in badges allo
 | `criteria` | | New criteria list (custom only) |
 | `assigned_to` | | New child ID list |
 | `notify_on_earn` | | New notification setting |
+| `combinator` |  | How criteria combine — `AND` (all must pass, default) or `OR` (any). See [Achievement Badges](Achievement-Badges) |
 
 ### `taskmate.remove_badge`
 Delete a custom badge. Built-in badges cannot be removed — disable them via `update_badge` instead.

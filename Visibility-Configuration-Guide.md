@@ -500,8 +500,6 @@ unexpected state leaves the chore showing.
 
 ---
 
----
-
 ## Two Behaviours Worth Knowing
 
 ### The value field can carry its own operator
