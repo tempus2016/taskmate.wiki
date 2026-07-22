@@ -1,5 +1,7 @@
 Spend points to unlock something for a while — the TV, the console socket, a wifi group. Approving the claim turns the entity on; a timer turns it back off.
 
+![The unlock allowlist lives in Settings](images/panel-settings.png)
+
 ---
 
 ## Two Deliberate Limits

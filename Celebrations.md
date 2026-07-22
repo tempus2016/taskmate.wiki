@@ -1,5 +1,7 @@
 Celebrations are the "big moment" layer of TaskMate. The notable things a child achieves — levelling up, hitting a streak milestone, finishing a quest, earning a perfect week — flow through one funnel that fires a single event carrying a **tier**, so a single automation can scale its reaction to the size of the moment. There's also an opt-in notification for the biggest moments.
 
+![The Child card](images/card-child.png)
+
 ---
 
 ## What Triggers a Celebration

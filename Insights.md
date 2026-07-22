@@ -1,5 +1,6 @@
 **TaskMate panel → Insights.** Four reports that answer the questions the raw numbers don't.
 
+
 | Report | Question it answers |
 |--------|--------------------|
 | [Fairness](#fairness--who-is-actually-doing-the-work) | Am I dumping everything on the eldest? |
@@ -13,6 +14,8 @@ All four are computed **on demand and never cached**. A stale report is worse th
 
 ## Fairness — who is actually doing the work
 
+![The Fairness report](images/insights-fairness.png)
+
 For a chosen window (7, 14 or 30 days) it shows each child's completed chores, points earned, share of the family total, and how many distinct days they were active — with a marker showing where an even split would sit.
 
 **Judged on chore count, not points.** A pricier chore shouldn't be able to hide an uneven split. Points are shown alongside because the two can genuinely disagree: three quick jobs versus one hard one is balanced by points and lopsided by count, and only you can say which you meant.
@@ -24,6 +27,8 @@ A child is flagged as **doing more** or **doing less** when they are more than *
 ---
 
 ## Friction — what isn't working
+
+![The Friction report](images/insights-friction.png)
 
 The second view judges each **chore** rather than each child: how often it actually gets done versus how often it came up, over 14, 30 or 90 days.
 
@@ -42,6 +47,8 @@ Chores with outstanding mandatory misses show a ⚠ count. The report leads with
 
 ## Week ahead — what's coming up
 
+![The Week ahead projection](images/insights-week-ahead.png)
+
 The third view projects the next 7, 14 or 28 days from each chore's schedule: how many chores and points are heading each child's way, what balance they'd reach, and a day-by-day grid.
 
 Rotation is projected using the **same daily-assignment computation the integration itself uses**, so alternating, random and balanced picks match what will really happen rather than an independent guess that could drift.
@@ -51,6 +58,8 @@ Rotation is projected using the **same daily-assignment computation the integrat
 ---
 
 ## Health — is anything broken?
+
+![The Health check](images/insights-health.png)
 
 The fourth view checks the setup itself and reports storage size and entity counts.
 

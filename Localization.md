@@ -1,5 +1,7 @@
 TaskMate supports multiple languages for both the configuration UI and the Lovelace dashboard cards.
 
+![The Settings tab](images/panel-settings.png)
+
 ---
 
 ## Supported Languages

@@ -1,5 +1,7 @@
 TaskMate publishes each child's outstanding chores as a native Home Assistant **To-do list**, so you can see and tick off today's chores using HA's built-in To-do List card — and through any voice assistant — without the custom TaskMate cards.
 
+![Each child's chores as a native Home Assistant to-do list](images/ha-todo-lists.png)
+
 ---
 
 ## What You Get

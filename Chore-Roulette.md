@@ -1,5 +1,7 @@
 An opt-in nudge for the child who has stalled: spin once, get a random outstanding chore, and earn a multiplier on it if they do it.
 
+![Roulette settings](images/panel-settings.png)
+
 It is a way of turning "I don't know where to start" into one specific thing worth extra.
 
 ---

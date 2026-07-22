@@ -1,5 +1,7 @@
 ## Quick Start
 
+![The Chores tab](images/panel-chores.png)
+
 ### Step-by-Step Setup
 
 1. **Go to Integration Settings**

@@ -1,5 +1,7 @@
 Avatars are unlockable character icons children earn by hitting milestones. Each avatar is gated behind a requirement — a level, a lifetime-points total, or a best-streak length — giving kids something extra to work toward. Once unlocked, a child can switch to it themselves.
 
+![A child's avatar on the Child card](images/card-child.png)
+
 This page covers the **unlockables system**. For setting a child's starting avatar and general child setup, see [Children](Children).
 
 ---

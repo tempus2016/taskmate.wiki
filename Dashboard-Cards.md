@@ -59,6 +59,8 @@ All cards default to `entity: sensor.taskmate_overview` — leave it as-is unles
  
 ## Child Card
  
+![Child Card](images/card-child.png)
+ 
 **Purpose:** The primary card for kids — displays their chores with big colourful buttons, completion sounds, and celebrations.
  
 **Default header colour:** Purple `#9b59b6`
@@ -120,6 +122,8 @@ header_color: "#9b59b6"
 ---
  
 ## Routine Card
+ 
+![Routine Card](images/card-routine.png)
 
 **Purpose:** A guided, one-task-at-a-time flow for morning and bedtime routines — a single task with a big **Done** button, a progress bar and a celebration at the end. See [Routine Mode](Routine-Mode).
 
@@ -145,6 +149,8 @@ card_design: global           # optional
 ---
 
 ## Rewards Card
+ 
+![Rewards Card](images/card-rewards.png)
  
 **Purpose:** Shows available rewards with progress bars. Children can claim rewards from this card.
  
@@ -172,6 +178,8 @@ header_color: "#e67e22"
  
 ## Approvals Card
  
+![Approvals Card](images/card-approvals.png)
+ 
 **Purpose:** Review and approve or reject pending chore completions.
  
 **Default header colour:** Green `#27ae60`
@@ -193,6 +201,8 @@ header_color: "#27ae60"
 ---
  
 ## Points Card
+ 
+![Points Card](images/card-points.png)
  
 **Purpose:** Manually add or remove points from a child.
  
@@ -220,6 +230,8 @@ header_color: "#2980b9"
  
 ## Reorder Card
  
+![Reorder Card](images/card-reorder.png)
+ 
 **Purpose:** Drag-and-drop interface to set the display order of chores for each child.
  
 **Default header colour:** Teal `#16a085`
@@ -240,6 +252,8 @@ header_color: "#16a085"
 ---
  
 ## Parent Dashboard Card
+ 
+![Parent Dashboard Card](images/card-parent-dashboard.png)
  
 **Purpose:** All-in-one parent control centre with four tabs.
  
@@ -267,6 +281,8 @@ header_color: "#c0392b"
  
 ## Overview Card
  
+![Overview Card](images/card-overview.png)
+ 
 **Purpose:** At-a-glance parent summary of all children.
  
 **Default header colour:** Violet `#8e44ad`
@@ -290,6 +306,8 @@ header_color: "#8e44ad"
 ---
  
 ## Activity Card
+ 
+![Activity Card](images/card-activity.png)
  
 **Purpose:** Scrollable timeline of all activity.
  
@@ -334,6 +352,8 @@ All four are available in the visual card editor.
  
 ## Streak Card
  
+![Streak Card](images/card-streak.png)
+ 
 **Purpose:** Shows streak history and achievement badges.
  
 **Default header colour:** Red `#e74c3c`
@@ -354,6 +374,8 @@ header_color: "#e74c3c"
 ---
  
 ## Weekly Card
+ 
+![Weekly Card](images/card-weekly.png)
  
 **Purpose:** Monday–Sunday view with bar chart.
  
@@ -376,6 +398,8 @@ header_color: "#27ae60"
  
 ## Points Graph Card
  
+![Points Graph Card](images/card-graph.png)
+ 
 **Purpose:** Line graph of points over time.
  
 **Default header colour:** Burnt Orange `#d35400`
@@ -396,6 +420,8 @@ header_color: "#d35400"
 ---
  
 ## Reward Progress Card
+ 
+![Reward Progress Card](images/card-reward-progress.png)
  
 **Purpose:** Full-screen motivational display for a single reward. Designed for wall-mounted tablets.
  
@@ -419,6 +445,8 @@ header_color: "#7d3c98"
  
 ## Leaderboard Card
  
+![Leaderboard Card](images/card-leaderboard.png)
+ 
 **Purpose:** Competitive ranking of all children.
  
 **Default header colour:** Gold `#b7950b`
@@ -440,6 +468,8 @@ header_color: "#b7950b"
 ---
 
 ## Penalties Card
+ 
+![Penalties Card](images/card-penalties.png)
 
 **Purpose:** Create, manage, and apply point penalties to children.
 
@@ -463,6 +493,8 @@ See [Penalties](Penalties) for service call details and automation examples.
 ---
 
 ## Bonuses Card
+ 
+![Bonuses Card](images/card-bonuses.png)
 
 **Purpose:** Create, manage, and apply point bonuses to children.
 
@@ -486,6 +518,8 @@ See [Bonuses](Bonuses) for service call details and use cases.
 ---
 
 ## Points Display Card
+ 
+![Points Display Card](images/card-points-display.png)
 
 **Purpose:** Visual points display with three display modes — single child, multi-child grid, or cumulative family total.
 
@@ -513,6 +547,8 @@ header_color: "#9b59b6"
 ---
 
 ## Calendar Card
+ 
+![Calendar Card](images/card-calendar.png)
 
 **Purpose:** Calendar view showing chore assignments and completions across days. Navigate with Prev/Next/Today buttons.
 
@@ -536,6 +572,8 @@ header_color: "#3498db"
 ---
 
 ## Badges Card
+ 
+![Badges Card](images/card-badges.png)
 
 **Purpose:** Grid display of all achievement badges for a child — earned badges in full tier colour, locked badges greyed with progress bars.
 
@@ -560,6 +598,8 @@ See [Achievement Badges](Achievement-Badges) for full details on tiers, criteria
 ---
 
 ## Family Goal Card
+ 
+![Family Goal Card](images/card-family-goal.png)
 
 **Purpose:** Shows the household's progress toward the shared co-op family goal — everyone's combined points measured against a single target, with the reward shown beneath.
 
@@ -582,6 +622,8 @@ The goal itself is enabled and configured in [Settings](Settings). See [Family G
 ---
 
 ## Photo Gallery Card
+ 
+![Photo Gallery Card](images/card-photo-gallery.png)
 
 **Purpose:** A history grid of submitted chore-evidence photos, captioned with the child, chore, and date.
 

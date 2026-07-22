@@ -1,5 +1,7 @@
 A guided, one-task-at-a-time flow for morning and bedtime routines.
 
+![The Routine card](images/card-routine.png)
+
 The standard child card is a checklist. That is good for scanning but poor for walking a five-year-old through getting ready — a list of eight things is a list of eight chances to get distracted. Routine mode shows a **single task at a time** with a big **Done** button, a progress bar, and a celebration at the end.
 
 ---

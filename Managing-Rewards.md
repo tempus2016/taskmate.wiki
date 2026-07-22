@@ -1,5 +1,7 @@
 Rewards are the things children earn points toward (movie night, an hour of screen time, a LEGO set…). They're created and edited from the TaskMate Settings menu.
 
+![The Rewards tab](images/panel-rewards.png)
+
 ## Where to find it
 
 **Settings → Devices & Services → TaskMate → Configure → Manage Rewards**

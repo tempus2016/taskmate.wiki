@@ -1,5 +1,7 @@
 When a mandatory chore is left incomplete, TaskMate can step up its reminders over time instead of staying silent until the parent reviews the miss. The escalation ladder gives the child a gentle nudge first, reminds them again a while later, and finally alerts a parent if the chore is still not done.
 
+![The Notifications tab](images/panel-notifications.png)
+
 Added in v4.4.0.
 
 ---

@@ -1,5 +1,7 @@
 A reactive chore is one raised by an automation that must be done *now*: *"the washing machine finished — empty it within 30 minutes."* It carries a deadline, an optional speed bonus, and it disappears when the moment has passed.
 
+![The Chores tab](images/panel-chores.png)
+
 These are created from automations rather than the panel, because the whole point is that something in the house triggered them.
 
 ---

@@ -1,5 +1,7 @@
 The admin audit log records every change made through the TaskMate admin panel — who made it, what it was, and when. It gives parents a simple history of administrative actions on the family's TaskMate setup.
 
+![The Audit tab](images/panel-audit-log.png)
+
 Added in v4.0.0.
 
 ---

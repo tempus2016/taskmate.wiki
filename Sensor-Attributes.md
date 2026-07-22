@@ -1,5 +1,7 @@
 TaskMate exposes one primary overview sensor and a set of per-child sensors. Automations, templates, and custom cards can read from these.
 
+![TaskMate entity attributes in Developer Tools → States](images/dev-tools-states.png)
+
 ## `sensor.taskmate_overview`
 
 **State**: number of children.

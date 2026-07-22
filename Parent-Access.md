@@ -1,5 +1,7 @@
 Give a second parent day-to-day control of TaskMate **without** making them a Home Assistant administrator.
 
+![Parents without admin rights are set in Settings](images/panel-settings.png)
+
 Added in v4.5.0.
 
 ---

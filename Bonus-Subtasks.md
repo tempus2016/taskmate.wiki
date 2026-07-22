@@ -1,5 +1,7 @@
 Bonus Subtasks are optional extra-credit tasks embedded within a parent chore. They let children earn additional points by going above and beyond the base chore.
 
+![The Child card](images/card-child.png)
+
 ---
 
 ## How It Works

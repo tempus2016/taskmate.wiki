@@ -1,5 +1,7 @@
 Speak a child's outstanding chores to a media player — *"Ella, you have three things left: make your bed, brush your teeth and pack your bag."*
 
+![Read-aloud templates in Settings](images/panel-settings.png)
+
 Useful on a kitchen speaker at the point in the morning when nobody is looking at a screen.
 
 ---

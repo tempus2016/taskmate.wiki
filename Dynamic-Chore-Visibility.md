@@ -1,5 +1,7 @@
 ## Overview
 
+![The Chores tab](images/panel-chores.png)
+
 Dynamic Chore Visibility allows you to conditionally show or hide chores on the child card based on the state of any Home Assistant entity. This powerful feature enables you to create context-aware chore lists that automatically appear or disappear based on real-world conditions.
 
 **Example Use Cases:**

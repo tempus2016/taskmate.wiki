@@ -1,4 +1,6 @@
 ## Managing Children
+
+![Managing children in the admin panel](images/panel-children.png)
  
 Access via **Settings → Integrations → TaskMate → Configure → Manage Children**.
  

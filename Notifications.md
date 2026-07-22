@@ -1,5 +1,7 @@
 TaskMate has a full notification system with built-in notification types, per-recipient routing, custom scheduled notifications, actionable mobile callbacks, and bus events for power users.
 
+![The Notifications tab](images/panel-notifications.png)
+
 ---
 
 ## Overview

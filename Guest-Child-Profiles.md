@@ -1,5 +1,7 @@
 A visiting cousin gets a temporary child profile that expires on its own and stays out of the family leaderboard.
 
+![Guests are ordinary children with an end date](images/panel-children.png)
+
 Set **Guest** and an end date on a child (`is_guest`, `guest_expires_on`).
 
 ---

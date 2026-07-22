@@ -1,5 +1,8 @@
 Milestone-based recognition layered on top of the existing chores, streaks, and rewards systems. 15 built-in badges across four tiers (Bronze, Silver, Gold, Platinum), plus full support for parent-created custom badges with multi-criterion rules combined with AND or OR logic.
 
+![The Badges tab](images/panel-badges.png)
+![The Badges card](images/card-badges.png)
+
 ---
 
 ## How It Works

@@ -1,5 +1,8 @@
 # Rewards Card
 
+![The Rewards tab](images/panel-rewards.png)
+![The Rewards card](images/card-rewards.png)
+
 The TaskMate Rewards Card displays available rewards as a vertical list with cost badges, progress bars, and claim/redeem buttons. Children use it to claim regular rewards or (from v3.0) deposit points into savings-jar rewards.
 
 ## Adding the card

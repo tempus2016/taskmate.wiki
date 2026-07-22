@@ -1,5 +1,8 @@
 Bonuses are a point-awarding system that complements the Penalties system. While Penalties deduct points for negative behaviors, Bonuses award points for positive achievements and special occasions.
 
+![The Bonuses tab](images/panel-bonuses.png)
+![The Bonuses card](images/card-bonuses.png)
+
 ## Overview
 
 The Bonuses feature allows you to:

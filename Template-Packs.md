@@ -1,5 +1,7 @@
 Export your custom chore templates as a JSON pack, and import one somebody else made.
 
+![The Templates tab](images/panel-templates.png)
+
 - **Export** — `taskmate/templates/export` returns a pack: all custom templates, or a chosen subset. Built-ins are excluded, because they ship with TaskMate and exporting them would only create duplicates on the other end.
 - **Import** — `taskmate/templates/import` takes a pack object.
 

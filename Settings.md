@@ -1,5 +1,7 @@
 All TaskMate settings are configured via **Settings → Integrations → TaskMate → Configure → Settings**.
 
+![The Settings tab](images/panel-settings.png)
+
 ---
 
 ## Settings Reference

@@ -1,4 +1,6 @@
 This guide walks you through setting up TaskMate for the first time after installation.
+
+![The Children tab after first setup](images/panel-children.png)
  
 ---
  

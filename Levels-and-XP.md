@@ -1,5 +1,7 @@
 Every point a child has ever earned counts as XP, and XP turns into levels. It is a zero-config progression layer that sits on top of the points they already earn — no extra setup needed to get going.
 
+![A child's level and progress on the Child card](images/card-child.png)
+
 ---
 
 ## How It Works

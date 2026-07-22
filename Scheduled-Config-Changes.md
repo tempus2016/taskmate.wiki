@@ -1,5 +1,7 @@
 Queue an edit to a chore that takes effect on a future date — *"from 1 September this chore is worth 20 points"*, *"from November it's disabled for the winter"*. Set it once, in the moment you thought of it, and forget it.
 
+![The Chores tab](images/panel-chores.png)
+
 Open a chore in the TaskMate panel and expand **Advanced — scheduled changes**. Pick a date, a field, and the new value. Queued changes are listed with a count badge on the section, and can be removed before they fire.
 
 ---

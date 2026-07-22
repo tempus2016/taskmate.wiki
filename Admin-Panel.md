@@ -1,5 +1,7 @@
 The Admin Panel is a web-based management dashboard accessible from the Home Assistant sidebar. It provides a single interface for managing all TaskMate configuration without navigating through the standard HA integration settings.
 
+![The Activity tab](images/panel-activity.png)
+
 ---
 
 ## Accessing the Panel

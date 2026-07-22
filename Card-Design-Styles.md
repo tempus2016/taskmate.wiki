@@ -1,6 +1,6 @@
 Every TaskMate card can be themed independently, with a global default that any card can inherit. Pick a single look for your whole dashboard, or give each card its own style — completion sounds, layout, and behaviour are unchanged; only the visual skin differs.
 
-![The four card design styles: Classic, Playroom, Console, Clean Pro](images/design-styles.png)
+![The five card design styles: Classic, Playroom, Console, Clean Pro and Accessible](images/design-styles.png)
 
 > **New in v4.2.0** (#539)
 

@@ -1,5 +1,7 @@
 Task Groups coordinate how rotation-mode chores are assigned together. They solve the problem of related chores being randomly split across different children when you want them handled as a set.
 
+![The Task groups tab](images/panel-task-groups.png)
+
 ---
 
 ## Why Use Task Groups?

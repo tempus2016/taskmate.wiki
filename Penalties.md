@@ -1,4 +1,7 @@
 The Penalties card lets parents apply named point deductions to children for unwanted behaviour — consistently and in one tap.
+
+![The Penalties tab](images/panel-penalties.png)
+![The Penalties card](images/card-penalties.png)
  
 Unlike the remove_points service which requires entering an amount each time, penalties are **named reusable definitions** (e.g. "Not going to bed — 10 Stars") that can be applied instantly without guessing an amount.
  

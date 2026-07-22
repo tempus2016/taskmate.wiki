@@ -1,5 +1,7 @@
 A quest is a chore chain — an ordered sequence of existing chores that a child works through one step at a time. Finishing the whole chain awards a bonus. Quests are great for routines you want done in order, like a full bedtime or morning sequence.
 
+![The Quests tab](images/panel-quests.png)
+
 ---
 
 ## How It Works

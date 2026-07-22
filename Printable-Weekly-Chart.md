@@ -1,5 +1,7 @@
 A fridge-ready A4 chore chart with a box to tick against every task. For the households where the paper chart on the fridge was never really the problem — the tracking was.
 
+![The printable weekly chart](images/printable-weekly-chart.png)
+
 `taskmate/print/weekly_chart` returns a **standalone HTML page**. Open it in a tab and print. There are no external assets, so it prints identically offline.
 
 ---

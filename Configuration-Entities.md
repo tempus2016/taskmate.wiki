@@ -1,5 +1,7 @@
 A handful of TaskMate's most useful settings are also exposed as standard Home Assistant **number** and **select** entities. This lets you read or change them straight from the HA UI, or from an automation or script, without going through the [Admin Panel](Admin-Panel) or a service call.
 
+![The Settings tab](images/panel-settings.png)
+
 These entities and the Admin Panel are two views of the **same** stored settings — change one and the other updates to match.
 
 ---

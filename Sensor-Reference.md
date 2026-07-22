@@ -1,5 +1,7 @@
 TaskMate creates the following entities in Home Assistant.
 
+![TaskMate entities in Developer Tools → States](images/dev-tools-states.png)
+
 > **Architecture note:** The overview sensor's attributes have been split across companion sensors (`sensor.taskmate_chores`, `sensor.taskmate_rewards`, etc.) to stay under the 16KB recorder limit. Cards use the `__taskmate_attrs` helper to transparently merge data from all sensors.
 
 ---

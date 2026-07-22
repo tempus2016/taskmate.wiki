@@ -2,6 +2,8 @@
 > **Status:** Opt-in (per-reward or per-card)
 > **Breaking changes:** None
 
+![The Reward Progress card](images/card-reward-progress.png)
+
 Pool Mode transforms individual rewards from a "shared wallet" model into dedicated **savings jars**. Instead of every progress bar moving together when a child earns points, the child manually deposits points into one specific reward's jar.
 
 Wallet-mode rewards (the classic 2.x behaviour) and pool-mode rewards can coexist on the same card, so short-term treats and long-term goals live side by side.

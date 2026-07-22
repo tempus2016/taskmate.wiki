@@ -1,5 +1,7 @@
 A challenge sets a recurring target — complete a number of chores today, or earn a number of points this week — and awards a one-off bonus when a child hits it. Progress and the award reset automatically each period, so challenges give kids a fresh goal every day or every week.
 
+![The Challenges tab](images/panel-challenges.png)
+
 ---
 
 ## How It Works

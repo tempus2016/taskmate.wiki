@@ -1,5 +1,7 @@
 Timed Tasks let children earn points based on how long they spend on an activity rather than a simple tick-off. Ideal for reading, practising an instrument, or any chore where effort = duration.
 
+![The Child card](images/card-child.png)
+
 ---
 
 ## How It Works

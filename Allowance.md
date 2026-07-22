@@ -1,5 +1,7 @@
 Allowance turns saved-up points into a real-money pocket-money payout. When a child cashes in their points, you record the payout: TaskMate deducts the points and writes a cash entry — in your currency — into a payout ledger you can review later. It is **parent-controlled** and uses a **fixed conversion rate** (no variable or "smart" pricing): a point is always worth the same amount.
 
+![The Children tab](images/panel-children.png)
+
 Allowance is **opt-in** and configured in **Settings → Integrations → TaskMate → Configure → Settings**, in the **Allowance** section of the Admin Panel.
 
 ---

@@ -1,4 +1,6 @@
 ## Via HACS (Recommended)
+
+![TaskMate installed, shown on its Home Assistant integration page](images/ha-integration-entry.png)
  
 TaskMate is not currently in the HACS default store. Add it as a custom repository:
  

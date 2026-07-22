@@ -1,5 +1,7 @@
 Vacation mode lets you mark date ranges as time off. During a vacation, all chores are paused and streaks are frozen — days inside a vacation never count as missed, so a streak survives a holiday.
 
+![The Children tab](images/panel-children.png)
+
 ---
 
 ## What a Vacation Does

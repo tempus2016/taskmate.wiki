@@ -1,5 +1,7 @@
 Outdoor chores can hide themselves when the weather is unsuitable. There is no point putting "mow the lawn" on a child's card during a downpour, and no point penalising them for not doing it.
 
+![The Chores tab](images/panel-chores.png)
+
 Open a chore in the **Admin Panel → Chores → Edit chore** and expand **Advanced — weather conditions**.
 
 ---

@@ -1,5 +1,7 @@
 Every chore carries a difficulty tier. The points a chore awards are its base points multiplied by the tier's multiplier, so harder chores can be worth more without re-entering point values by hand.
 
+![Chore difficulty in the Chores tab](images/panel-chores.png)
+
 ---
 
 ## Tiers and Default Multipliers

@@ -1,5 +1,7 @@
 Gifting lets one child hand some of their saved points to a sibling — a birthday treat, a thank-you, or chipping in toward a shared goal. It is **parent-controlled**: gifts are made by an admin from the Admin Panel, not by the children themselves.
 
+![The Children tab](images/panel-children.png)
+
 Configured and used from the **Children** tab of the Admin Panel (the **Gift points** button appears once you have at least two children).
 
 ---

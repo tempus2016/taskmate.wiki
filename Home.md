@@ -1,5 +1,7 @@
 Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration that turns household chores into a gamified reward system for children.
 
+![TaskMate cards in all five design styles](images/design-styles.png)
+
 ---
 
 ## Getting Started

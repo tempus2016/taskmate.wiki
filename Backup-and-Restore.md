@@ -1,5 +1,7 @@
 TaskMate can export your entire setup to a single file and restore it later. Use it to keep a safety copy before big changes, to move TaskMate to another Home Assistant instance, or to recover after a mistake.
 
+![The Settings tab](images/panel-settings.png)
+
 Added in v4.0.0.
 
 ---

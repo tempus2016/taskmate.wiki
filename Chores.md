@@ -1,4 +1,6 @@
 ## Managing Chores
+
+![The Chores tab](images/panel-chores.png)
  
 Access via **Settings → Integrations → TaskMate → Configure → Manage Chores**.
  

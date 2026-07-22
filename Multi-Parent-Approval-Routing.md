@@ -1,5 +1,7 @@
 By default every approval buzzes every parent. Two other modes are available via the `parent_routing` setting, for households where that gets noisy.
 
+![Parent routing in the Notifications tab](images/panel-notifications.png)
+
 | Mode | Behaviour |
 |------|-----------|
 | `all` *(default)* | Every enabled parent, as before |

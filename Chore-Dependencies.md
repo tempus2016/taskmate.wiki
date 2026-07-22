@@ -1,5 +1,7 @@
 Chore dependencies let you chain chores together so one only becomes available after others are finished. A chore with dependencies stays locked until **every** chore it depends on has been completed and approved **today** by the **same child** — then it unlocks for that child.
 
+![The Chores tab, where dependencies are set](images/panel-chores.png)
+
 This turns a loose list of chores into an ordered routine: tidy the room *before* vacuuming, clear the table *before* loading the dishwasher.
 
 ---

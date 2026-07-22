@@ -1,5 +1,7 @@
 Photo proof lets a chore require evidence before it counts. When a chore has **Require photo proof** turned on, its completions always go through parent approval, and any photo attached to the completion is shown to the parent as a thumbnail in the approvals view.
 
+![The Photo Gallery card](images/card-photo-gallery.png)
+
 ---
 
 ## How It Works

@@ -1,5 +1,7 @@
 The weekly digest is a Sunday-evening summary sent to parents recapping each child's week. It turns a week of activity into a single at-a-glance message.
 
+![The Weekly card](images/card-weekly.png)
+
 Added in v4.0.0.
 
 ---
