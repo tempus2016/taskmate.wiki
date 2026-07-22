@@ -87,7 +87,7 @@ Children earn a bonus when they complete at least one chore every day Monday–S
 | Setting | Default | Range |
 |---------|---------|-------|
 | Perfect Week Bonus | `on` | — |
-| Perfect Week Bonus Points | `50` | `10` – `500` |
+| Perfect Week Bonus Points | `50` | `0` – `1000` |
 | Perfect week needs all tasks (`perfect_week_requires_all_chores`) | `off` | on / off |
  
 **How it works:**

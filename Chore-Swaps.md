@@ -6,7 +6,7 @@ Chore swaps let a child ask to take over today's turn of a rotation chore from a
 
 ## When a Swap Is Possible
 
-Swaps only apply to **rotation chores** — those using an `alternating`, `random`, `balanced`, or `first_come` [assignment mode](Chore-Scheduling#assignment-modes), where a single child holds today's turn.
+Swaps only apply to **rotation chores** — those using an `alternating`, `random`, `balanced`, or `first_come` [assignment mode](Chores#assignment-modes), where a single child holds today's turn.
 
 A request is rejected outright if:
 
@@ -70,6 +70,6 @@ A swap changes **only today's assignment** of the chore. It does not alter the u
 ## Related
 
 - [Chores](Chores) — chore configuration
-- [Chore Scheduling](Chore-Scheduling#assignment-modes) — rotation assignment modes that swaps act on
+- [Chore Scheduling](Chores#assignment-modes) — rotation assignment modes that swaps act on
 - [Approvals-Card](Approvals-Card) — parent approval workflow
 - [Services](Services) — full `request_swap` reference

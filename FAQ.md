@@ -101,8 +101,8 @@ No — only the parent chore completion affects streak tracking.
 ### Where is the admin panel?
 It's in the HA sidebar under **TaskMate**. It opens at `/taskmate-admin` and requires an admin HA user. See [Admin Panel](Admin-Panel).
 
-### What's the difference between the admin panel and the config flow?
-Both modify the same data. The admin panel is more convenient for day-to-day management and has some features not available in the config flow (task groups, time-of-day boundaries, approvals).
+### Is there still a config flow for managing chores and rewards?
+No. The old options/configure flow was retired in v4.0.0 — the admin panel is the only place to manage children, chores, rewards, groups, settings, notifications, badges and templates. A config flow still runs once when you first add the integration, to set the points name and icon.
 
 ## Streaks & bonuses
 

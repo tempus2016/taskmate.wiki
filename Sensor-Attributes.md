@@ -30,7 +30,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `pending_reward_claims` | list | Reward claims awaiting approval |
 | `pool_allocations` | list | (v3.0+) Raw `PoolAllocation` records |
 | `time_boundaries` | dict | Legacy fixed time-window map (`morning_start`/`morning_end`/…) in `HH:MM` |
-| `time_periods` | list | (v4.0+) Custom time-of-day periods — each `id`, `label`, `start`, `end`, `icon`. See [Settings](Settings#time-of-day-periods-v400) |
+| `time_periods` | list | (v4.0+) Custom time-of-day periods — each `id`, `label`, `start`, `end`, `icon`. See [Settings](Settings#custom-time-of-day-periods-v400) |
 | `vacation_active` / `vacation_name` / `vacation_end` | bool / string | (v4.0+) Active [vacation period](Vacation-Mode) state |
 | `vacation_periods` | list | (v4.0+) All configured vacation periods (`id`, `name`, `start`, `end`) |
 | `family_goal` | object | (v4.4.0) Shared co-op [family goal](Family-Goals) state (`enabled`, `name`, `target`, `progress`, `reward`, `achieved`) |

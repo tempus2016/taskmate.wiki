@@ -95,8 +95,6 @@ Each child stores the following data internally:
 | `career_score` | Long-term performance metric (`total_points_earned − total_penalties_received`) |
 | `total_penalties_received` | Lifetime count of penalties applied |
 | `level` | (v4.0+) Cached XP level derived from `total_points_earned`. See [Levels and XP](Levels-and-XP) |
-| `availability_inverted` | Whether the availability entity's logic is flipped |
-| `unavailability_entity` | Optional second HA entity for a busy/away state |
 | `linked_user_id` | (v4.0+) HA user ID linked to this child; when set, only that user (or an admin) may self-serve as this child |
 | `notify_service` | Optional per-child `notify.*` service override |
 | `quiet_hours_start` | (v4.4+) Start of the do-not-disturb window in `HH:MM` (24h); empty = disabled. See [Quiet Hours](Quiet-Hours) |
@@ -108,7 +106,7 @@ Each child stores the following data internally:
  
 1. Open the **TaskMate** panel → **Children** — select the child from the list
 2. Change the name or avatar
-3. Choose action: **Save Changes** or **Delete Child**
+3. **Save** the change, or use **Delete** to remove the child
  
 > **Warning:** Deleting a child is permanent. Their completion history, points, and streaks are removed. The chores they were assigned to are not deleted.
  

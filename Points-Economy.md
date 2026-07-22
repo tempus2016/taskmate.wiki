@@ -13,7 +13,7 @@ Children earn interest on the points they have saved, rewarding patience over im
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
 | **Savings interest** | `off` | on / off | Master toggle |
-| **Interest rate** (`Decay %` field) | `5` | 0–100 | Percentage of the current balance paid as interest |
+| **Interest rate** (`Interest %` field) | `5` | 0–100 | Percentage of the current balance paid as interest |
 | **Period** (`Every`) | `weekly` | `weekly` / `monthly` | When interest is paid |
 
 **How it works:**

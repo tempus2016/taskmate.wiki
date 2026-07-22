@@ -37,7 +37,7 @@ The main overview sensor. Carries scalar stats and the compact per-child summary
 | `perfect_week_enabled` | bool | Whether perfect week bonus is on |
 | `perfect_week_bonus` | int | Perfect week bonus points value |
 | `time_boundaries` | dict | Legacy fixed time-window map: `morning_start`/`morning_end`/`afternoon_start`/… in `HH:MM` (kept for cards that read the four fixed periods) |
-| `time_periods` | list | Custom [time-of-day periods](Settings#time-of-day-periods-v400) — each entry has `id`, `label`, `start`, `end`, `icon`. Drives chore time-category windows |
+| `time_periods` | list | Custom [time-of-day periods](Settings#custom-time-of-day-periods-v400) — each entry has `id`, `label`, `start`, `end`, `icon`. Drives chore time-category windows |
 | `vacation_active` | bool | `true` if a [vacation period](Vacation-Mode) covers today |
 | `vacation_name` | string | Name of the active vacation period (empty when none) |
 | `vacation_end` | string | ISO end date of the active vacation period (empty when none) |
