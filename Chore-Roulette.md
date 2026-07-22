@@ -29,6 +29,7 @@ show_roulette: true
 - **A re-spin moves to a different chore** where one is available, rather than handing back the same one.
 - The multiplier is applied **at completion**, and stacks with the [difficulty](Difficulty-Tiers) multiplier and any [speed bonus](Reactive-Chores).
 - **A multiplier below 1 is clamped to 1.** Spinning should never punish the child for trying.
+- The spin button renders under **all five** [card design styles](Card-Design-Styles), taking its colour from the active design's accent.
 
 ---
 
