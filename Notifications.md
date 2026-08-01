@@ -184,6 +184,31 @@ The notify service must be in the `notify.*` domain; other domains are rejected 
 
 ---
 
+## Tap-to-Open Navigation *(v5.0.2+)*
+
+Tapping the **body** of a TaskMate notification can open a place of your choosing — the TaskMate panel, a dashboard, or any URL. This is separate from the Approve/Reject action buttons above: an approval push keeps its buttons *and* gains a tap target.
+
+Configure it in the admin panel under **Notifications**, in the built-in notifications card:
+
+- **When tapped, open** (global) — the default target for every notification. Ships defaulting to the TaskMate panel, `/taskmate`.
+- **Per-notification override** — each row in the matrix has its own *tap opens* field. Leave it blank to inherit the global default, or set a specific target (for example, point **Pending Chore Approval** and **Pending Reward Claim** at a parents' approval dashboard).
+
+**Accepted values** (same on both platforms):
+
+| Value | Effect |
+| --- | --- |
+| `/taskmate` | Opens the TaskMate admin panel |
+| `/lovelace/parents` | Opens a Lovelace dashboard path |
+| `https://…` | Opens a full URL |
+| `noAction` | Tap does nothing (disables navigation for that scope) |
+| *(empty)* | Global: no navigation. Per-type: inherit the global default. |
+
+Under the hood the value is emitted as both the Companion app's `clickAction` (Android) and `url` (iOS), for `mobile_app.*` notify targets only. Other backends (Telegram, email, persistent) never receive it.
+
+> **Upgrade note:** from v5.0.2 the global default is `/taskmate`, so notification taps open the TaskMate panel out of the box. To restore the previous "open wherever the app was last" behaviour, clear the **When tapped, open** field or set it to `noAction`.
+
+---
+
 ## Recipients
 
 TaskMate supports two types of notification recipients:
