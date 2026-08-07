@@ -14,6 +14,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 |-------|---------|-------------|
 | **Name** | — | Display name shown on the child card |
 | **Description** | `""` | Optional subtitle shown below the name when enabled on the card |
+| **Picture** | none | Optional icon (`icon`) for the chore. Classic cards show it in place of the number inside the coloured badge; Playroom, Console, Clean Pro and Accessible show it in place of the guessed emoji. Required for [Pre-Reader Mode](Pre-Reader-Mode). Chores without one are unchanged. *(Saved and rendered correctly since v5.0.4.)* |
 | **Points** | `10` | Stars earned when the chore is completed and approved |
 | **Difficulty** | `medium` | `easy` / `medium` / `hard` — scales the awarded points by the tier multiplier. See [Difficulty Tiers](Difficulty-Tiers). |
 | **Time of Day** | `anytime` | Groups the chore into a time slot — controls which child card instance shows it |

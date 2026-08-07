@@ -40,6 +40,8 @@ title: Penalties
 4. The bottom of the card shows which child is currently selected
  
 > Penalties respect `assigned_to` — if a penalty is assigned to specific children, it only appears for those children's tabs.
+
+> **Who can apply one.** Home Assistant admins and [TaskMate parents](Parent-Access) see **Apply**; only admins see the manage controls, and anyone else sees the list read-only. Parents could not apply penalties before v5.0.4.
  
 ### Managing Penalties (Edit Mode)
  

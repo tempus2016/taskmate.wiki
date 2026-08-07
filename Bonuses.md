@@ -38,6 +38,18 @@ The Bonuses Card provides a green-themed interface for managing all your bonuses
 - **Edit/Delete** - Manage existing bonuses
 - **Visual Indicators** - Color-coded icons help distinguish different bonus types
 
+### Who sees what
+
+Since v5.0.4 the card matches the backend permissions:
+
+| Role | Apply a bonus | Add / edit / delete bonuses |
+|------|---------------|------------------------------|
+| Home Assistant admin | Yes | Yes |
+| [TaskMate parent](Parent-Access) | Yes | No — the manage pencil is hidden |
+| Child / anyone else | No | No — the list is read-only |
+
+Before v5.0.4 the card showed every control to everyone, and a parent tapping **Apply** got `Unauthorized`.
+
 ### Lovelace Configuration
 
 Add the Bonuses Card to your dashboard:

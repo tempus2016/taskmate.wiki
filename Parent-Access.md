@@ -25,7 +25,8 @@ Straight from the TaskMate cards, a designated parent can:
 
 - Approve or reject chore completions — including **Approve All**
 - Approve or reject reward claims
-- Give or adjust points, gift points between children, and confirm allowance payouts
+- Give, adjust or deduct points, gift points between children, and confirm allowance payouts
+- Apply a [bonus](Bonuses) or a [penalty](Penalties) to a child *(since v5.0.4)*
 - Award badges, and apply / postpone / dismiss mandatory-chore outcomes
 - Complete a chore on a child's behalf
 - Undo completions and approvals
@@ -34,7 +35,7 @@ Straight from the TaskMate cards, a designated parent can:
 
 - Open the TaskMate **admin panel** (`/taskmate-admin`) — it stays admin-only
 - Create or delete children
-- Edit chore, reward, or badge **definitions**
+- Edit chore, reward, badge, bonus or penalty **definitions** — applying an existing bonus or penalty is a daily action, but *defining* one is configuration
 - Change any settings, designs, or Home Assistant user links
 - Grant the parent role to anyone (only an admin can)
 

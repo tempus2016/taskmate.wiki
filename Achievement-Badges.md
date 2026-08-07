@@ -194,7 +194,7 @@ header_color: "#764ba2"
 - Locked badges show greyed out with a progress bar and the closest-criterion completion percentage
 - Tier filter dropdown (All / Bronze / Silver / Gold / Platinum)
 - Newly-earned badges animate with a pop + shimmer effect
-- Listens for `taskmate_badge_earned` bus events for real-time highlighting
+- Detects a new badge from the badges sensor, so the highlight works for every user. Before v5.0.4 the card subscribed to the `taskmate_badge_earned` bus event, which Home Assistant refuses for non-admin users — that logged an error on every dashboard load and the highlight never fired
 
 ### Child Card Badge Strip
 
