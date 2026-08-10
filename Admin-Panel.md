@@ -31,6 +31,7 @@ The admin panel provides full management for every aspect of TaskMate:
 - Edit existing children (name, avatar, availability entities)
 - Remove children
 - View child stats (points, streaks, completions)
+- **Adjust points inline (v5.1.0+)** — each child card carries a row of quick buttons, **−20 −10 −5** and **+5 +10 +20** by default, plus **⋯** for a custom amount with an optional reason. Change the amounts in **Settings → Quick point amounts** (a comma-separated list, e.g. `5, 10, 20`). Every adjustment lands in the activity feed and can be undone from there.
 
 ### Chore Management
 - Create chores with all configuration options

@@ -14,7 +14,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 |-------|---------|-------------|
 | **Name** | — | Display name shown on the child card |
 | **Description** | `""` | Optional subtitle shown below the name when enabled on the card |
-| **Picture** | none | Optional icon (`icon`) for the chore. Classic cards show it in place of the number inside the coloured badge; Playroom, Console, Clean Pro and Accessible show it in place of the guessed emoji. Required for [Pre-Reader Mode](Pre-Reader-Mode). Chores without one are unchanged. *(Saved and rendered correctly since v5.0.4.)* |
+| **Picture** | none | Optional icon (`icon`) or **uploaded photograph** (v5.1.0+) for the chore. Classic cards show it in place of the number inside the coloured badge; Playroom, Console, Clean Pro and Accessible show it in place of the guessed emoji. Required for [Pre-Reader Mode](Pre-Reader-Mode). Chores without one are unchanged. *(Saved and rendered correctly since v5.0.4.)* |
 | **Points** | `10` | Stars earned when the chore is completed and approved |
 | **Difficulty** | `medium` | `easy` / `medium` / `hard` — scales the awarded points by the tier multiplier. See [Difficulty Tiers](Difficulty-Tiers). |
 | **Time of Day** | `anytime` | Groups the chore into a time slot — controls which child card instance shows it |
@@ -45,6 +45,23 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Scheduled changes** | none | Queue a field change for a future date — see [Scheduled Config Changes](Scheduled-Config-Changes) |
 | **Visibility entity / operator / value** | none | Gate the chore on a Home Assistant entity — see [Dynamic Chore Visibility](Dynamic-Chore-Visibility) |
  
+---
+ 
+## Chore Pictures (v5.1.0+)
+
+The **Picture** field takes either an icon from the list or a photograph you upload. A photo of *your* dishwasher beats a generic plate outline, and for a child who can't read yet it's the difference between recognising the task and guessing.
+
+Upload a **JPEG, PNG or WebP**, up to **2 MB** per file and **64 MB** across all chores. The picture then replaces the icon everywhere the chore appears — the child card, the [routine card](Routine-Mode), the reorder card and the panel.
+
+**How the files are handled**
+
+- Stored locally in `taskmate_images/` beside your Home Assistant config. Nothing is uploaded anywhere.
+- Served over **signed URLs**, so a dashboard renders the picture without the viewer needing a token, while an unsigned request is refused.
+- Uploading is **admin-only**, even though chore editing is otherwise open to parents — it writes files to disk.
+- Deleted automatically when the chore goes, or when you replace the picture. Nothing sweeps the folder, so nothing is left behind.
+
+**Duplicated chores share one file.** A chore created with **Duplicate** points at the same image as its source. That is intentional and safe: the file is kept until the last chore using it is deleted or re-pictured (fixed in v5.1.0 — before that, removing either copy broke the other).
+
 ---
  
 ## Time of Day
