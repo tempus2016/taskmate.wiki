@@ -52,6 +52,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Allowance](Allowance) | Convert points into a real-money allowance with a payout ledger |
 | [Family Goals](Family-Goals) | A shared co-op target the whole family works toward together |
 | [Timed Unlock Rewards](Timed-Unlock-Rewards) | Spend points to unlock a device for a while, on a parent allowlist |
+| [External Lock-Screen Shops](External-Lock-Screen-Shops) | Let a kiosk or parental-control system present the shop, safely |
 
 ## Gamification
 

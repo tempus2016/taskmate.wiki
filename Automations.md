@@ -107,8 +107,10 @@ TaskMate fires Home Assistant bus events for most state changes. Trigger your ow
 | Event | Data fields |
 |-------|-------------|
 | `taskmate_reward_claimed` | `child_id`, `reward_id`, `claim_id`, `cost`, `timestamp` |
-| `taskmate_reward_approved` | `child_id`, `child_name`, `reward_id`, `reward_name`, `cost`, `timestamp` |
-| `taskmate_reward_rejected` | `child_id`, `child_name`, `reward_id`, `reward_name`, `timestamp` |
+| `taskmate_reward_approved` | `child_id`, `child_name`, `reward_id`, `reward_name`, `claim_id`, `cost`, `timestamp` |
+| `taskmate_reward_rejected` | `child_id`, `child_name`, `reward_id`, `reward_name`, `claim_id`, `timestamp` |
+
+`claim_id` is the same across all three reward events, so a claim can be followed from request to outcome — see [External Lock-Screen Shops](External-Lock-Screen-Shops).
 
 ### Streaks, badges & gamification
 
