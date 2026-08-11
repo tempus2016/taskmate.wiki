@@ -218,3 +218,8 @@ If you encounter problems with visibility:
 2. Verify your entity ID in Developer Tools > States
 3. Test manually in Developer Tools > Call Service
 4. Report issues on [GitHub Issues](https://github.com/tempus2016/taskmate/issues)
+
+## See also
+
+- [Visibility Configuration Guide](Visibility-Configuration-Guide) — a full end-to-end walkthrough of setting visibility up
+- [Visibility Operators Reference](Visibility-Operators-Reference) — every operator, with examples

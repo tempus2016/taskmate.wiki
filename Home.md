@@ -96,6 +96,10 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Voice Assistants](Voice-Assistants) | Ask Assist about chores and points with conversation intents |
 | [Services](Services) | All callable services with examples |
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
+| [Sensor Attributes](Sensor-Attributes) | The overview and per-child sensor attributes in detail |
+| [Approvals Card](Approvals-Card) | The parent sign-off card for chores and reward claims |
+| [Visibility Configuration Guide](Visibility-Configuration-Guide) | Configuring dynamic chore visibility end to end |
+| [Visibility Operators Reference](Visibility-Operators-Reference) | Every visibility operator, with examples |
 | [Automations](Automations) | Bus events, blueprint pack, internal tasks, and example automations |
 | [Localization](Localization) | Supported languages and translation |
 | [Troubleshooting](Troubleshooting) | Common issues and fixes |
