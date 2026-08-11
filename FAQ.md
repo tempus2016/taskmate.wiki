@@ -6,7 +6,9 @@ Common questions about TaskMate. If yours isn't answered here, please open an [i
 No. TaskMate is fully local-first. All child, chore, reward, and points data is stored inside your Home Assistant instance under `.storage/`. Nothing leaves your network.
 
 ### What HA version do I need?
-Home Assistant 2024.1 or newer (matches the value in `hacs.json`).
+Home Assistant 2024.7 or newer (matches the value in `hacs.json`).
+
+2024.7.0 is where `hass.http.async_register_static_paths` was introduced, which TaskMate uses to serve its dashboard cards. On anything older the integration fails to load rather than degrading. CI tests this floor directly, alongside current HA.
 
 ### How do I back up my TaskMate data?
 Your normal Home Assistant backups include the `.storage/` directory, which is where TaskMate keeps everything. Nothing extra required.
