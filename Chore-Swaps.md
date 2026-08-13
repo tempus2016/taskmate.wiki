@@ -54,10 +54,20 @@ Pending swap requests appear to parents in the [Admin Panel](Admin-Panel) (with 
 
 | Action | What happens |
 |--------|--------------|
-| **Approve** | Today's turn is reassigned to the requester — the chore's current assignee becomes the requesting child for the day. The request is marked `approved`. |
+| **Approve** | Today's turn is reassigned to the requester — the chore's current assignee becomes the requesting child for the day, recorded as a dated override on the chore. The request itself is then consumed. |
 | **Reject** | The pending request is removed. The rotation is unchanged. |
 
 On approval, TaskMate fires a `taskmate_swap_approved` event carrying `chore_id`, `requester_id`, and `from_child_id`.
+
+Since v5.1.1 an approved request is **removed** rather than left in storage with an `approved` status. Nothing read a settled request, so those records accumulated for the life of the install; existing stores are swept clean on upgrade. The approval remains observable through the `taskmate_swap_approved` event and the chore's own dated override.
+
+> **Completing a swapped chore.** Before v5.1.1, approval wrote only the chore's cached assignee field while every eligibility gate resolved the day's assignee from pure rotation maths — so the swapped-to child saw the chore on their card but tapping it did nothing at all: no completion, no points, no pending approval, and the chore returned within 30 seconds. Approval now stamps a dated override that the resolver honours, which fixes completion along with the per-chore button, the to-do list, streak and perfect-day accounting, and calendar publishing. This was broken from v4.0.0 (when swaps were introduced) until v5.1.1.
+
+### When a Chore or Child Is Deleted
+
+Deleting a chore drops any pending swap requests for it, and deleting a child drops any request they were the requester or the previous holder of. If an approved swap pointed at the deleted child, the chore's override is cleared and the chore is repointed at today's live pool immediately.
+
+Before v5.1.1 neither delete path touched swap requests, which left the parent a permanent **"? wants to swap ?"** row in the approval queue that only rejecting could clear; and removing a child left their rotation chores pointing at a non-existent assignee, so those chores disappeared from every remaining child's card until midnight. Existing installs are swept clean on upgrade.
 
 ---
 

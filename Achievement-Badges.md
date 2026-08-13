@@ -191,7 +191,7 @@ header_color: "#764ba2"
 
 **Features:**
 - Earned badges show in full tier colour with icon, name, earned date, and point bonus badge
-- Locked badges show greyed out with a progress bar and the closest-criterion completion percentage
+- Locked badges show greyed out with a progress bar and the closest-criterion completion percentage. *(Those bars only started drawing in v5.1.1 — they read a `closest_criterion` field that nothing had ever published.)*
 - Tier filter dropdown (All / Bronze / Silver / Gold / Platinum)
 - Newly-earned badges animate with a pop + shimmer effect
 - Detects a new badge from the badges sensor, so the highlight works for every user. Before v5.0.4 the card subscribed to the `taskmate_badge_earned` bus event, which Home Assistant refuses for non-admin users — that logged an error on every dashboard load and the highlight never fired
@@ -202,6 +202,17 @@ The child card shows an inline strip of up to 5 most-recently-earned badges belo
 
 - Tap the strip to open the admin panel's badges section
 - Disable with `show_badges: false` on the child card
+
+### Child Card — Next Badge Progress (v5.1.1+)
+
+Under the earned strip, the child card shows a compact **Next up** line for the closest unearned badge: tier-coloured icon, badge name, a thin progress bar and a `845 / 1000` count taken from the badge's closest criterion.
+
+Before v5.1.1 the child card only ever showed badges already won, so a child working toward a long badge got no feedback until it popped — that progress lived only in the Badges card.
+
+- Auto-hidden when there is nothing left to earn, or when every remaining badge is still at 0%
+- Tap it to open the admin panel's badges section, same as the earned strip
+- Rendered on all five [design styles](Card-Design-Styles)
+- Disable with `show_next_badge: false` on the child card
 
 ### Admin Panel — Badges Section
 
@@ -227,7 +238,7 @@ Each child gets a dedicated badge sensor:
 |-------|-------------|
 | **State** | Count of earned badges |
 | **`earned`** | Array of earned badge objects with `badge_id`, `name`, `tier`, `icon`, `earned_at`, `source` (auto/manual/silent), `point_bonus` |
-| **`available`** | Array of all available badges with `badge_id`, `name`, `tier`, `progress_pct`, `criteria` |
+| **`available`** | Array of all available badges with `badge_id`, `name`, `tier`, `progress_pct`, `criteria`, and (v5.1.1+) `closest_criterion` — `{metric, current, target}` for the criterion nearest completion |
 | **`total_badges`** | Total number of badges in the system |
 
 ---
