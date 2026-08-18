@@ -36,7 +36,24 @@ Dependencies are one more gate on top of everything else that decides whether a 
 - Rotation assignment, vacation/away status, and per-child disabling.
 - Any [Dynamic Chore Visibility](Dynamic-Chore-Visibility) entity condition.
 
-While locked, the dependent chore follows the same child-card display rules as any other not-yet-available chore — it is hidden or dimmed according to the card's configuration. Once the last prerequisite is approved, the chore appears for the child to complete on the next refresh.
+While locked, how the dependent chore appears is controlled by the child card's **`dependency_mode`** option:
+
+| Value | Behaviour |
+| --- | --- |
+| `hide` *(default)* | The chore isn't shown at all until it unlocks. Matches the backend, which simply reports it unavailable. |
+| `dim` | Shown greyed out and not tappable, with a **"Do *X* first"** note naming the prerequisite, so the child can see what unlocks it. |
+| `show` | Shown at normal opacity, still not tappable. |
+
+Set it in the card editor under **Chores Waiting On Another**, or in YAML:
+
+```yaml
+type: custom:taskmate-child-card
+entity: sensor.taskmate_overview
+child_id: <child_id>
+dependency_mode: dim
+```
+
+Under every mode the tap is refused, on all five card designs and in picture mode — the backend would reject the completion anyway. Once the last prerequisite is approved, the chore unlocks for the child on the next refresh.
 
 ---
 

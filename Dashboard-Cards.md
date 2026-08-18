@@ -72,6 +72,7 @@ child_id: a8c8376a            # required
 time_category: anytime        # morning | afternoon | evening | night | anytime | all
 due_days_mode: hide           # hide | dim | show — for specific-day chores not due today
 recurrence_done_mode: dim     # dim | hide | show — for recurring chores already completed
+dependency_mode: hide         # hide | dim | show — chores waiting on another to be approved
 show_countdown: true          # show midnight reset countdown
 elapsed_time_mode: dim        # dim | hide | show — time-of-day chores whose window has passed
 show_description: false       # show chore description below name
@@ -82,6 +83,7 @@ show_swaps: true              # show the "Take over a chore" swap section
 show_roulette: false          # show the chore-roulette spin button (also needs the global setting)
 pre_reader: false             # picture-only mode for children who can't read yet
 pre_reader_labels: false      # in pre-reader mode, put the chore name back under each tile
+pre_reader_points: false      # in pre-reader mode, show the point value instead of stars
 default_sound: coin           # default completion sound
 undo_sound: undo              # sound when undoing
 header_color: "#9b59b6"
