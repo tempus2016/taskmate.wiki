@@ -61,6 +61,8 @@ Completions that require photo proof show an **evidence-photo thumbnail** on the
 ### Approve All (v4.4.3+)
 When two or more chore completions are pending, an **Approve All** button appears in the chore-approvals section so you can clear the whole queue in one tap instead of approving each row. It calls the `taskmate/approve_all_chores` WebSocket command, which approves every currently-pending completion and runs the full award/badge/quest/streak/celebration side-effects on each — identical to approving them one by one. The same button is also available on the TaskMate panel's pending-approvals view. Reward claims and mandatory-review items are unaffected; you still action those individually.
 
+While the batch runs, the button is disabled and shows a spinner with **Approving…**, on both the card and the panel. A second tap is ignored, so you cannot queue the same sweep twice.
+
 ### Empty state
 When nothing is pending, the card shows *"All caught up!"* with a check icon.
 
