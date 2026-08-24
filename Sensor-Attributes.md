@@ -171,6 +171,28 @@ The overview sensor's heavy data has been split across companion sensors to stay
 
 See [Sensor Reference](Sensor-Reference) for full attribute details.
 
+## Attributes and the recorder *(v5.3.0+)*
+
+The large list attributes above — `chores`, `recent_completions`,
+`mandatory_misses`, `children`, the badge `earned` / `available` lists and so
+on — are declared **unrecorded**.
+
+They are still published on the live state, so **cards, `state_attr()`,
+templates and automation conditions read them exactly as before**. Only Home
+Assistant's recorder skips them, which keeps the database small and prevents
+this warning:
+
+```
+WARNING (Recorder) State attributes for sensor.taskmate_activity exceed
+maximum size of 16384 bytes. This can cause database performance issues;
+Attributes will not be stored
+```
+
+Scalar attributes (counts, totals, settings) stay recorded, so history and
+statistics on them keep working. The practical difference is that you cannot
+look up a *past* value of one of the big lists in history — the current value is
+always available on the state.
+
 ## Calendar entities
 
 (v4.2.0) One read-only calendar entity per child — **`calendar.taskmate_<child>`** (friendly name `TaskMate <child>`). It projects the child's upcoming chore occurrences and shows [away periods](Vacation-Mode) as all-day "Away" events; the state is the next upcoming event. See [Calendar](Calendar) and [Sensor Reference](Sensor-Reference#calendar-entities-v420).

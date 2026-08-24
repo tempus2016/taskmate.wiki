@@ -211,6 +211,48 @@ Under the hood the value is emitted as both the Companion app's `clickAction` (A
 
 ---
 
+## Notification Grouping *(v5.3.0+)*
+
+TaskMate stamps every push with a **group key** so the Companion app stacks its
+alerts into one bundle, instead of scattering them through everything else Home
+Assistant sends you.
+
+This is **on by default** with the key `taskmate` — there is nothing to set up.
+
+Configure it in the admin panel under **Notifications**, the same place as the
+tap target:
+
+- **Group key** (global) — the default key for every notification.
+- **Per-notification override** — each row in the matrix has its own *group*
+  field. Leave it blank to inherit the global key, or set a specific one to
+  split TaskMate into separate stacks (for example approvals in one bundle and
+  badges in another).
+
+| Value | Effect |
+| --- | --- |
+| `taskmate` | The shipped default — all TaskMate alerts in one stack |
+| `family-chores` | Any custom key you like |
+| *(empty)* | Global: grouping off. Per-type: inherit the global key. |
+
+**Key rules:** 64 characters or fewer, no spaces and no control characters. Use
+`family-chores`, not `family chores` — an invalid key is rejected when saving
+and the field reverts to the last good value.
+
+### What each platform reads
+
+| Platform | Key sent | Effect |
+| --- | --- | --- |
+| Android | `data.group` | Notifications collapse into one group |
+| iOS | `push.thread-id` | Notifications thread together |
+
+Both are sent with the same value and each platform ignores the other's, so a
+single setting covers both. Like the tap target, the keys are only added for
+`mobile_app.*` notify targets — Telegram, email and persistent notifications
+never receive them. [Custom notifications](#custom-notifications) always use the
+global key, since they have no notification type of their own.
+
+---
+
 ## Recipients
 
 TaskMate supports two types of notification recipients:

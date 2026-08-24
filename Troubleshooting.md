@@ -223,6 +223,31 @@ If the daily cap is set, the duration is clamped before calculation.
 
 ---
 
+## "State attributes … exceed maximum size of 16384 bytes" in the Log
+
+```
+WARNING (Recorder) [homeassistant.components.recorder.db_schema] State attributes
+for sensor.taskmate_activity exceed maximum size of 16384 bytes. This can cause
+database performance issues; Attributes will not be stored
+```
+
+**Fixed in v5.3.0 — upgrade.** TaskMate's sensors carry large lists (recent
+completions, pending approvals, the chore catalogue). Home Assistant's recorder
+refuses to store any attribute payload over 16 KB and, when it hits that limit,
+discards the entity's *entire* attribute set for that state. Larger families hit
+it easily, most visibly right after approving a batch of chores.
+
+From v5.3.0 those lists are declared unrecorded, so the recorder skips them and
+the warning stops. Nothing you use changes — the lists are still on the live
+state, so cards, templates and automations are unaffected. See
+[Attributes and the recorder](Sensor-Attributes#attributes-and-the-recorder-v530).
+
+If you still see the warning after upgrading, check the entity named in the
+message: if it is not a `sensor.taskmate_*` entity, it belongs to a different
+integration.
+
+---
+
 ## Reporting a Bug
  
 If you've confirmed it's a TaskMate bug, open an issue at:
