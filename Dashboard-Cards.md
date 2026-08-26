@@ -73,6 +73,7 @@ time_category: anytime        # morning | afternoon | evening | night | anytime 
 due_days_mode: hide           # hide | dim | show — for specific-day chores not due today
 recurrence_done_mode: dim     # dim | hide | show — for recurring chores already completed
 dependency_mode: hide         # hide | dim | show — chores waiting on another to be approved
+first_come_claimed_mode: hide # hide | dim | show — first-come chores claimed by another child
 show_countdown: true          # show midnight reset countdown
 elapsed_time_mode: dim        # dim | hide | show — time-of-day chores whose window has passed
 show_description: false       # show chore description below name
@@ -108,6 +109,7 @@ header_color: "#9b59b6"
 - **Take over a chore** — an optional swap section lets a child take over a chore assigned to someone else. Controlled by `show_swaps` (default on). See [Chore Swaps](Chore-Swaps)
 - **Chore roulette** — an optional spin button that picks a random outstanding chore for a multiplier. Needs both `show_roulette: true` here **and** the global roulette setting. See [Chore Roulette](Chore-Roulette)
 - **Pre-reader mode** — `pre_reader: true` replaces names and numbers with a big picture and a row of stars, for children who can't read yet. `pre_reader_labels: true` puts the names back underneath. See [Pre-Reader Mode](Pre-Reader-Mode)
+- **`first_come_claimed_mode` (v5.4.0+)** controls what the rest of the pool sees once a [first-come](Chore-Scheduling#first-come-first-served) chore has been claimed: `hide` (default — the row disappears for everyone, matching pre-5.4.0 behaviour), `dim` (greyed out) or `show` (full opacity). Under `dim` and `show` the winner keeps their normal completed row with undo, and every other child gets a locked row reading *"Already done by {name}"*. Not tappable in either case
  
 **`time_category` values:**
  
@@ -127,6 +129,16 @@ header_color: "#9b59b6"
 | `hide` | Chores not due today are hidden |
 | `dim` | Chores not due today shown greyed out, non-interactive |
 | `show` | All chores shown regardless of schedule |
+ 
+**`first_come_claimed_mode` values** (first-come chores already claimed by someone):
+ 
+| Value | Behaviour |
+|-------|-----------|
+| `hide` | **Default.** The row is removed from every card in the pool once claimed |
+| `dim` | The row stays, greyed out and not tappable, labelled with who claimed it |
+| `show` | The row stays at full opacity, still not tappable, labelled with who claimed it |
+ 
+A pool-wide dismissal from the admin panel has no specific winner, so every child sees *"Already claimed today"* instead of a name. Honoured by the standard chore row and all five [design styles](Card-Design-Styles) — but **not** by timed-task cards or pre-reader tiles, which stay live and tappable regardless (the same gap applies to `recurrence_done_mode`).
  
 ---
  

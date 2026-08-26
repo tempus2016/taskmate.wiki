@@ -199,6 +199,24 @@ The parent dashboard applies the same filters.
 - First-come chores carry a gold **First come** badge in the chore list.
 - First-come chores are **excluded from [Task Groups](Task-Groups)** — the group dialog won't list them — and from per-child rotation bookkeeping, because there is no single assignee to coordinate.
 
+### Card Behaviour
+
+By default a claimed first-come chore vanishes from every card in the pool — **including the winner's**, so there is no confirmation it was done and no way to see who got there first.
+
+From **v5.4.0** the child card's `first_come_claimed_mode` option changes that:
+
+| Value | Behaviour |
+|-------|-----------|
+| `hide` | **Default.** The row disappears for everyone once claimed (behaviour before v5.4.0) |
+| `dim` | The row stays, greyed out and not tappable |
+| `show` | The row stays at full opacity, still not tappable |
+
+Under `dim` and `show`, the winner keeps their normal completed row with undo, and everyone else sees a locked row reading *"Already done by {name}"*. A pool-wide dismissal from the admin panel has no single winner, so every child sees *"Already claimed today"* rather than it appearing as done for all of them.
+
+Set it in the card editor under **First-Come Chores — When Claimed**, or in YAML — see [Dashboard Cards](Dashboard-Cards#child-card).
+
+> **Not covered:** timed-task cards and pre-reader tiles don't check this lock, so a claimed first-come chore stays live and tappable in those two views. A tap there is still rejected by the backend as a race loser.
+
 > The badge/short label shown in the panel is "First come"; the full mode description reads *"First come — first child to finish wins; it hides for the rest."*
 
 ---
