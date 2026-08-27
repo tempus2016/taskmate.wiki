@@ -248,6 +248,33 @@ integration.
 
 ---
 
+## "image_url must be a TaskMate image URL" When Saving a Chore
+
+```
+Error handling message: image_url must be a TaskMate image URL for dictionary
+value @ data['image_url']. Got '/api/taskmate/image/<name>.jpg?authSig=eyJhbGciOi…'
+(invalid_format)
+```
+
+**Fixed in v5.4.1 — upgrade.** Adding a picture to a chore worked, but every
+later edit of that chore was rejected with this error and the change was lost,
+so the chore looked permanently uneditable.
+
+TaskMate signs chore image URLs before sending them to the admin panel, because
+a browser does not attach the Home Assistant bearer token to a plain `<img>`
+request — an unsigned URL would return 401 and the picture would never appear.
+The chore editor filled its form from that state and sent the signed value back
+on save, while the save-side check only accepted the bare
+`/api/taskmate/image/<name>.jpg` form. Uploading a new image succeeded because
+the upload response is unsigned; only re-saving an existing one failed.
+
+From v5.4.1 the signature is stripped and the bare path validated when the chore
+is saved, so only the canonical URL is stored. Nothing needs re-uploading —
+existing chores and their images are unaffected, and a chore whose edits were
+failing will simply save after upgrading.
+
+---
+
 ## Reporting a Bug
  
 If you've confirmed it's a TaskMate bug, open an issue at:
