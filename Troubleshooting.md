@@ -275,6 +275,38 @@ failing will simply save after upgrading.
 
 ---
 
+## Rewards Card Disappears When a Child Claims a Reward
+
+The rewards card renders as an empty space — no header, no rewards, nothing —
+from the moment a child claims a reward until a parent approves or rejects it.
+Approving the claim brings the whole card back as if nothing had happened. An
+approvals card set to a single child goes blank at the same time, and the parent
+dashboard's pending total reads `NaN`.
+
+**Fixed in v5.4.2 — upgrade.** Nothing in your configuration causes this and
+nothing needs changing; in particular it is unrelated to renaming your points,
+which several people reasonably suspected because the two often coincide.
+
+Two sensors were publishing different data under one attribute name.
+`sensor.taskmate_rewards` uses `pending_reward_claims` for the *list* of pending
+claims, while `sensor.taskmate_pending_approvals` used the same name for a plain
+*count*. Cards read attributes through a resolver that merges the companion
+sensors over the primary one, and the approvals sensor merges last — so the
+number replaced the list. The cards then filtered a number, the render threw,
+and Home Assistant leaves a card whose render fails as blank space.
+
+It only showed up once something was actually pending: with no claims the count
+is `0`, which is falsy, so the cards' own fallback quietly substituted an empty
+list and everything worked. Present from **v5.2.0**, when the companion sensor
+id was corrected and the colliding attribute started being merged at all.
+
+From v5.4.2 the resolver refuses to merge the approvals sensor's three count
+attributes, and the cards coerce the value to a list before using it. The counts
+are unchanged on `sensor.taskmate_pending_approvals` itself and still work in
+templates and automations.
+
+---
+
 ## Reporting a Bug
  
 If you've confirmed it's a TaskMate bug, open an issue at:
