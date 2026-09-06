@@ -69,7 +69,8 @@ All cards default to `entity: sensor.taskmate_overview` — leave it as-is unles
 type: custom:taskmate-child-card
 entity: sensor.taskmate_overview
 child_id: a8c8376a            # required
-time_category: anytime        # morning | afternoon | evening | night | anytime | all
+time_category: anytime        # current | morning | afternoon | evening | night | anytime | all
+include_anytime_chores: true  # false hides Anytime chores from every time_category
 due_days_mode: hide           # hide | dim | show — for specific-day chores not due today
 recurrence_done_mode: dim     # dim | hide | show — for recurring chores already completed
 dependency_mode: hide         # hide | dim | show — chores waiting on another to be approved
@@ -104,6 +105,8 @@ header_color: "#9b59b6"
 - **Level badge + XP bar** — when the child has a level, a `Lvl N` pill and a thin XP progress bar appear under the child's name in the header, filling toward the next level. The progress is driven by the child's `level`, `level_progress`, and `level_target` values. Nothing to configure — it appears automatically once levels are active. See [Levels and XP](Levels-and-XP)
 - **Avatar picker** — tap the child's avatar to open a picker of available avatars. Locked avatars are greyed out and show their unlock requirement on hover; tapping an unlocked one calls `taskmate.choose_avatar` to switch. See [Avatars](Avatars)
 - **`elapsed_time_mode`** controls morning/afternoon/evening/night chores once their time window has passed: `dim` (default) greys them out, `hide` removes them, `show` leaves them active. Chores set to `Anytime` are never affected. Already-completed chores still show their green done style regardless
+- **`time_category: current` (v5.5.0+)** shows only the chores for whichever period is active at that moment, and re-titles the card to match ("Afternoon Chores"). Unlike a fixed period, **future chores are not shown at all** — no dimmed previews — which is what makes it suitable for a wall dashboard or kiosk where upcoming work would confuse a child. It follows your own [custom time periods](Settings#custom-time-of-day-periods-v400), not just the built-in four, so a `School run` period works the same way. Chores still inside their post-period claim grace stay tappable, and past periods are governed by `elapsed_time_mode` as usual
+- **`include_anytime_chores` (v5.5.0+)** — Anytime chores normally appear under *every* `time_category`. Set this to `false` to hide them, leaving only the chores belonging to the selected period. Defaults to `true`, so existing cards are unaffected. Pairs well with `time_category: current` for a strict "what's due right now" view
 - **Difficulty badge** — each chore shows a small badge for its difficulty tier (easy / medium / hard). See [Difficulty Tiers](Difficulty-Tiers)
 - **Mandatory badge** — chores marked mandatory show a **⚠ Mandatory** badge
 - **Take over a chore** — an optional swap section lets a child take over a chore assigned to someone else. Controlled by `show_swaps` (default on). See [Chore Swaps](Chore-Swaps)
@@ -115,6 +118,7 @@ header_color: "#9b59b6"
  
 | Value | Shows |
 |-------|-------|
+| `current` | **(v5.5.0+)** Chores in whichever period is active right now, plus anytime |
 | `morning` | Chores with time_category = morning or anytime |
 | `afternoon` | Chores with time_category = afternoon or anytime |
 | `evening` | Chores with time_category = evening or anytime |
