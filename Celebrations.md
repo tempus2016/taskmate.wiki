@@ -108,3 +108,4 @@ actions:
 - [Quests](Quests) and [Challenges](Challenges) — completions fire celebrations
 - [Notifications](Notifications) — routing for the `celebration` notification type
 - [Dashboard Cards](Dashboard-Cards) — the child card's on-screen confetti
+- [Completion Sounds](Completion-Sounds) — the per-chore sound played on a tick-off

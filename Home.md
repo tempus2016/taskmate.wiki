@@ -52,6 +52,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Allowance](Allowance) | Convert points into a real-money allowance with a payout ledger |
 | [Family Goals](Family-Goals) | A shared co-op target the whole family works toward together |
 | [Timed Unlock Rewards](Timed-Unlock-Rewards) | Spend points to unlock a device for a while, on a parent allowlist |
+| [Time-Locked Rewards](Time-Locked-Rewards) | Limit a reward to certain days or hours, without hiding it the rest of the week |
 | [External Lock-Screen Shops](External-Lock-Screen-Shops) | Let a kiosk or parental-control system present the shop, safely |
 
 ## Gamification
@@ -91,6 +92,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Read Aloud](Read-Aloud) | Speak a child's outstanding chores to a media player |
 | [Template Packs](Template-Packs) | Export and import shareable chore-template packs |
 | [Printable Weekly Chart](Printable-Weekly-Chart) | A fridge-ready A4 chore chart |
+| [Completion Sounds](Completion-Sounds) | Built-in effects, plus your own uploaded clips picked per chore |
 | [Guest Child Profiles](Guest-Child-Profiles) | Temporary profiles for visitors that expire on their own |
 | [Configuration Entities](Configuration-Entities) | Key settings exposed as HA number/select entities |
 | [Voice Assistants](Voice-Assistants) | Ask Assist about chores and points with conversation intents |
@@ -158,6 +160,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **5.4.2**  
+Current: **5.6.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT

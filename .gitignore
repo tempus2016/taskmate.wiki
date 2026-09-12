@@ -1,0 +1,4 @@
+# Local tooling scratch — never belongs in the public wiki.
+.claude/
+.tmp/
+.DS_Store
