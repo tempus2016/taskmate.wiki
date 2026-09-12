@@ -2,6 +2,8 @@ Some rewards only make sense at certain times. Film night belongs to Friday even
 
 Added in v5.6.0.
 
+![A time-locked reward on the Rewards tab, showing its window](images/panel-rewards-time-locked.png)
+
 ---
 
 ## How It Behaves
@@ -18,6 +20,8 @@ Two things are deliberately **not** blocked:
 ## Setting It Up
 
 Open a reward in the admin panel and find **Advanced — time lock**, then turn on **Limit when this can be claimed**.
+
+![The time lock section of the reward editor](images/reward-time-lock-editor.png)
 
 **Days** — tick the days the reward is claimable. Leave every day unticked for no day restriction.
 
