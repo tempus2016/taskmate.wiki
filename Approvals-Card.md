@@ -58,6 +58,13 @@ Tapping ✓ calls `taskmate.approve_chore`. Tapping ✗ calls `taskmate.reject_c
 
 Completions that require photo proof show an **evidence-photo thumbnail** on the row; tapping it opens the full image.
 
+### Review and award (v5.7.0+)
+Every chore row carries a second control beside Approve — **✍️** when the child left a description, **✎** otherwise. It opens a review sheet with the child's words, the evidence photo if there is one, and an **Award** box you can edit before approving.
+
+The award replaces the chore's *base* points, so streaks and level multipliers still apply on top exactly as they would for a normal approval. Tapping Approve on the row itself is unchanged — still one tap, still the chore's own points.
+
+This is how an [open-ended chore](Open-Ended-Chores) gets priced, but it works on any pending completion.
+
 ### Approve All (v4.4.3+)
 When two or more chore completions are pending, an **Approve All** button appears in the chore-approvals section so you can clear the whole queue in one tap instead of approving each row. It calls the `taskmate/approve_all_chores` WebSocket command, which approves every currently-pending completion and runs the full award/badge/quest/streak/celebration side-effects on each — identical to approving them one by one. The same button is also available on the TaskMate panel's pending-approvals view. Reward claims and mandatory-review items are unaffected; you still action those individually.
 

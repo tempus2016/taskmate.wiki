@@ -26,6 +26,8 @@ Mark a chore as completed by a child.
 | `child_id` | ✅ | — | ID of the child |
 | `as_parent` |  | `false` | Complete on behalf of the child and award points immediately, bypassing approval (v4.0.0, #402). See [Photo Proof](Photo-Proof) for how this interacts with photo-required chores. |
 | `photo_url` |  | — | Optional evidence photo URL/path attached to the completion. Required in spirit when the chore has [photo proof](Photo-Proof) enabled. |
+| `note` |  | — | The child's own description of what they did (v5.7.0, #832). **Required** when the chore is [open-ended](Open-Ended-Chores). Trimmed to 200 characters. |
+| `suggested_points` |  | `0` | What the child reckons the work was worth (v5.7.0, #832). A hint for the approving parent — it awards nothing on its own. Clamped to 0–999. |
 
 ```yaml
 service: taskmate.complete_chore
@@ -44,6 +46,16 @@ Approve a completed chore and award points.
 | Field | Required | Description |
 | --- | --- | --- |
 | `completion_id` | ✅ | ID of the pending chore completion |
+| `points` | ❌ | Award this many points instead of the chore's own value (v5.7.0, #832). Replaces the **base** points, so the multipliers below still apply on top. Omit to use the chore's value. |
+
+```yaml
+service: taskmate.approve_chore
+data:
+  completion_id: 4f21b8e0c7a94d13
+  points: 15
+```
+
+Also accepted by the `taskmate/approve_chore` WebSocket command, which is what the review-and-award sheet on the [Approvals Card](Approvals-Card) calls. `approve_all_chores` never overrides — a bulk approval always uses each chore's own points.
 
 ### `taskmate.approve_all_chores` (v4.4.3+)
 Approve every pending chore completion at once — or a specific set — and award points. Each approval runs the same award/badge/quest/streak/celebration side-effects as [`approve_chore`](#approve_chore). Admin-only.
@@ -644,6 +656,7 @@ Roulette must be enabled in Settings. Only chores the child can actually do righ
 Several services trigger additional actions beyond their primary purpose:
 
 ### `approve_chore`
+- Uses the `points` override as the base when one is given (v5.7.0) — every multiplier below still applies on top
 - Applies the **difficulty multiplier** to the base points (`easy` ×0.5, `medium` ×1.0, `hard` ×2.0 by default — see [Difficulty Tiers](Difficulty-Tiers))
 - Applies the **weekend multiplier** if the current day is Saturday or Sunday (see [Bonus Points](Bonus-Points))
 - Applies **time incentives** when the chore sets `due_time` — `+early_bonus` if completed at/before it, `−late_penalty` if after

@@ -15,7 +15,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Name** | — | Display name shown on the child card |
 | **Description** | `""` | Optional subtitle shown below the name when enabled on the card |
 | **Picture** | none | Optional icon (`icon`) or **uploaded photograph** (v5.1.0+) for the chore. Classic cards show it in place of the number inside the coloured badge; Playroom, Console, Clean Pro and Accessible show it in place of the guessed emoji. Required for [Pre-Reader Mode](Pre-Reader-Mode). Chores without one are unchanged. *(Saved and rendered correctly since v5.0.4.)* |
-| **Points** | `10` | Stars earned when the chore is completed and approved |
+| **Points** | `10` | Stars earned when the chore is completed and approved. A parent can override this per approval — see [Open-Ended Chores](Open-Ended-Chores). |
 | **Difficulty** | `medium` | `easy` / `medium` / `hard` — scales the awarded points by the tier multiplier. See [Difficulty Tiers](Difficulty-Tiers). |
 | **Time of Day** | `anytime` | Groups the chore into a time slot — controls which child card instance shows it |
 | **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window. `one_shot` — single-use task, valid for one day only. See [Chore Scheduling](Chore-Scheduling). |
@@ -147,6 +147,16 @@ See [Difficulty Tiers](Difficulty-Tiers) for the full breakdown.
 When **Require Photo Proof** is on, the chore's completions **always** go through parent approval (even if Requires Approval is off), and any photo attached at completion is shown to the parent as a thumbnail in approvals. A photo is attached via the `photo_url` field on `taskmate.complete_chore` — typically a camera snapshot from an automation.
 
 See [Photo Proof](Photo-Proof) for the full workflow.
+
+---
+
+## Open-Ended (v5.7.0+)
+
+When **Open-ended (child describes it)** is on, tapping the chore opens a sheet asking the child what they did and how many points they think it was worth, instead of completing straight away. Like photo proof, these completions **always** go to a parent — the child is the one naming the price — and you set the real award when you approve.
+
+Use it as a single standing placeholder ("Something extra") for the helpful things that were never on the list. Leave its points at 0 and raise its daily limit.
+
+See [Open-Ended Chores](Open-Ended-Chores) for the full workflow.
 
 ---
 

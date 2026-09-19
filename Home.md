@@ -26,6 +26,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Task Groups](Task-Groups) | Coordinate rotation chores with sticky or spread policies |
 | [Bonus Subtasks](Bonus-Subtasks) | Optional extra-credit tasks within a chore |
 | [Photo Proof](Photo-Proof) | Require a photo as evidence before approval |
+| [Open-Ended Chores](Open-Ended-Chores) | A placeholder the child describes themselves, priced by you at approval |
 | [Chore Swaps](Chore-Swaps) | Siblings swap a chore with parent approval |
 | [Chore Dependencies](Chore-Dependencies) | Lock a chore until its prerequisite chores are approved that day |
 | [To-Do Lists](To-Do-Lists) | Each child's due chores as a native HA To-do list entity |
@@ -160,6 +161,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **5.6.1**  
+Current: **5.7.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT
