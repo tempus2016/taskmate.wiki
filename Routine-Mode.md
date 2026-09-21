@@ -63,7 +63,7 @@ For this to work, set each chore's **time of day** in the chore editor. Chores l
 
 ## Design Styles
 
-The routine card supports all five [card design styles](Card-Design-Styles), set per card with `card_design` or from the global default. The **Accessible** style is worth considering here in particular: a guided one-task flow is often exactly what a child who needs high contrast and dyslexia-friendly type is using.
+The routine card supports all six [card design styles](Card-Design-Styles), set per card with `card_design` or from the global default. The **Accessible** style is worth considering here in particular: a guided one-task flow is often exactly what a child who needs high contrast and dyslexia-friendly type is using.
 
 ---
 

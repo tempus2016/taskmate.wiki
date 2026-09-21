@@ -53,7 +53,7 @@ child_id: <child_id>
 dependency_mode: dim
 ```
 
-Under every mode the tap is refused, on all five card designs and in picture mode — the backend would reject the completion anyway. Once the last prerequisite is approved, the chore unlocks for the child on the next refresh.
+Under every mode the tap is refused, on all six card designs and in picture mode — the backend would reject the completion anyway. Once the last prerequisite is approved, the chore unlocks for the child on the next refresh.
 
 ---
 

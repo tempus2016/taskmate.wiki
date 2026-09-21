@@ -142,7 +142,7 @@ header_color: "#9b59b6"
 | `dim` | The row stays, greyed out and not tappable, labelled with who claimed it |
 | `show` | The row stays at full opacity, still not tappable, labelled with who claimed it |
  
-A pool-wide dismissal from the admin panel has no specific winner, so every child sees *"Already claimed today"* instead of a name. Honoured by the standard chore row and all five [design styles](Card-Design-Styles) — but **not** by timed-task cards or pre-reader tiles, which stay live and tappable regardless (the same gap applies to `recurrence_done_mode`).
+A pool-wide dismissal from the admin panel has no specific winner, so every child sees *"Already claimed today"* instead of a name. Honoured by the standard chore row and all six [design styles](Card-Design-Styles) — but **not** by timed-task cards or pre-reader tiles, which stay live and tappable regardless (the same gap applies to `recurrence_done_mode`).
  
 ---
  

@@ -211,8 +211,17 @@ Before v5.1.1 the child card only ever showed badges already won, so a child wor
 
 - Auto-hidden when there is nothing left to earn, or when every remaining badge is still at 0%
 - Tap it to open the admin panel's badges section, same as the earned strip
-- Rendered on all five [design styles](Card-Design-Styles)
+- Rendered on all six [design styles](Card-Design-Styles)
 - Disable with `show_next_badge: false` on the child card
+
+#### "One more and it's yours!" (v5.8.0+)
+
+When that badge is **one unit short** of its target, a short line of encouragement appears under the bar (#893).
+
+Distance is measured in the criterion's own units rather than a percentage, because 90% of a ten-week badge is a week away while 90% of a hundred-point badge is ten points away. It is deliberately rare — a line that shows for half the climb has stopped meaning anything by the time it matters.
+
+- Badges you award by hand carry no criterion, so they never nudge
+- Disable with `show_badge_nudge: false` on the child card
 
 ### Admin Panel — Badges Section
 

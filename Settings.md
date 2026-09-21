@@ -121,7 +121,7 @@ v4.0.0 generalises the four fixed windows above into a fully **customisable peri
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
-| **Default card design** (`card_design`) | `classic` | `classic` / `playroom` / `console` / `cleanpro` / `accessible` | The style new cards use unless overridden per card. A selector offering Classic / Playroom / Console / Clean Pro / Accessible. Every card left on *Use global default* follows this value. See [Card Design Styles](Card-Design-Styles). |
+| **Default card design** (`card_design`) | `classic` | `classic` / `playroom` / `console` / `cleanpro` / `accessible` / `graphite` | The style new cards use unless overridden per card. A selector offering Classic / Playroom / Console / Clean Pro / Accessible / Graphite. Every card left on *Use global default* follows this value. See [Card Design Styles](Card-Design-Styles). |
 
 ### Allowance (v4.4.0)
 

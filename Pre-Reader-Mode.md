@@ -26,7 +26,7 @@ It is a mode of the standard child card, not a separate card, so everything else
 - Tiles are at least **128 px** with a large tap target.
 - **A done tile stays tappable**, so a mis-tap can be undone, exactly as on the standard card.
 - **Opt-in.** An existing dashboard never turns itself into pictures, and names stay off unless you ask for them with `pre_reader_labels`.
-- Works under **all five** [card design styles](Card-Design-Styles) — the tiles sit inside whichever design the card is using. Pairing it with **Accessible** is a sensible combination for a child who needs both.
+- Works under **all six** [card design styles](Card-Design-Styles) — the tiles sit inside whichever design the card is using. Pairing it with **Accessible** is a sensible combination for a child who needs both.
 
 ---
 

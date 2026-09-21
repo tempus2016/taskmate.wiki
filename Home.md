@@ -1,6 +1,6 @@
 Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration that turns household chores into a gamified reward system for children.
 
-![TaskMate cards in all five design styles](images/design-styles.png)
+![TaskMate cards in all six design styles](images/design-styles.png)
 
 ---
 
@@ -23,6 +23,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Mandatory Chores](Mandatory-Chores) | Must-do chores with parent-reviewed late penalties |
 | [Difficulty Tiers](Difficulty-Tiers) | Easy / medium / hard tiers with a points multiplier |
 | [Timed Tasks](Timed-Tasks) | Duration-based chores with start/pause/stop timers |
+| [Weekly Targets](Weekly-Targets) | "Three times this week, any day" quotas on a chore |
 | [Task Groups](Task-Groups) | Coordinate rotation chores with sticky or spread policies |
 | [Bonus Subtasks](Bonus-Subtasks) | Optional extra-credit tasks within a chore |
 | [Photo Proof](Photo-Proof) | Require a photo as evidence before approval |
@@ -161,6 +162,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **5.7.0**  
+Current: **5.8.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT

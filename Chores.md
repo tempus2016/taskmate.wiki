@@ -31,6 +31,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Early Bonus** | `0` | Extra points added when completed at/before the due time |
 | **Late Penalty** | `0` | Points subtracted when completed after the due time |
 | **Daily Limit** | `1` | How many times per day this chore can be completed |
+| **Weekly Target** | `0` | How many times a *week* this must be done, on any of its days. `0` = off — see [Weekly Targets](Weekly-Targets) |
 | **Completion Sound** | `coin` | Sound played when ticked off on the child card |
 | **Claim Allowance** | `0` min | Grace period (in minutes) after the time window ends during which the chore can still be completed |
 | **Assignment Mode** | `everyone` | How the chore is distributed among assigned children — see [Assignment Modes](#assignment-modes) below |
@@ -129,6 +130,16 @@ Controls how many times a chore can be completed in a single day. Useful for:
 - Preventing accidental double-completions
  
 The child card shows `(0/5)` style progress when `daily_limit > 1`.
+
+A [weekly target](Weekly-Targets) caps this in turn: today's allowance is never more than what is left in the week, so a chore with a daily limit of 5 and one tick left in its quota offers one more, not five.
+
+---
+
+## Weekly Target
+
+Sets a weekly quota instead of leaving the chore owed every day it is scheduled: *"three times this week, any day"*. The chore stops being offered once the count is reached and resets on Monday.
+
+It sits on top of the schedule rather than replacing it, so "3× a week but weekdays only" works — choose the days as usual and add a target. Full detail on [Weekly Targets](Weekly-Targets).
 
 ---
 

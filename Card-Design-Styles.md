@@ -1,12 +1,12 @@
 Every TaskMate card can be themed independently, with a global default that any card can inherit. Pick a single look for your whole dashboard, or give each card its own style — completion sounds, layout, and behaviour are unchanged; only the visual skin differs.
 
-![The five card design styles: Classic, Playroom, Console, Clean Pro and Accessible](images/design-styles.png)
+![The six card design styles: Classic, Playroom, Console, Clean Pro, Accessible and Graphite](images/design-styles.png)
 
 > **New in v4.2.0** (#539)
 
 ---
 
-## The Five Styles
+## The Six Styles
 
 | Style | Feel | Accent | Fonts |
 |-------|------|--------|-------|
@@ -15,8 +15,19 @@ Every TaskMate card can be themed independently, with a global default that any 
 | **Console** | Dark, neon-accented game-HUD with glow effects | Cyan | Space Grotesk / Inter / JetBrains Mono |
 | **Clean Pro** | Minimal, flat, professional SaaS with low-contrast shadows | Blue | Manrope / Inter |
 | **Accessible** | High contrast, colour-blind safe, dyslexia-friendly type | Okabe-Ito blue | Atkinson Hyperlegible |
+| **Graphite** | Clean and corporate — a quiet, system-looking dashboard | Neutral slate | Inter |
 
 **Classic** is the default and is left exactly as it was — existing dashboards look identical until you opt in to another style.
+
+---
+
+## Graphite
+
+> **New in v5.8.0** (#906)
+
+Graphite is for households that would rather the dashboard didn't shout: flat surfaces, a single hairline border instead of shadows, restrained type and a neutral palette. It reuses Clean Pro's layout and changes everything else, so the two share a shape but read very differently.
+
+Like every other style it keeps each card's `header_color`, so the family's colour coding survives the switch.
 
 ---
 
@@ -30,6 +41,7 @@ Each card's visual (GUI) editor has a **Card design** dropdown with options:
 - *Console*
 - *Clean Pro*
 - *Accessible*
+- *Graphite*
 
 Or set it in YAML with the `card_design` config key:
 
