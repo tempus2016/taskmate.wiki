@@ -10,6 +10,7 @@ TaskMate supports multiple languages for both the configuration UI and the Lovel
 |----------|------|----------|
 | English (GB) | `en-GB` | Full (default fallback) |
 | English (US) | `en` | Full |
+| Danish | `da` | Full |
 | French | `fr` | Full |
 | German | `de` | Full |
 | Norwegian Bokmål | `nb` | Full |
