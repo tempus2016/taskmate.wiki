@@ -59,3 +59,4 @@ The child nudge and reminder respect [Quiet Hours](Quiet-Hours): because they ar
 - [Mandatory Chores](Mandatory-Chores) — how a miss is detected and reviewed
 - [Notifications](Notifications) — the notification system and routing
 - [Quiet Hours](Quiet-Hours) — the per-child do-not-disturb window the nudge respects
+- [Presence-Aware Reminders](Presence-Aware-Reminders) — hold reminders while a child is out, and the parent alert until they're home

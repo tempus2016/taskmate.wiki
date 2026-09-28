@@ -135,4 +135,5 @@ Restock only makes sense for rewards with a limited **Quantity**. See [Managing 
 - [Wishlist](Wishlist) — children save towards things they want, and the family can chip in
 - [Timed Unlock Rewards](Timed-Unlock-Rewards) — spend points to unlock a device for a while
 - [Time-Locked Rewards](Time-Locked-Rewards) — limit when a reward can be claimed
+- [Reject Reasons](Reject-Reasons) — the "Not approved: …" note a child sees when a claim is rejected
 - [Services](Services) — underlying services the card calls

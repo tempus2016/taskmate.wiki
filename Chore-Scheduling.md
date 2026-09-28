@@ -268,3 +268,5 @@ The time windows for morning, afternoon, evening, and night are configurable via
 | `time_night_start` / `time_night_end` | `HH:MM` | Night window boundaries |
 
 Invalid values fall back to the defaults. Configure these in the [Admin Panel](Admin-Panel) under Settings.
+
+See also [Teamwork Chores](Teamwork-Chores) — chores that need two or more children to join before they count.

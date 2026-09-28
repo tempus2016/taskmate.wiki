@@ -106,5 +106,6 @@ If a link is ever shared too widely, click **Regenerate link** in the same Setti
 
 - [Dashboard Cards](Dashboard-Cards) — the `taskmate-calendar-card` and other cards
 - [Vacation Mode](Vacation-Mode) — how "Away" events are produced
+- [Two-Way Calendar](Two-Way-Calendar) — add, move and skip chores from Home Assistant's calendar
 - [Chores](Chores) — chore scheduling, time categories, and assignment
 - [Settings](Settings) — the Calendar projection setting and time-of-day boundaries

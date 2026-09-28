@@ -53,3 +53,5 @@ To revoke, untick the user in the same place and Save.
 ## How it works
 
 The role is a list of Home Assistant user IDs stored in TaskMate's settings. The backend enforces it on every day-to-day service call — a caller who is neither an admin nor a listed parent is rejected with `Unauthorized`, so hiding a control in the UI is never the only line of defence. The cards read the list from the `sensor.taskmate_overview` entity to decide which controls to show.
+
+See also [Child Undo Window](Child-Undo-Window) — an opt-in window in which children can undo their own chores.

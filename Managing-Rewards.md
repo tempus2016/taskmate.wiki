@@ -86,4 +86,5 @@ Enabling **Is Jackpot** automatically puts the reward in pool mode — there's n
 
 - [Dashboard Cards](Dashboard-Cards) — the Rewards card and others
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — the savings-jar feature
+- [Streak Freezes](Streak-Freezes) — a Streak freeze reward gives the child a token that saves their streak
 - [Services](Services) — programmatic reward operations

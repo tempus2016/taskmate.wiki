@@ -112,4 +112,5 @@ header_color: "#3498db"
 
 - [Services](Services) — `approve_chore`, `approve_all_chores`, `reject_chore`, `approve_reward`, `reject_reward`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`
 - [Mandatory Chores](Mandatory-Chores) — the "Mandatory — needs review" section explained
+- [Quality Ratings](Quality-Ratings) — rate approved chores 1–3 stars and scale the points
 - [Pool Mode (Savings Jars)](Pool-Mode-(Savings-Jars)) — context for pool-mode Redeem claims

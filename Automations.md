@@ -607,3 +607,5 @@ Useful templates for dashboard cards and automations.
 {% set child_completions = completions | selectattr('child_id', 'eq', 'a8c8376a') | list %}
 {{ child_completions | length }} chores done today
 ```
+
+See also [Watch Complications](Watch-Complications) — templates for Apple Watch and Wear OS built on the per-child watch sensor.

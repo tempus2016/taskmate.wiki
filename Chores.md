@@ -383,5 +383,6 @@ To find a chore's ID: Developer Tools → States → `sensor.taskmate_overview` 
 - [Chore Roulette](Chore-Roulette) — spin for a random outstanding chore with a multiplier
 - [Chore Auctions](Chore-Auctions) — let children bid the fewest points they'd do an unpopular chore for
 - [Bounty Board](Bounty-Board) — one-off jobs at a fixed price, first to claim
+- [NFC / QR Tag Completion](NFC-Tag-Completion) — complete a chore by scanning a tag with the companion app
 - [Insights](Insights) — the friction report, for chores that never get done
 - [Services](Services) — the full service reference

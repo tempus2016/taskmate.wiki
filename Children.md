@@ -131,6 +131,7 @@ Pending reward claims reserve points but do not deduct them until the parent app
 - [Levels and XP](Levels-and-XP) — how lifetime points drive levels
 - [Avatars](Avatars) — avatar catalogue and unlock requirements
 - [Quiet Hours](Quiet-Hours) — the per-child do-not-disturb window
+- [Birthday Mode](Birthday-Mode) — bonus points, a badge and an optional day off on a child's birthday
 - [Guest Child Profiles](Guest-Child-Profiles) — temporary profiles for visitors that expire on their own
 - [Kiosk Mode](Kiosk-Mode) — a shared wall tablet, with an optional PIN per child
 - [Settings](Settings) — XP-per-level and other per-family settings
