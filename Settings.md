@@ -223,6 +223,101 @@ Who gets buzzed when an approval is waiting. See [Multi-Parent Approval Routing]
 |---------|---------|-------|-------------|
 | **Parent routing** (`parent_routing`) | `all` | `all` / `home` / `round_robin` | `all` notifies every enabled parent; `home` only those whose presence entity says they're here; `round_robin` one parent per notification, rotating. Every fallback errs towards over-notifying. |
 
+### Streak Freezes (v6.0.0)
+
+In **Settings → History & streaks**. A token saves a child's streak on one missed day. See [Streak Freezes](Streak-Freezes).
+
+> **On by default.** Upgraded installs start using streak freezes straight away. To keep streaks working exactly as before, set **Max streak freezes** to `0`.
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Streak freezes (most a child can hold)** (`streak_freeze_max`) | `2` | 0–10 | The most tokens a child can hold. `0` turns streak freezes off |
+| **Earn a streak freeze every** (`streak_freeze_earn_every`) | `7` | 0–365 | Consecutive streak days per free token. `0` = never earned automatically (offer a **Streak freeze** reward instead, or grant tokens with [`adjust_streak_freezes`](Services#taskmateadjust_streak_freezes-v600)) |
+
+### Birthday Mode (v6.0.0)
+
+In **Settings → History & streaks**. Each child's birthday itself is set under **Children → Edit** (see [Per-child settings](#per-child-settings-v600) below). See [Birthday Mode](Birthday-Mode).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Birthday points multiplier** (`birthday_points_multiplier`) | `2.0` | 1.0–5.0 | Chore points on a child's birthday, on top of the weekend bonus. `1.0` = no birthday bonus |
+| **Birthday day off** (`birthday_chores_off`) | `off` | on / off | Hide non-mandatory chores on a child's birthday. The day never breaks their streak and never uses up a streak freeze |
+
+### Quality Ratings (v6.0.0)
+
+Rate each chore approval 1–3 stars and scale the points to match. An approval without a rating pays 100%. See [Quality Ratings](Quality-Ratings).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Quality ratings** (`quality_rating_enabled`) | `off` | on / off | Show the star picker on the approvals card, the panel approval queue and the phone approval notification |
+| **★ multiplier** (`quality_rating_multiplier_1`) | `0.75` | 0.0–5.0 | Points multiplier for a one-star rating |
+| **★★ multiplier** (`quality_rating_multiplier_2`) | `1.0` | 0.0–5.0 | Points multiplier for a two-star rating |
+| **★★★ multiplier** (`quality_rating_multiplier_3`) | `1.25` | 0.0–5.0 | Points multiplier for a three-star rating |
+
+### Child Undo Window (v6.0.0)
+
+In **Settings → Parents**. See [Child Undo Window](Child-Undo-Window).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Child undo window (seconds)** (`chore_undo_seconds`) | `0` (off) | 0–3600 | Lets a child take back their own chore: a submission waiting for approval until a parent reviews it, and an automatically approved chore for this many seconds after they tapped it. Once a parent has reviewed a chore, only a parent can undo it |
+
+### Recaps (v6.0.0)
+
+In **Settings → Recaps**. Off until a frequency is ticked. See [Recaps](Recaps).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Family default** (`recap_frequencies`) | none (off) | any mix of `weekly`, `monthly`, `every_3_months`, `every_6_months`, `every_9_months`, `yearly` | The recaps every child on *Family default* gets. None ticked turns recaps off. Every 9 months runs in blocks counted from 1 January 2026 |
+| **Per child** (`recap_child_frequencies`) | *Family default* | same list, per child | Override the family default for one child, e.g. weekly for a younger child and yearly for a teenager |
+| **Notify when ready → Child's device** (`recap_notify_children`) | `on` | on / off | Send the child a **Recap ready** notification |
+| **Notify when ready → Parents** (`recap_notify_parents`) | `on` | on / off | Send parents one grouped message |
+| **Send at** (`recap_send_time`) | `08:00` | `HH:MM` | Recaps are built at midnight; the notification waits until this time |
+| **Keep recaps for** (`recap_retention`) | `forever` | `1y` / `2y` / `forever` | Older recaps are deleted automatically |
+| **Compare with previous period** (`recap_compare`) | `on` | on / off | Adds the "compared with last time" slide |
+
+Nothing is sent while the **Recap ready** notification type is switched off on the Notifications tab. It is switched on for you the first time you turn recaps on.
+
+### Surprise Inspections (v6.0.0)
+
+In **Settings → Surprise inspections**. See [Surprise Inspections](Surprise-Inspections).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Inspections** (`inspections_enabled`) | `on` | on / off | Shows a 🔍 button on chores approved in the last 24 hours, in Today and Activity. Nothing happens until you press it |
+| **Bonus for a pass** (`inspection_bonus`) | `10` | 0–10000 | Default bonus; can be changed for each inspection |
+| **Time to check** (`inspection_window`) | `2h` | `1h` / `2h` / `4h` / `bed` | How long you have to pass or fail it. Unchecked inspections close with no bonus |
+| **Bedtime** (`inspection_bedtime`) | `20:00` | `HH:MM` | Used by "Until bedtime". Less than 30 minutes before it, the window is an hour |
+| **If it fails** (`inspection_fail_mode`) | `note` | `note` / `redo` / `ask` | Just note it, send the chore back to redo, or ask each time. No points are taken either way |
+| **Tell the child when it starts** (`inspection_tell_child`) | `on` | on / off | Shows "Inspection coming" on their card. Turn off for secret checks |
+| **Random daily pick** (`inspection_pick_enabled`) | `off` | on / off | TaskMate picks one approved chore for you to inspect; it shows up in **Needs you** |
+| **Pick time** (`inspection_pick_time`) | `17:00` | `HH:MM` | When the daily pick is rolled |
+| **Pick chance** (`inspection_pick_chance`) | `30` | 0–100 | Percent chance of a pick each day |
+| **Pick children** (`inspection_pick_children`) | all | child IDs | Only these children's chores can be picked. None ticked means every child. Never the same child two days running |
+
+### Presence-Aware Reminders (v6.0.0)
+
+On the **Notifications** tab, under the **Arrived home** type. Each child's presence entity is set under **Children → Edit**. See [Presence-Aware Reminders](Presence-Aware-Reminders).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Only after being away for** (`presence_arrival_min_away`) | `30` | 0–1440 minutes | The "You're home" message is only sent if the child was away at least this long |
+
+### Per-child settings (v6.0.0)
+
+Set under **Children → Edit** for each child, not globally.
+
+| Setting | Format | Description |
+|---------|--------|-------------|
+| **Birthday** (`birthday`) | `YYYY-MM-DD`, or `MM-DD` to leave the age off | Turns on [Birthday Mode](Birthday-Mode) for that day. 29 February is celebrated on 28 February in other years |
+| **Age group** (`age_group`) | `3_5` / `6_8` / `9_12` / `13_plus` | Used by the [Setup Wizard](Setup-Wizard) to suggest chores when no birthday is given |
+| **Presence (for reminders)** (`presence_entity`) | a `person.*` or `device_tracker.*` entity | While it isn't `home`, this child's reminders are held back. An `unavailable` tracker counts as home. See [Presence-Aware Reminders](Presence-Aware-Reminders) |
+| **Kiosk PIN** | 4 digits | Asked for on a shared [kiosk](Kiosk-Mode) tablet. Stored hashed, so it can't be read back; leave blank to keep the current PIN |
+
+### Setup Wizard (v6.0.0)
+
+**Settings → Run setup wizard** opens the [Setup Wizard](Setup-Wizard) again at any time (it is also in the command search, **Ctrl K**). It only ever adds children, chores and rewards; it never deletes anything.
+
 ## Where Settings Apply
 
 - **Currency name and icon** — shown on all cards, sensors, and notifications
@@ -246,6 +341,13 @@ Who gets buzzed when an approval is waiting. See [Multi-Parent Approval Routing]
 - **Reminder escalation** — timed off each mandatory miss
 - **Quiet hours** — checked per child before each notification is delivered
 - **Calendar subscription token** — used to authenticate the iCal feed URL
+- **Streak freezes** — earned as the streak grows; spent in the midnight streak check on a missed day
+- **Birthday mode** — applied on the child's birthday, from midnight
+- **Quality ratings** — applied when a rated chore is approved
+- **Child undo window** — checked when a child taps a done chore to undo it
+- **Recaps** — built just after midnight at the end of each period; announced at the send time
+- **Surprise inspections** — the random pick rolls daily at the pick time; a parent reminder goes out 30 minutes before an undecided inspection closes
+- **Presence** — checked before each reminder, and when the child's tracker changes to `home`
 
 ---
 
@@ -270,4 +372,5 @@ Who gets buzzed when an approval is waiting. See [Multi-Parent Approval Routing]
 - [Timed Unlock Rewards](Timed-Unlock-Rewards) — the unlock allowlist
 - [Read Aloud](Read-Aloud) — the spoken-summary templates
 - [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) — the `parent_routing` setting
+- [Streak Freezes](Streak-Freezes), [Birthday Mode](Birthday-Mode), [Quality Ratings](Quality-Ratings), [Child Undo Window](Child-Undo-Window), [Recaps](Recaps), [Surprise Inspections](Surprise-Inspections), [Presence-Aware Reminders](Presence-Aware-Reminders), [Kiosk Mode](Kiosk-Mode), [Setup Wizard](Setup-Wizard) — v6.0.0 settings
 - [Getting Started](Getting-Started) — initial currency setup

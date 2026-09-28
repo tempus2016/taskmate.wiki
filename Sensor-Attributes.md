@@ -36,7 +36,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `family_goal` | object | (v4.4.0) Shared co-op [family goal](Family-Goals) state (`enabled`, `name`, `target`, `progress`, `reward`, `achieved`) |
 | `season_month` | string | (v4.4.0) Current leaderboard season month, `YYYY-MM`. See [Leaderboard Seasons](Leaderboard-Seasons) |
 | `season_champions` | list | (v4.4.0) Past monthly leaderboard champions (newest first, up to 12) |
-| Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus` |
+| Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus`, and (v6.0.0) `streak_freeze_max`, `streak_freeze_earn_every` |
 
 > **Note:** Heavy lists (`chores`, `rewards`, `todays_completions`, `recent_completions`, `recent_transactions`, `pending_reward_claims`, `pool_allocations`) have been moved to companion sensors (`sensor.taskmate_chores`, `sensor.taskmate_rewards`, `sensor.taskmate_activity`). Cards merge them transparently via the `__taskmate_attrs` helper. See [Sensor Reference](Sensor-Reference) for full details.
 
@@ -70,6 +70,10 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `quests` | list | (v4.0+) Per-child [quest](Quests) progress (`quest_id`, `name`, `icon`, `total_steps`, `step`, `done`, `times_completed`, `bonus_points`, `next_chore_id`) |
 | `challenges` | list | (v4.0+) Per-child [challenge](Challenges) progress (`challenge_id`, `name`, `icon`, `scope`, `metric`, `target`, `progress`, `value`, `bonus_points`, `complete`, `awarded`) |
 | `avatar_options` | list | (v4.0+) [Avatar](Avatars) catalogue for this child (`id`, `label`, `icon`, `unlocked`, `requirement`) |
+| `birthday` | object | (v6.0.0) Only on the child's [birthday](Birthday-Mode): `multiplier`, `age` (when the year is known), `chores_off` |
+| `streak_freezes` | int | (v6.0.0) [Streak freeze](Streak-Freezes) tokens held. Only present while streak freezes are on |
+| `rejections` | list | (v6.0.0) Items sent back with a [reason](Reject-Reasons) in the last 24 hours (`kind`, `id`, `reason`, `at`). Only present when there is one |
+| `inspections` | list | (v6.0.0) Today's [inspection](Surprise-Inspections) banners (`id`, `chore_id`, `name`, `status`, plus `bonus` / `until` / `points` / `note` where relevant). Only present when there is one |
 
 > Full field-by-field tables for `quests`, `challenges`, and `avatar_options` are in the [Sensor Reference](Sensor-Reference#children-array).
 
@@ -94,6 +98,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `is_expired` | bool | `true` when past the expiry date |
 | `is_available` | bool | `true` when not sold out and not expired |
 | `days_until_expiry` | int \| null | Days remaining until expiry (`null` if no expiry set) |
+| `streak_freeze` | bool | (v6.0.0) `true` on a **Streak freeze** reward. Only present when set |
 
 ### `chores[]` entries
 
@@ -129,6 +134,10 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `require_availability` | bool | Skip unavailable children in rotation |
 | `manual_start_child_id` | string | Forced rotation start child ID (if set) |
 | `publish_calendar_entities` | list[string] | HA calendar entity IDs for publishing |
+| `team` | object | (v6.0.0) [Teamwork chores](Teamwork-Chores) only: `size`, `joined` (child IDs), `split` |
+| `occ_today` | bool | (v6.0.0) Overrides whether the chore is due today — after a [calendar](Two-Way-Calendar) move or skip, or for a one-off dated another day |
+| `moved_occurrences` | `{iso: iso}` | (v6.0.0) Calendar moves, original date → new date (empty = skipped) |
+| `auction_wins` / `auction_prices` / `auction` | dict / dict / object | (v6.0.0) [Auction](Chore-Auctions) results this week: winner and price per day, and today's `{child_id, points}` |
 
 ### `pending_reward_claims[]` entries
 
@@ -148,7 +157,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 
 **State**: total pending (chores + claims).
 
-Attributes include `pending_chore_completions`, `pending_reward_claims`, `pending_mandatory_misses` (count), `chore_completions` (enriched list), `reward_claims` (enriched list), and `mandatory_misses` (enriched list of [mandatory-miss](Mandatory-Chores) review items — each has `id`, `chore_id`, `child_id`, `chore_name`, `child_name`, `due_date`, `period_id`, `penalty_points`, `postpone_count`, `created_at`). See [Sensor Reference](Sensor-Reference#sensortaskmate_pending_approvals) and [Mandatory Chores](Mandatory-Chores).
+Attributes include `pending_chore_completions`, `pending_reward_claims`, `pending_mandatory_misses` (count), `chore_completions` (enriched list; a finished [bounty](Bounty-Board) carries `bounty_id`), `reward_claims` (enriched list; a [wish](Wishlist) being redeemed appears here like a reward), `quality_rating` (v6.0.0, present only while [quality ratings](Quality-Ratings) are on — `multipliers` for ★, ★★, ★★★), and `mandatory_misses` (enriched list of [mandatory-miss](Mandatory-Chores) review items — each has `id`, `chore_id`, `child_id`, `chore_name`, `child_name`, `due_date`, `period_id`, `penalty_points`, `postpone_count`, `created_at`). See [Sensor Reference](Sensor-Reference#sensortaskmate_pending_approvals) and [Mandatory Chores](Mandatory-Chores).
 
 ## Per-child sensors
 
@@ -156,6 +165,11 @@ Each child gets two sensors created at onboarding:
 
 - **`sensor.taskmate_<child_name>_points`** — state is current gross balance; attributes include `child_id`, `child_name`, `avatar`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`
 - **`sensor.taskmate_<child_name>_stats`** — state is total chores completed; attributes include `child_id`, `child_name`, `avatar`, `points`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`, `assigned_chores` (list of today's assigned chores), `chore_order`
+
+(v6.0.0) Two more per child:
+
+- **`sensor.taskmate_<child_name>_wishlist`** — state is the number of wishes on the go; attributes `wishlist_child_id`, `wish_max_open` and `wishes` (each `id`, `name`, `target`, `status`, and when set `saved`, `pledged`, `pledges`, `link`, `image_url`, `decline_reason`). See [Wishlist](Wishlist)
+- **`sensor.taskmate_<child_name>_watch`** — state is a short phrase such as `3 left`, `All done` or `No chores`, in Home Assistant's language; attributes `child_id`, `status` (`to_do` / `all_done` / `no_chores`), `left`, `done`, `total`, `progress` (0–1), `points`, `streak`, `next_chore`. See [Watch Complications](Watch-Complications)
 
 ## Companion sensors
 
@@ -168,6 +182,8 @@ The overview sensor's heavy data has been split across companion sensors to stay
 | `sensor.taskmate_rewards` | Reward count | `rewards`, `pending_reward_claims`, `pool_allocations` |
 | `sensor.taskmate_activity` | All-time completion count | `recent_completions` (max 35), `recent_transactions` (max 20), `career_score_history`, `photo_gallery` (v4.4.0, max 40) |
 | `sensor.taskmate_incentives` | Penalty + bonus count | `penalties`, `bonuses`, `task_groups` |
+| `sensor.taskmate_bounties` | Open bounty count | (v6.0.0) `bounties` — the [bounty board](Bounty-Board): live bounties plus the last 24 hours' completed ones |
+| `sensor.taskmate_auctions` | Open auction count | (v6.0.0) `auctions` — open and recently closed [auctions](Chore-Auctions): bid counts and results only, never bid amounts |
 
 See [Sensor Reference](Sensor-Reference) for full attribute details.
 
@@ -195,7 +211,7 @@ always available on the state.
 
 ## Calendar entities
 
-(v4.2.0) One read-only calendar entity per child — **`calendar.taskmate_<child>`** (friendly name `TaskMate <child>`). It projects the child's upcoming chore occurrences and shows [away periods](Vacation-Mode) as all-day "Away" events; the state is the next upcoming event. See [Calendar](Calendar) and [Sensor Reference](Sensor-Reference#calendar-entities-v420).
+(v4.2.0) One calendar entity per child — **`calendar.taskmate_<child>`** (friendly name `TaskMate <child>`). It projects the child's upcoming chore occurrences and shows [away periods](Vacation-Mode) as all-day "Away" events; the state is the next upcoming event. Since v6.0.0 parents and admins can add, move and skip chores in it — see [Two-Way Calendar](Two-Way-Calendar). See [Calendar](Calendar) and [Sensor Reference](Sensor-Reference#calendar-entities-v420).
 
 ## To-do and configuration entities
 
@@ -214,3 +230,4 @@ See [Sensor Reference](Sensor-Reference#configuration-entities-v440) and [Config
 - [Levels and XP](Levels-and-XP), [Quests](Quests), [Challenges](Challenges), [Avatars](Avatars), [Vacation Mode](Vacation-Mode) — v4.0.0 features that surface in these attributes
 - [Mandatory Chores](Mandatory-Chores), [Card Design Styles](Card-Design-Styles), [Calendar](Calendar) — v4.1.0–v4.2.0 features that surface in these attributes
 - [Family Goals](Family-Goals), [Leaderboard Seasons](Leaderboard-Seasons), [Allowance](Allowance), [Photo Proof](Photo-Proof), [Configuration Entities](Configuration-Entities) — v4.4.0 features that surface in these attributes
+- [Birthday Mode](Birthday-Mode), [Streak Freezes](Streak-Freezes), [Reject Reasons](Reject-Reasons), [Surprise Inspections](Surprise-Inspections), [Teamwork Chores](Teamwork-Chores), [Chore Auctions](Chore-Auctions), [Bounty Board](Bounty-Board), [Wishlist](Wishlist), [Watch Complications](Watch-Complications) — v6.0.0 features that surface in these attributes

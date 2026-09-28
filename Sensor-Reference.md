@@ -36,6 +36,8 @@ The main overview sensor. Carries scalar stats and the compact per-child summary
 | `streak_milestones` | string | Current milestone configuration string |
 | `perfect_week_enabled` | bool | Whether perfect week bonus is on |
 | `perfect_week_bonus` | int | Perfect week bonus points value |
+| `streak_freeze_max` | int | (v6.0.0) Most [streak freeze](Streak-Freezes) tokens a child can hold; `0` = streak freezes off |
+| `streak_freeze_earn_every` | int | (v6.0.0) Streak days per free token; `0` = never earned automatically |
 | `time_boundaries` | dict | Legacy fixed time-window map: `morning_start`/`morning_end`/`afternoon_start`/… in `HH:MM` (kept for cards that read the four fixed periods) |
 | `time_periods` | list | Custom [time-of-day periods](Settings#custom-time-of-day-periods-v400) — each entry has `id`, `label`, `start`, `end`, `icon`. Drives chore time-category windows |
 | `vacation_active` | bool | `true` if a [vacation period](Vacation-Mode) covers today |
@@ -83,6 +85,10 @@ Each entry in the `children` array:
 | `is_guest` | bool | (v5.0.0) Present only for [guest profiles](Guest-Child-Profiles) |
 | `guest_expires_on` | string | (v5.0.0) ISO date the guest profile is archived; present only for guests |
 | `roulette` | object | (v5.0.0) Today's [roulette](Chore-Roulette) pick and `spins_left`; present only while roulette is enabled |
+| `birthday` | object | (v6.0.0) Present only on the child's [birthday](Birthday-Mode): `multiplier` (float), `age` (int, when the birth year is known) and `chores_off: true` when the birthday day off is on |
+| `streak_freezes` | int | (v6.0.0) [Streak freeze](Streak-Freezes) tokens the child holds. Present only while streak freezes are switched on, so `0` means "none left" rather than "not in use" |
+| `rejections` | list | (v6.0.0) Recently sent-back chores and reward claims with a [reason](Reject-Reasons), newest first — each has `kind` (`chore` / `reward`), `id` (the chore or reward ID), `reason` and `at` (ISO datetime). Kept for 24 hours, or until the child tries again. Present only when there is one |
+| `inspections` | list | (v6.0.0) Today's [inspection](Surprise-Inspections) banners for the child card (up to 4) — each has `id`, `chore_id`, `name`, `status` (`open` / `passed` / `failed` / `redo`), plus `bonus` and `until` while open, `bonus` when passed, `points` for a redo, and an optional `note`. A secret inspection is not listed until it is decided. Present only when there is one |
 
 **`quests` entry fields:**
 
@@ -163,6 +169,12 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 | `timed_rate_minutes` | int | Rate window in minutes (timed chores only) |
 | `timed_max_daily_minutes` | int | Daily cap in minutes; 0 = unlimited (timed chores only) |
 | `bonus_subtasks` | list | Embedded bonus subtasks — each has `id`, `name`, `points` (description is omitted from the sensor payload) |
+| `team` | object | (v6.0.0) Only on a [teamwork chore](Teamwork-Chores): `size` (children needed), `joined` (child IDs who have joined today; omitted when none) and `split: true` when the points are divided. On a teamwork chore `effective_points` is each member's share |
+| `occ_today` | bool | (v6.0.0) Present only when today's occurrence has been moved or removed from the [calendar](Two-Way-Calendar), or on a one-off chore dated for another day. `false` means the chore is not due today even if its schedule says so; `true` means an occurrence was moved onto today |
+| `moved_occurrences` | dict | (v6.0.0) Occurrences moved in the calendar, `{original ISO date: new ISO date}` (an empty target means the day was skipped). Only moves from the last 7 days onward |
+| `auction_wins` | dict | (v6.0.0) Days this week won at [auction](Chore-Auctions), `{ISO date: child_id}` |
+| `auction_prices` | dict | (v6.0.0) What each won day pays, `{ISO date: points}` |
+| `auction` | object | (v6.0.0) Today's auction result, `{child_id, points}`. Only the winner does the chore today, and `effective_points` is the winning price |
 
 > **Compact payloads:** The chores sensor deliberately omits rarely-used fields to stay under the 16KB recorder limit. `publish_calendar_entities`, `last_completed_at`, `first_occurrence_mode`, `assignment_rotation_anchor`, and the per-child availability matrix are **not** in this list. Per-child availability lives on [`sensor.taskmate_chore_availability`](#sensortaskmate_chore_availability). The chore editor fields `expires_on`, `due_time` / `early_bonus` / `late_penalty`, and `require_availability` are stored on the chore but are not emitted on this sensor; manage them in the [Admin Panel](Admin-Panel).
 
@@ -190,6 +202,7 @@ Each entry in the `rewards` array:
 | `is_expired` | bool | `true` when past the expiry date |
 | `is_available` | bool | `true` when not sold out and not expired |
 | `days_until_expiry` | int\|null | Days remaining until expiry (null if no expiry set) |
+| `streak_freeze` | bool | (v6.0.0) `true` on a **Streak freeze** reward, which gives the child one [streak freeze](Streak-Freezes) token when approved. Only present when set |
 
 > **Note:** Auto-restock fields (`restock_enabled`, `restock_amount`, `restock_period`, `restock_last`) are stored on the reward but are **not** emitted on the sensor — they drive the periodic stock reset only. The reward-level [spending cap](Points-Economy) is a global setting, not a per-reward field. See [Points Economy](Points-Economy) and [Rewards](Rewards).
  
@@ -207,12 +220,16 @@ Completions from today (both approved and pending):
 | `points` | int | Points value |
 | `approved` | bool | Whether approved |
 | `completed_at` | string | ISO datetime |
+| `child_undo_pending` | bool | (v6.0.0) `true` when the child may still withdraw this pending submission. Only present while the [child undo window](Child-Undo-Window) is on |
+| `child_undo_until` | string | (v6.0.0) ISO datetime until which the child may undo this automatically approved chore. Only present while it can still be undone |
+
+A chore that a [surprise inspection](Surprise-Inspections) sent back to redo is left out, because it is owed again today.
  
 ### `recent_completions` Array
 
 Up to 35 most recent completions across all time (capped to stay under the 16KB recorder limit).
  
-Same fields as `todays_completions`.
+Same fields as `todays_completions`, plus `rating` (v6.0.0, 1–3) when the parent gave a [quality rating](Quality-Ratings) at approval. A finished [bounty](Bounty-Board) appears here with the bounty's title as `chore_name`.
  
 ### `pending_completions` Array
  
@@ -255,6 +272,8 @@ Up to 20 most recent points transactions and reward claim events:
 | `reason` | string | Reason description |
 | `created_at` | string | ISO datetime |
 
+(v6.0.0) The feed also carries up to 8 recent rejections that had a [reason](Reject-Reasons) — `type` is `chore_rejected` or `reward_rejected`, with `chore_id`/`chore_name` or `reward_id`/`reward_name` and `reason` — and up to 8 [inspection](Surprise-Inspections) entries: `type` is `inspection_started`, `inspection_passed` (only when it paid no bonus; a bonus shows as its own points entry), `inspection_failed` or `inspection_redo`, with `chore_id`, `chore_name` and an optional `note`.
+
 ### `active_timed_sessions` Array
 
 Active or paused timed task sessions:
@@ -289,6 +308,7 @@ Numeric count of total pending items.
 | `chore_completions` | list | Full details of pending chore completions |
 | `reward_claims` | list | Full details of pending reward claims |
 | `mandatory_misses` | list | Unresolved mandatory-miss review items (see below). See [Mandatory Chores](Mandatory-Chores) |
+| `quality_rating` | object | (v6.0.0) Present only while [quality ratings](Quality-Ratings) are on: `multipliers`, a list of the three star multipliers (★, ★★, ★★★). Approval cards use it to draw the star picker |
  
 **`chore_completions` entries:**
  
@@ -303,6 +323,7 @@ Numeric count of total pending items.
 | `points` | Points value |
 | `time_category` | Time of day |
 | `completed_at` | ISO datetime |
+| `bounty_id` | (v6.0.0) Present when the completion is a finished [bounty](Bounty-Board) |
  
 **`reward_claims` entries:**
  
@@ -435,6 +456,60 @@ Penalties and bonuses catalogue.
 
 ---
 
+## sensor.taskmate_bounties
+
+(v6.0.0) The [bounty board](Bounty-Board).
+
+| Property | Value |
+|----------|-------|
+| State | Number of open (unclaimed) bounties |
+| Icon | `mdi:flag-checkered` |
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `bounties` | list | Live bounties plus those completed in the last 24 hours. Expired bounties and older history stay in the admin panel |
+
+**`bounties` entries** (optional fields appear only when set):
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | string | Bounty ID (use with the [bounty services](Services#bounty-services-v600)) |
+| `title` | string | What the job is |
+| `points` | int | Points paid on approval |
+| `icon` | string | MDI icon |
+| `status` | string | `open` / `claimed` / `pending` (done, waiting for approval) / `completed` |
+| `claim_hours` | int | How long a claim lasts |
+| `description` | string | Extra detail |
+| `eligible` | list | Child IDs who may claim it (absent = every child) |
+| `expires_at` | string | ISO datetime the bounty leaves the board if unclaimed |
+| `require_photo` | bool | A photo is needed to finish it |
+| `claimed_by` | string | Child ID holding the claim |
+| `claimed_at` / `claim_until` | string | ISO datetimes the claim started and runs out |
+| `completion_id` | string | The finished job's completion ID, for `approve_chore` / `reject_chore` |
+| `undo` | bool | The child may still take back their submission (see [Child Undo Window](Child-Undo-Window)) |
+| `points_awarded` / `completed_at` | int / string | On a completed bounty: what was paid, and when |
+
+---
+
+## sensor.taskmate_auctions
+
+(v6.0.0) [Chore auctions](Chore-Auctions). Bids are secret, so this sensor never shows who bid or how much — only how many bids are in, and the result once an auction closes.
+
+| Property | Value |
+|----------|-------|
+| State | Number of open auctions |
+| Icon | `mdi:gavel` |
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `auctions` | list | Open auctions plus those closed in the last 24 hours — each has `id`, `chore_id`, `occurrence` (ISO date of the chore being auctioned), `closes_at`, `status` (`open` / `closed`), `bids` (count), `eligible` (child IDs), and once closed `winner_id` (empty when nobody bid) and `price` |
+
+---
+
 ## Per-Child Sensors
 
 Each child gets two sensors:
@@ -468,6 +543,40 @@ Each child gets two sensors:
 | `total_penalties_received` | int | Lifetime penalties applied |
 | `assigned_chores` | list | Chores assigned to this child today (each has `id`, `name`, `points`, `time_category`) |
 | `chore_order` | list | Custom chore display order |
+
+---
+
+## Per-Child Wishlist Sensors
+
+(v6.0.0) **`sensor.taskmate_{child_slug}_wishlist`** — one per child, for the [Wishlist](Wishlist) card. State: wishes on the go (waiting for approval, saving, or waiting to be handed over). Icon `mdi:heart-outline`.
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `wishlist_child_id` | string | The child this sensor belongs to (the card finds its sensor by this) |
+| `wish_max_open` | int | Most wishes a child can have on the go (5) |
+| `wishes` | list | The child's wishes, except redeemed ones |
+
+**`wishes` entries** (optional fields appear only when set): `id`, `name`, `target`, `status` (`pending` / `active` / `redeem_requested` / `declined`), `saved` (the child's own points in it), `pledged` (total pledged), `pledges` (one `{name, points}` chip per person, largest first), `link`, `image_url`, `decline_reason`.
+
+---
+
+## Per-Child Watch Sensors
+
+(v6.0.0) **`sensor.taskmate_{child_slug}_watch`** — a child's day in a few characters, sized for Apple Watch and Wear OS complications. See [Watch Complications](Watch-Complications). Icon `mdi:watch`.
+
+**State:** a short phrase in Home Assistant's language — `3 left`, `All done` or `No chores`.
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `child_id` | string | Child ID |
+| `status` | string | `to_do` / `all_done` / `no_chores` — language-independent, for templates |
+| `left` | int | Chores still owed today (including ones that need a photo or a timer) |
+| `done` | int | Chores done today, approved or waiting for approval |
+| `total` | int | Chores due today |
+| `progress` | float | `done / total`, 0–1 (1.0 when nothing was due) — for gauge and ring complications |
+| `points` | int | Current points balance |
+| `streak` | int | Current streak |
+| `next_chore` | string | The chore [`complete_next_chore`](Services#taskmatecomplete_next_chore-v600) would complete (up to 40 characters). Absent when nothing is left, or only chores that need a photo, note, timer or team remain |
 
 ---
 
@@ -509,7 +618,7 @@ Simple on/off sensor for use in automations and notifications.
  
 ## Button Entities
  
-One button entity per child/chore combination and per child/reward combination:
+One button entity per child/chore combination and per child/reward combination. Since v6.0.0, deleting a chore, reward or child removes its buttons, and buttons left behind by earlier deletions are cleaned up on start-up:
  
 | Entity | Action |
 |--------|--------|
@@ -522,13 +631,13 @@ The reward claim button is only `available` (not greyed out) when the child has 
 
 ## Calendar Entities (v4.2.0)
 
-One read-only calendar entity per child, created by the calendar platform and added automatically as children are created:
+One calendar entity per child, created by the calendar platform and added automatically as children are created:
 
 | Entity | Description |
 |--------|-------------|
 | `calendar.taskmate_<child>` | Friendly name `TaskMate <child>` (icon `mdi:calendar-account`). Projects the child's upcoming chore occurrences from the recurrence/assignment engine — timed events inside the chore's time-of-day window, or all-day events for `anytime` chores. [Away](Vacation-Mode) periods appear as coalesced multi-day "Away" all-day events (chores are hidden on away days). The entity state is the current or next upcoming event. |
 
-Read-only — completing a chore from the calendar is not supported. See [Calendar](Calendar).
+(v6.0.0) Parents and admins can also **edit** these calendars in Home Assistant's calendar: creating an event makes a one-off chore on that day, moving one occurrence shifts just that day, and deleting one occurrence skips it. Moving a whole series, or moving into the past, is refused. Completing a chore from the calendar is not supported. See [Two-Way Calendar](Two-Way-Calendar) and [Calendar](Calendar).
 
 ---
 
@@ -570,6 +679,9 @@ Some v4.0.0 data is served to the [Admin Panel](Admin-Panel) over the websocket 
 | Avatar **catalogue** | websocket state `avatar_catalog` | Per-child unlock state is mirrored into `children[].avatar_options`. See [Avatars](Avatars) |
 | **Swap requests** | websocket state `swap_requests` | Pending [chore swap](Chore-Swaps) requests awaiting parent action |
 | **Audit log** | websocket commands `taskmate/audit/list` + `/clear`; initial state `audit_log` (newest 100) | See [Admin Audit Log](Admin-Audit-Log) |
+| **Auction bids** | websocket `taskmate/auctions/list` | (v6.0.0) A child only ever gets their own bid back. See [Chore Auctions](Chore-Auctions) |
+| **Recaps** | websocket `taskmate/recaps/list` + `/get` | (v6.0.0) Stored [recaps](Recaps) per child, read by the recap card |
+| **Kiosk PINs** | websocket `taskmate/kiosk/status` | (v6.0.0) Only whether a child has a PIN; PINs are stored hashed. See [Kiosk Mode](Kiosk-Mode) |
 
 ---
  

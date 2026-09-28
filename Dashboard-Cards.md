@@ -1,4 +1,4 @@
-TaskMate includes 21 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 26 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -44,6 +44,11 @@ Everything else is optional and can be added later as you explore:
 | Reorder Card | Customising chore display order per child |
 | Family Goal Card | Tracking progress toward a shared co-op family goal |
 | Photo Gallery Card | Browsing submitted chore-proof photos |
+| Kiosk Card | A shared wall tablet where each child taps their face to see their own chores |
+| Bounty Card | Letting a child claim and finish one-off jobs from the bounty board |
+| Wishlist Card | Letting a child save towards things they want |
+| Recap Card | A "Wrapped"-style story of a child's week, month or year |
+| Auction Card | Letting a child bid on auctioned chores |
 
 ---
 
@@ -112,6 +117,13 @@ header_color: "#9b59b6"
 - **Take over a chore** — an optional swap section lets a child take over a chore assigned to someone else. Controlled by `show_swaps` (default on). See [Chore Swaps](Chore-Swaps)
 - **Chore roulette** — an optional spin button that picks a random outstanding chore for a multiplier. Needs both `show_roulette: true` here **and** the global roulette setting. See [Chore Roulette](Chore-Roulette)
 - **Pre-reader mode** — `pre_reader: true` replaces names and numbers with a big picture and a row of stars, for children who can't read yet. `pre_reader_labels: true` puts the names back underneath. See [Pre-Reader Mode](Pre-Reader-Mode)
+- **Teamwork chores (v6.0.0)** — a [teamwork chore](Teamwork-Chores) shows "2 / 3 joined" with the joined children's avatars and a **Join** / **Leave** button instead of a plain tick
+- **Birthday banner (v6.0.0)** — on the child's [birthday](Birthday-Mode) the card shows a birthday banner with confetti
+- **Streak freezes (v6.0.0)** — the child's ❄️ token count shows on the card while [streak freezes](Streak-Freezes) are on
+- **Sent back (v6.0.0)** — a chore or reward claim rejected with a [reason](Reject-Reasons) shows "Sent back: …" for 24 hours, or until the child tries again
+- **Inspections (v6.0.0)** — an "Inspection coming" banner (unless it's a secret check), then the result, for [surprise inspections](Surprise-Inspections). A pass plays a celebration
+- **Child undo (v6.0.0)** — with the [child undo window](Child-Undo-Window) on, a child can take back a chore they just did, without a parent
+- **Auction wins (v6.0.0)** — a chore won at [auction](Chore-Auctions) shows only on the winner's card that day, at the winning price
 - **`first_come_claimed_mode` (v5.4.0+)** controls what the rest of the pool sees once a [first-come](Chore-Scheduling#first-come-first-served) chore has been claimed: `hide` (default — the row disappears for everyone, matching pre-5.4.0 behaviour), `dim` (greyed out) or `show` (full opacity). Under `dim` and `show` the winner keeps their normal completed row with undo, and every other child gets a locked row reading *"Already done by {name}"*. Not tappable in either case
  
 **`time_category` values:**
@@ -222,6 +234,9 @@ header_color: "#27ae60"
 - ✗ button on the left to reject, ✓ button on the right to approve
 - Pulsing red badge in header shows count when items are pending
 - Evidence-photo thumbnails render inline for completions that include a proof photo — see [Photo Proof](Photo-Proof)
+- **Star ratings (v6.0.0)** — with [quality ratings](Quality-Ratings) on, approving shows a ★ / ★★ / ★★★ picker that scales the points
+- **Reject with a reason (v6.0.0)** — rejecting a chore or reward claim offers a reason box with quick chips ("Not finished", "Needs redoing", "Not today"). See [Reject Reasons](Reject-Reasons)
+- **Bounties and wishes (v6.0.0)** — finished [bounties](Bounty-Board) and [wish](Wishlist) redemptions appear alongside chores and reward claims
  
 ---
  
@@ -395,6 +410,7 @@ header_color: "#e74c3c"
 - Current and best streak numbers
 - Dot history grid (green = completed, grey = missed)
 - Achievement badges for milestones (First!, 3 days, 7 days, 14 days, 30 days, etc.)
+- **(v6.0.0)** The ❄️ [streak freeze](Streak-Freezes) tokens each child holds, while streak freezes are on
  
 ---
  
@@ -669,6 +685,129 @@ header_color: "#5d6d7e"
 - Note this card reads the **activity** sensor (`sensor.taskmate_activity`), not the overview sensor
 
 See [Photo Proof](Photo-Proof) for how proof photos are captured and reviewed.
+
+---
+
+## Kiosk Card
+
+**(v6.0.0)** **Purpose:** A full-screen card for a shared wall tablet. Each child taps their face, types their PIN if they have one, and sees only their own chores with big **Done** buttons, plus their points, streak and next-reward progress. See [Kiosk Mode](Kiosk-Mode).
+
+**Default header colour:** Purple `#9b59b6`
+
+```yaml
+type: custom:taskmate-kiosk-card
+entity: sensor.taskmate_overview
+title: The Smiths                 # optional — shown in the top bar
+timeout: 60                       # seconds without a tap before returning to the picker (15–600)
+warn_before_return: true          # full-screen "Still there?" countdown for the last 10 seconds
+show_points: true                 # points and level
+show_streak: true
+show_reward_progress: true        # next reward progress
+show_picker_progress: true        # "3 of 6 done" under each face
+children:                         # optional — order and PINs; omit to show every child
+  - child_id: a8c8376a
+    require_pin: true
+  - child_id: ef19c561
+    require_pin: false
+header_color: "#9b59b6"
+```
+
+**Behaviour:**
+- The card goes back to the picker after the timeout, or straight after the all-done celebration
+- **PINs** are 4 digits, set per child by a parent under **Children → Edit** in the admin panel. They are stored hashed and never appear in the card's YAML. Five wrong tries lock the keypad, for longer after each lockout. A child with no PIN goes straight in
+- Photo, timed and open-ended chores are shown greyed out under "Do these on your phone" and don't stop "all done"
+- There are no parent controls and no reward claiming on the kiosk
+- If "Require a linked account per child" is on, the tablet shows "Ask a grown-up" rather than getting around it
+
+---
+
+## Bounty Card
+
+**(v6.0.0)** **Purpose:** One child's view of the [Bounty Board](Bounty-Board): the one-off jobs they can claim, their current claim, and recently finished jobs.
+
+**Default header colour:** Orange `#e67e22`
+
+```yaml
+type: custom:taskmate-bounty-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # required — whose bounty board this is
+title: Bounties               # optional
+header_color: "#e67e22"
+```
+
+**Behaviour:**
+- **Claim** locks a bounty to the child for its claim time; a child can hold one claim at a time
+- **Give back** returns it to the board; **Done** sends it for approval (with a photo when the bounty asks for one)
+- A countdown shows how long the claim has left. If it runs out the bounty goes back on the board
+- Bounties are posted and managed by parents on the admin panel's **Bounties** page
+
+---
+
+## Wishlist Card
+
+**(v6.0.0)** **Purpose:** One child's [Wishlist](Wishlist): the things they want, how much they've saved, and pledges from family.
+
+**Default header colour:** Pink `#e91e63`
+
+```yaml
+type: custom:taskmate-wishlist-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # required — whose wishlist this card shows
+title: Mia's wishes           # optional — leave out for "<name>'s Wishlist"
+header_color: "#e91e63"
+```
+
+**Behaviour:**
+- The child adds a wish (name, suggested target, link, picture); it waits for a parent to approve it on the admin panel's **Wishlists** page
+- The child moves points into an approved wish, and can take their own savings back out (never pledged points)
+- Pledges show as a separate stripe on the progress bar, with a chip per person
+- Once a wish is fully funded, **Ask to redeem** turns it into a normal reward claim
+- Up to 5 wishes per child at once
+
+---
+
+## Recap Card
+
+**(v6.0.0)** **Purpose:** Plays a child's [Recaps](Recaps) as a "Wrapped"-style story: chores done, points earned, top chore, longest streak, best day, badges and rewards, and how it compares with the previous period.
+
+**Default header colour:** Purple `#9b59b6`
+
+```yaml
+type: custom:taskmate-recap-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # required — whose recaps this card shows
+title: My recap               # optional
+default_frequency: monthly    # optional — which recap to open when there's nothing new (weekly | monthly | every_3_months | every_6_months | every_9_months | yearly)
+autoplay: false               # true = move to the next slide every few seconds
+header_color: "#9b59b6"
+```
+
+**Behaviour:**
+- A new recap opens first; older ones are one tap away
+- **Save as image** lets the child keep or share a slide
+- Nothing shows until a parent turns recaps on in **Settings → Recaps**
+
+---
+
+## Auction Card
+
+**(v6.0.0)** **Purpose:** One child's view of [Chore Auctions](Chore-Auctions): the auctions they may bid on, their own bid, and recent results.
+
+**Default header colour:** Deep purple `#5e35b1`
+
+```yaml
+type: custom:taskmate-auction-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # required — whose auctions and bids this card shows
+title: Auctions               # optional
+header_color: "#5e35b1"
+```
+
+**Behaviour:**
+- The child bids the fewest points they would do the chore for. **The lowest bid wins**; ties go to the earliest bid
+- The child only ever sees their own bid, how many bids are in, and the winning price once bidding closes
+- Changing a bid is allowed until it closes, but moves it to the back of the queue for tie-breaks
+- Auctions are opened by parents on the admin panel's **Auctions** page
 
 ---
 

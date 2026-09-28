@@ -43,6 +43,23 @@ TaskMate ships with these built-in notification types:
 | **Monthly Report** | `monthly_report` | Parents | No | No | Off |
 | **Season Champion** | `season_champion` | Both | No | No | Off |
 | **Family Goal Reached** | `family_goal_reached` | Both | No | No | Off |
+| **Birthday** | `birthday` | Children | Yes (per-recipient time, 08:00 if unset) | No | Off |
+| **Streak Freeze Used** | `streak_freeze_used` | Both | No | No | Off |
+| **Arrived Home** | `presence_arrival` | Children | No | No | Off |
+| **Item Rejected** | `item_rejected` | Children | No | No | Off |
+| **Recap Ready** | `recap_ready` | Both | Yes (recap send time) | No | Off |
+| **Bounty Posted** | `bounty_posted` | Children | No | No | Off |
+| **Bounty Claim Lapsing** | `bounty_claim_lapsing` | Children | No | No | Off |
+| **Wish Requested** | `wish_requested` | Parents | No | No | Off |
+| **Wish Pledged** | `wish_pledged` | Children | No | No | Off |
+| **Inspection Started** | `inspection_started` | Children | No | No | Off |
+| **Inspection Passed** | `inspection_passed` | Children | No | No | Off |
+| **Inspection Reminder** | `inspection_reminder` | Parents | No | No | **On** |
+| **Auction Opened** | `auction_opened` | Children | No | No | Off |
+| **Auction Closing** | `auction_closing` | Children | No | No | Off |
+| **Auction Result** | `auction_result` | Both | No | No | Off |
+
+The last 15 rows were added in v6.0.0. All of them start **switched off**, apart from the parent **Inspection Reminder**, which only ever fires for an inspection a parent started. Turn on the ones you want on the Notifications tab.
 
 ### Bedtime Reminder
 
@@ -109,6 +126,42 @@ Announces the winner of the previous month's leaderboard at the start of a new m
 
 Fires when the family hits a shared points goal. **Off by default.**
 
+### Birthday *(v6.0.0)*
+
+A morning "happy birthday" to the child on their [birthday](Birthday-Mode), telling them how much every chore pays today. Sent at each recipient's own time, or 08:00 when none is set.
+
+### Streak Freeze Used *(v6.0.0)*
+
+Sent when a [streak freeze](Streak-Freezes) token saves a child's streak on a missed day, with how many tokens are left.
+
+### Arrived Home *(v6.0.0)*
+
+Part of [Presence-Aware Reminders](Presence-Aware-Reminders). While a child is away, their bedtime, streak-at-risk, mandatory and custom reminders are held back. When they get home, this sends one "🏠 You're home — 3 chores left today" message instead of a backlog. Only sent if the child was away for at least **Only after being away for** minutes (default 30, set on this type's row), and never during quiet hours.
+
+### Item Rejected *(v6.0.0)*
+
+Tells the child a chore or reward claim was sent back, including the parent's [reason](Reject-Reasons) when one was given.
+
+### Recap Ready *(v6.0.0)*
+
+Announces a new [recap](Recaps): one message per child, plus one grouped message for parents. Recaps are built at midnight, and this waits for the **Send at** time in **Settings → Recaps** (default 08:00). It is switched on for you the first time you turn recaps on; the per-audience switches live in **Settings → Recaps**.
+
+### Bounty Posted / Bounty Claim Lapsing *(v6.0.0)*
+
+For the [Bounty Board](Bounty-Board). **Bounty Posted** goes to the children a new bounty is open to, when the parent leaves **Notify children** ticked. **Bounty Claim Lapsing** warns the child holding a claim 15 minutes before it runs out and the bounty goes back on the board.
+
+### Wish Requested / Wish Pledged *(v6.0.0)*
+
+For the [Wishlist](Wishlist). **Wish Requested** tells parents a child has added a wish waiting for approval. **Wish Pledged** tells the child someone has pledged points towards one of their wishes.
+
+### Inspection Started / Inspection Passed / Inspection Reminder *(v6.0.0)*
+
+For [Surprise Inspections](Surprise-Inspections). **Inspection Started** tells the child one is coming (not sent for a secret check). **Inspection Passed** tells them it passed and what bonus they got. **Inspection Reminder** reminds the parent 30 minutes before an undecided inspection closes; this one is **on** by default.
+
+### Auction Opened / Auction Closing / Auction Result *(v6.0.0)*
+
+For [Chore Auctions](Chore-Auctions). **Auction Opened** and **Auction Closing** (bidding closes within the hour) go to the children who may bid, when the parent ticks "tell children". **Auction Result** goes to them and to parents. No notification ever reveals another child's bid.
+
 ---
 
 ## Notification Messages
@@ -132,6 +185,21 @@ Each built-in type has a fixed message template:
 | Monthly Report | `"TaskMate {month} report:\n{summary}"` |
 | Season Champion | `"🏆 {child_name} won the {month} leaderboard with {points} {points_name}!"` |
 | Family Goal Reached | `"🎉 Family goal reached: {goal_name}! Time for {goal_reward}."` |
+| Birthday | `"🎂 Happy birthday, {child_name}! Every chore pays {multiplier}× today."` |
+| Streak Freeze Used | `"❄️ A streak freeze saved {child_name}'s {streak}-day streak ({freezes_left} left)."` |
+| Arrived Home | `"🏠 You're home, {child_name} — {count} chores left today."` |
+| Item Rejected | `"↩️ {child_name}, '{item_name}' was sent back{reason_text}"` |
+| Recap Ready | `"✨ Your {period} recap is ready, {child_name}! Tap to watch it."` |
+| Bounty Posted | `"🏁 New bounty: {bounty_name} — {points} {points_name}. First to claim it gets it!"` |
+| Bounty Claim Lapsing | `"⏳ {child_name}, {minutes} minutes left to finish '{bounty_name}' before it goes back on the board."` |
+| Wish Requested | `"{child_name} wished for '{wish_name}' ({target} {points_name}) — waiting for your approval."` |
+| Wish Pledged | `"💝 {pledger} added {points} {points_name} to your wish '{wish_name}'!"` |
+| Inspection Started | `"🔍 {child_name}, a grown-up is coming to inspect '{chore_name}' before {until}. Keep it looking great for +{bonus} {points_name}!"` |
+| Inspection Passed | `"🌟 Inspection passed, {child_name}! '{chore_name}' looked great: +{bonus} {points_name}{note_text}"` |
+| Inspection Reminder | `"🔍 {child_name}'s '{chore_name}' inspection closes in {minutes} minutes — pass or fail it before {until}."` |
+| Auction Opened | `"🔨 New auction: {chore_name} on {date}, up to {max_points} {points_name}. Lowest bid wins!"` |
+| Auction Closing | `"⏳ {child_name}, bidding on '{chore_name}' closes in {minutes} minutes."` |
+| Auction Result | `"🔨 Auction closed: {result_text}"` |
 
 ---
 
@@ -163,6 +231,10 @@ The `pending_chore_approval` and `pending_reward_claim` types send actionable no
 - **Reject** — reject the pending item
 
 Action identifiers follow the format `TASKMATE_APPROVE_{entry_id}` and `TASKMATE_REJECT_{entry_id}`.
+
+**Reject with a reason (v6.0.0).** Tapping **Reject** opens a text box on the phone ("Reason (optional)"). Whatever you type is saved as the [reject reason](Reject-Reasons) and shown to the child; sending it empty is a plain reject.
+
+**Star ratings (v6.0.0).** With [quality ratings](Quality-Ratings) switched on, a chore approval push shows **★**, **★★** and **★★★** buttons instead of **Approve**, so you can rate from the lock screen (action IDs `TASKMATE_RATE_{n}_{entry_id}`). Android shows at most three buttons, so there the stars take priority and Reject is done from the panel or the approvals card. Reward claims always keep Approve / Reject.
 
 > **Requirement:** The HA Companion app must be installed on the parent's device and the notify service must be a `mobile_app` service.
 
@@ -352,7 +424,10 @@ Each notification type fires a matching `taskmate_<type_id>` event:
 | `taskmate_monthly_report` | Monthly report dispatched |
 | `taskmate_season_champion` | Previous month's leaderboard champion announced |
 | `taskmate_family_goal_reached` | Combined family points reached the goal |
+| `taskmate_birthday`, `taskmate_streak_freeze_used`, `taskmate_presence_arrival`, `taskmate_item_rejected`, `taskmate_recap_ready`, `taskmate_bounty_posted`, `taskmate_bounty_claim_lapsing`, `taskmate_wish_requested`, `taskmate_wish_pledged`, `taskmate_inspection_started`, `taskmate_inspection_passed`, `taskmate_inspection_reminder`, `taskmate_auction_opened`, `taskmate_auction_closing`, `taskmate_auction_result` | (v6.0.0) The matching notification was dispatched |
 | `taskmate_custom_notification` | Custom notification dispatched |
+
+> **Same name, two events.** Six v6.0.0 notification types share their name with an event the feature fires itself: `taskmate_streak_freeze_used`, `taskmate_bounty_posted`, `taskmate_wish_pledged`, `taskmate_inspection_started`, `taskmate_inspection_passed` and `taskmate_auction_opened`. When the feature also sends that notification, the event arrives twice: once from the feature (no `recipients` field, see [Automations](Automations#v600-events)) and once from the notification system (with `recipients`, empty if the type is switched off). To react only once, add a template condition such as `{{ trigger.event.data.recipients is not defined }}`.
 
 ### Event Data
 
@@ -468,6 +543,9 @@ must always reach that child.
 - [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) — route approvals to whoever is home, or round-robin
 - [Quiet Hours](Quiet-Hours) — per-child do-not-disturb window
 - [Reminder Escalation](Reminder-Escalation) — the mandatory-chore nudge → reminder → parent-alert ladder
+- [Presence-Aware Reminders](Presence-Aware-Reminders) — hold reminders while a child is out
+- [Reject Reasons](Reject-Reasons), [Quality Ratings](Quality-Ratings) — the reason box and star buttons on the approval push
+- [Birthday Mode](Birthday-Mode), [Streak Freezes](Streak-Freezes), [Recaps](Recaps), [Bounty Board](Bounty-Board), [Wishlist](Wishlist), [Surprise Inspections](Surprise-Inspections), [Chore Auctions](Chore-Auctions) — v6.0.0 notification types
 - [Automations](Automations) — full event reference and automation examples
 - [Services](Services) — underlying services
 - [Settings](Settings) — legacy notification service setting

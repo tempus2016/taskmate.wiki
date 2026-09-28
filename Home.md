@@ -10,7 +10,8 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 |-------|-------------|
 | [Installation](Installation) | How to install via HACS or manually |
 | [Getting Started](Getting-Started) | First-time setup walkthrough |
-| [Admin Panel](Admin-Panel) | Web-based management dashboard in the HA sidebar |
+| [Setup Wizard](Setup-Wizard) | A guided start: add children, pick age-suggested chores and starter rewards |
+| [Admin Panel](Admin-Panel) | Management dashboard in the HA sidebar, with a Today home page |
 | [Children](Children) | Managing children, levels, and avatars |
 | [Settings](Settings) | All configurable settings in one place |
 
@@ -38,6 +39,14 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Reactive Chores](Reactive-Chores) | Automation-raised chores with a deadline and a speed bonus |
 | [Scheduled Config Changes](Scheduled-Config-Changes) | Queue an edit to take effect on a future date |
 | [Chore Roulette](Chore-Roulette) | Spin for a random outstanding chore with a points multiplier |
+| [Teamwork Chores](Teamwork-Chores) | A chore that only counts once two or more children have joined it |
+| [NFC Tag Completion](NFC-Tag-Completion) | Tap an NFC tag or scan a QR code to complete a chore |
+| [Two-Way Calendar](Two-Way-Calendar) | Add, move and skip chores straight from Home Assistant's calendar |
+| [Chore Auctions](Chore-Auctions) | Children bid for an unpopular chore; the lowest bid wins |
+| [Quality Ratings](Quality-Ratings) | Rate an approved chore 1–3 stars and scale the points to match |
+| [Reject Reasons](Reject-Reasons) | Tell the child why a chore or reward was sent back |
+| [Surprise Inspections](Surprise-Inspections) | Spot-check a recently approved chore and pay a bonus if it passes |
+| [Child Undo Window](Child-Undo-Window) | Let children take back their own chore tap within a set time |
 
 ## Points, Rewards & Economy
 
@@ -56,6 +65,8 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Timed Unlock Rewards](Timed-Unlock-Rewards) | Spend points to unlock a device for a while, on a parent allowlist |
 | [Time-Locked Rewards](Time-Locked-Rewards) | Limit a reward to certain days or hours, without hiding it the rest of the week |
 | [External Lock-Screen Shops](External-Lock-Screen-Shops) | Let a kiosk or parental-control system present the shop, safely |
+| [Bounty Board](Bounty-Board) | Post one-off jobs for a fixed number of points; first to claim gets it |
+| [Wishlist](Wishlist) | Children save towards things they want, with pledges from family |
 
 ## Gamification
 
@@ -68,6 +79,9 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Avatars](Avatars) | Unlockable avatars gated by level, points, or streak |
 | [Celebrations](Celebrations) | Tiered celebration moments for big achievements |
 | [Leaderboard Seasons](Leaderboard-Seasons) | Monthly leaderboard reset with a recorded champion |
+| [Streak Freezes](Streak-Freezes) | Tokens that save a streak on a missed day |
+| [Birthday Mode](Birthday-Mode) | Bonus points, an optional day off and a badge on a child's birthday |
+| [Recaps](Recaps) | A "Wrapped"-style story of each child's week, month or year |
 
 ## Notifications & Admin
 
@@ -75,11 +89,12 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 |-------|-------------|
 | [Notifications](Notifications) | Built-in alerts, scheduled notifications, actionable callbacks, and bus events |
 | [Quiet Hours](Quiet-Hours) | Per-child do-not-disturb windows that suppress notifications |
+| [Presence-Aware Reminders](Presence-Aware-Reminders) | Hold reminders while a child is out, then send one on arrival |
 | [Reminder Escalation](Reminder-Escalation) | Nudge → reminder → parent alert for an unfinished mandatory chore |
 | [Weekly Digest](Weekly-Digest) | A weekly summary sent to parents, plus a monthly report |
 | [Admin Audit Log](Admin-Audit-Log) | Who changed what, and when |
 | [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) | Route approvals to whoever is home, or round-robin |
-| [Insights](Insights) | Fairness, friction, week-ahead and health reports |
+| [Insights](Insights) | Fairness, friction, week-ahead, health and quality reports |
 | [Parent Access](Parent-Access) | Give a second parent day-to-day control without HA admin rights |
 | [Backup & Restore](Backup-and-Restore) | Export and import your TaskMate configuration |
 
@@ -87,8 +102,10 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 
 | Topic | Description |
 |-------|-------------|
-| [Dashboard Cards](Dashboard-Cards) | All 21 Lovelace cards |
+| [Dashboard Cards](Dashboard-Cards) | All 26 Lovelace cards |
 | [Routine Mode](Routine-Mode) | Guided one-task-at-a-time flow for morning and bedtime |
+| [Kiosk Mode](Kiosk-Mode) | A full-screen card for a shared wall tablet, with optional PINs |
+| [Watch Complications](Watch-Complications) | Chores left, points and streak on an Apple Watch or Wear OS watch |
 | [Pre-Reader Mode](Pre-Reader-Mode) | Picture-only child card for children who can't read yet |
 | [Card Design Styles](Card-Design-Styles) | Per-card visual themes: Classic, Playroom, Console, Clean Pro, Accessible |
 | [Read Aloud](Read-Aloud) | Speak a child's outstanding chores to a media player |
@@ -105,7 +122,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Visibility Configuration Guide](Visibility-Configuration-Guide) | Configuring dynamic chore visibility end to end |
 | [Visibility Operators Reference](Visibility-Operators-Reference) | Every visibility operator, with examples |
 | [Automations](Automations) | Bus events, blueprint pack, internal tasks, and example automations |
-| [Localization](Localization) | Supported languages and translation |
+| [Localization](Localization) | Supported languages, right-to-left layout and translation |
 | [Troubleshooting](Troubleshooting) | Common issues and fixes |
 | [FAQ](FAQ) | Frequently asked questions |
 
@@ -135,7 +152,7 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 
 **Rewards** — Goals children save up for. You set a fixed point cost — children work toward it at their own pace.
 
-**Streaks** — How many consecutive days a child has completed at least one chore. Bonus points are awarded at configurable milestones.
+**Streaks** — How many consecutive days a child has completed at least one chore. Bonus points are awarded at configurable milestones, and [streak freezes](Streak-Freezes) can save a streak on a missed day.
 
 **Jackpot Rewards** — Special rewards where all assigned children's points pool together toward a shared goal.
 
@@ -157,11 +174,17 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 
 **Chore Dependencies** — A chore can stay locked until its prerequisite chores are approved that day, letting you build ordered chains. See [Chore Dependencies](Chore-Dependencies).
 
-**Insights** — Four on-demand reports that read your setup back to you: who is actually doing the work, which chores never get done, what's coming next week, and whether anything is misconfigured. See [Insights](Insights).
+**Teamwork Chores** — A chore with a team size only counts once that many children have joined it; then everyone who joined gets the completion. See [Teamwork Chores](Teamwork-Chores).
+
+**Bounties & Auctions** — Two ways to handle jobs outside the normal list: a [bounty](Bounty-Board) is a one-off job at a fixed price that the first child to claim it does, and an [auction](Chore-Auctions) lets children bid down the price of an unpopular chore.
+
+**Wishlist** — Children add things they want and save points towards them; relatives can pledge points too. See [Wishlist](Wishlist).
+
+**Insights** — On-demand reports that read your setup back to you: who is actually doing the work, which chores never get done, what's coming next week, whether anything is misconfigured, and (with [quality ratings](Quality-Ratings) on) how well each chore is being done. See [Insights](Insights).
 
 ---
 
 ## Version
-Current: **5.8.0**  
+Current: **6.0.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT

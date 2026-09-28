@@ -47,12 +47,14 @@ Approve a completed chore and award points.
 | --- | --- | --- |
 | `completion_id` | ✅ | ID of the pending chore completion |
 | `points` | ❌ | Award this many points instead of the chore's own value (v5.7.0, #832). Replaces the **base** points, so the multipliers below still apply on top. Omit to use the chore's value. |
+| `rating` | ❌ | (v6.0.0) A 1–3 star [quality rating](Quality-Ratings). When quality ratings are switched on in Settings, the points are scaled by that star's multiplier (by default ★ 75%, ★★ 100%, ★★★ 125%). Leave it out to pay 100%. Ignored while quality ratings are off. |
 
 ```yaml
 service: taskmate.approve_chore
 data:
   completion_id: 4f21b8e0c7a94d13
   points: 15
+  rating: 3
 ```
 
 Also accepted by the `taskmate/approve_chore` WebSocket command, which is what the review-and-award sheet on the [Approvals Card](Approvals-Card) calls. `approve_all_chores` never overrides — a bulk approval always uses each chore's own points.
@@ -63,6 +65,7 @@ Approve every pending chore completion at once — or a specific set — and awa
 | Field | Required | Description |
 | --- | --- | --- |
 | `completion_ids` | ❌ | List of specific completion IDs to approve. Omit to approve **all** currently-pending completions. IDs not currently pending are skipped. |
+| `rating` | ❌ | (v6.0.0) A 1–3 star [quality rating](Quality-Ratings) applied to every chore approved by this call. Needs quality ratings switched on in Settings. |
 
 Also exposed as the `taskmate/approve_all_chores` WebSocket command (same optional `completion_ids`), returning `{ "count": <number approved> }`. This is what the **Approve All** buttons on the panel and [Approvals Card](Approvals-Card) call.
 
@@ -72,6 +75,28 @@ Reject a completed chore. No points awarded.
 | Field | Required | Description |
 | --- | --- | --- |
 | `completion_id` | ✅ | ID of the pending chore completion |
+| `reason` | ❌ | (v6.0.0) Why it was sent back, up to 200 characters. The child sees "Sent back: …" on their card for 24 hours, and it is included in the `taskmate_chore_rejected` event and the optional **Item rejected** notification. See [Reject Reasons](Reject-Reasons). |
+
+```yaml
+service: taskmate.reject_chore
+data:
+  completion_id: 4f21b8e0c7a94d13
+  reason: "Not finished — the bottom shelf is still messy"
+```
+
+### `taskmate.undo_chore` (v6.0.0)
+Lets a **child** take back their own chore. Off until **Settings → Child undo window (seconds)** is set above `0`. See [Child Undo Window](Child-Undo-Window).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `completion_id` | ✅ | ID of the child's chore completion |
+
+- A submission still **waiting for approval** can be withdrawn until a parent reviews it.
+- An **automatically approved** chore (no approval needed) can be undone within the window.
+- Once a parent has reviewed it, only a parent can undo it (with `reject_chore` or `undo_chore_approval`).
+- The child is taken from the stored completion, never from the call, so one child can't undo a sibling's chore when "Require a linked account per child" is on.
+
+Fires `taskmate_chore_undone` (not `taskmate_chore_rejected`), so automations can tell a child's own undo from a parent's rejection.
 
 ### `taskmate.add_chore`
 Create a chore dynamically (for automations).
@@ -88,6 +113,9 @@ Create a chore dynamically (for automations).
 | `requires_approval` |  | Parent approval required (boolean, default true) |
 | `expires_in_minutes` |  | (v5.0.0) Deadline this many minutes from now — makes it a [reactive chore](Reactive-Chores). `0` = no deadline. Max 10080 (a week). A chore with a deadline is automatically one-shot. |
 | `speed_bonus_points` |  | (v5.0.0) Extra points if the chore is completed before the deadline |
+| `team_size` |  | (v6.0.0) Make it a [teamwork chore](Teamwork-Chores) that only counts once this many children (2–10) have joined. `0` = a normal chore (default) |
+| `team_points_mode` |  | (v6.0.0) `each` (everyone gets the full points, default) or `split` (the points are divided evenly, rounded down) |
+| `team_bonus` |  | (v6.0.0) Extra points each team member earns when the team completes the chore (default 0) |
 
 ```yaml
 service: taskmate.add_chore
@@ -148,6 +176,33 @@ data:
 ```
 
 The requester must be a different child from today's current assignee and must be in the chore's pool. Approve/reject the request from the Admin Panel; on approval the chore's `assignment_current_child_id` is set to the requester. See [Chore Swaps](Chore-Swaps).
+
+### `taskmate.leave_team_chore` (v6.0.0)
+Take a child back out of a [teamwork chore](Teamwork-Chores) they joined today, before the team is complete. (Joining is just a normal `complete_chore` on a teamwork chore.)
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `chore_id` | ✅ | ID of the teamwork chore |
+| `child_id` | ✅ | ID of the child leaving the team |
+
+A child can only leave for themselves; parents can remove anyone. Leaving a team you hadn't joined, or one that has already completed, does nothing.
+
+### `taskmate.complete_next_chore` (v6.0.0)
+Complete the child's **next** outstanding chore, in the order their child card shows. Made for a watch button or a phone shortcut. See [Watch Complications](Watch-Complications).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+
+```yaml
+service: taskmate.complete_next_chore
+data:
+  child_id: ef19c56175c14bd9
+```
+
+- Chores that need a photo, a note, a timer or a team are skipped.
+- Approval rules apply exactly as if the child had tapped the chore.
+- When nothing is left it quietly does nothing, rather than raising an error.
 
 ## Timed task services
 
@@ -247,6 +302,7 @@ Reject a pending reward claim. For wallet rewards, no action (points were never 
 | Field | Required | Description |
 | --- | --- | --- |
 | `claim_id` | ✅ | ID of the pending reward claim |
+| `reason` | ❌ | (v6.0.0) Why the claim was turned down, up to 200 characters. Shown to the child and included in the `taskmate_reward_rejected` event. See [Reject Reasons](Reject-Reasons). |
 
 ### `taskmate.allocate_points_to_pool` (v3.0+)
 Move points from a child's spendable balance into a specific reward's pool.
@@ -363,6 +419,23 @@ data:
 ```
 
 Deducts `points` from the child (logging a `Allowance payout` `PointsTransaction`) and appends a ledger entry recording the cash `amount` (`points ÷ allowance_rate`, rounded to 2 dp) and `currency`. Requires [Allowance](Allowance) to be enabled (`allowance_enabled`); raises an error otherwise. Fires the `taskmate_allowance_paid` event. See [Allowance](Allowance).
+
+### `taskmate.adjust_streak_freezes` (v6.0.0)
+Give a child [streak freeze](Streak-Freezes) tokens, or take some away. Parent only.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child |
+| `amount` | ✅ | Tokens to add (positive) or remove (negative), −10 to 10 |
+
+```yaml
+service: taskmate.adjust_streak_freezes
+data:
+  child_id: ef19c56175c14bd9
+  amount: 1
+```
+
+A grant never takes the child past **Max streak freezes**, and a removal never goes below zero. Granting is refused while streak freezes are switched off (max set to `0`).
 
 ## Penalty services
 
@@ -568,6 +641,206 @@ Re-evaluate all badges across all children silently. Awards any newly-qualifying
 
 See [Achievement Badges](Achievement-Badges) for full details.
 
+## Bounty services (v6.0.0)
+
+One-off jobs on the [Bounty Board](Bounty-Board). Posting, editing and removing are parent actions; claiming, giving back and completing are done by the child (or a parent on their behalf). A finished bounty goes through the normal approval queue, so approve or reject it with `approve_chore` / `reject_chore` using its completion ID.
+
+### `taskmate.post_bounty`
+Post a job to the board for a fixed number of points.
+
+| Field | Required | Default | Description |
+| --- | --- | --- | --- |
+| `title` | ✅ | — | What the job is, e.g. "Wash the car" (up to 120 characters) |
+| `points` | ✅ | — | Points paid when a parent approves the finished job (1–100000) |
+| `description` |  | — | Extra detail for the children (up to 500 characters) |
+| `icon` |  | — | MDI icon shown on the board |
+| `expires_at` |  | — | Date and time the bounty leaves the board if nobody has claimed it. Leave empty for no expiry |
+| `eligible_child_ids` |  | all | IDs of the children who may claim it. Empty = every child |
+| `claim_hours` |  | `2` | How long a claim lasts (1–48 hours) before the bounty goes back on the board |
+| `require_photo` |  | `false` | The child must attach a photo when marking it done |
+| `notify_children` |  | `true` | Send the **Bounty posted** notification to the eligible children (the notification type must also be switched on) |
+
+```yaml
+service: taskmate.post_bounty
+data:
+  title: Wash the car
+  points: 50
+  claim_hours: 3
+  require_photo: true
+```
+
+### `taskmate.update_bounty`
+Edit a bounty. Takes `bounty_id` plus any of the `post_bounty` fields. Once a bounty has been claimed, only its `points` and `expires_at` can change.
+
+### `taskmate.remove_bounty`
+Take a bounty off the board.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `bounty_id` | ✅ | ID of the bounty |
+
+Not allowed while a finished job is waiting for approval — approve or reject it first.
+
+### `taskmate.claim_bounty`
+Claim a bounty for a child, locking it to them for its claim period.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `bounty_id` | ✅ | ID of the bounty |
+| `child_id` | ✅ | ID of the child claiming it |
+
+A child can hold **one** claim at a time, and only bounties they are eligible for.
+
+### `taskmate.give_back_bounty`
+Hand a claimed bounty back to the board so another child can take it. Same fields as `claim_bounty`.
+
+### `taskmate.complete_bounty`
+Mark a claimed bounty as done. It goes to the approval queue like a chore.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `bounty_id` | ✅ | ID of the claimed bounty |
+| `child_id` | ✅ | ID of the child who claimed it |
+| `photo_url` |  | Photo of the finished job — required when the bounty asks for one |
+
+Rejecting a finished bounty gives it back to the same child with a fresh claim lock, so they can put it right.
+
+## Wishlist services (v6.0.0)
+
+Services behind the [Wishlist](Wishlist). A child adds, saves towards and redeems their own wishes; approving, declining, pledging and removing are parent actions.
+
+### `taskmate.add_wish`
+A child adds something they want. It waits for a parent to approve it.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | ID of the child making the wish |
+| `name` | ✅ | What the child wants |
+| `target` | ✅ | Suggested points it costs (1–100000). The parent can change it when approving |
+| `link` |  | A web address (http or https) for the thing |
+| `photo_url` |  | A picture just uploaded through TaskMate's photo upload |
+
+A child can have up to **5** wishes on the go at once.
+
+### `taskmate.withdraw_wish`
+A child takes back a wish that is still waiting for approval, or clears one that was declined.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+| `child_id` | ✅ | ID of the child whose wish it is |
+
+### `taskmate.move_points_to_wish`
+Move points from the child's spendable balance into one of their approved wishes. The points are reserved but still belong to the child.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+| `child_id` | ✅ | ID of the child whose wish it is |
+| `points` | ✅ | How many points to move. Capped at the child's balance and at what the wish still needs |
+
+### `taskmate.take_points_from_wish`
+Give some of the child's own saved points back to their balance. Same fields as `move_points_to_wish`. Capped at what the child saved; pledged points never come out.
+
+### `taskmate.request_wish_redeem`
+Ask to redeem a fully funded wish. It becomes a normal reward claim waiting for a parent's approval (approve or reject it with `approve_reward` / `reject_reward`).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+| `child_id` | ✅ | ID of the child whose wish it is |
+
+### `taskmate.approve_wish`
+Turn a waiting wish into a savings goal.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+| `target` |  | Points the wish costs. Leave empty to keep the child's suggestion |
+
+### `taskmate.decline_wish`
+Say no to a wish. Any saved points go back to the child and pledges are cancelled.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+| `reason` |  | A reason shown to the child |
+
+### `taskmate.pledge_to_wish`
+Record points a relative chips in towards a child's wish. Pledges never touch anyone's balance; they show as a separate stripe on the wish's progress bar.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+| `name` | ✅ | Who the pledge is from, e.g. "Grandma" |
+| `points` | ✅ | How many points to pledge. Capped at what the wish still needs |
+| `message` |  | A message for the child |
+
+```yaml
+service: taskmate.pledge_to_wish
+data:
+  wish_id: 3c9e2f71a0b84d55
+  name: Grandma
+  points: 60
+  message: Happy saving!
+```
+
+### `taskmate.remove_wish_pledge`
+Undo a pledge. Allowed until the wish is redeemed.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+| `pledge_id` | ✅ | ID of the pledge |
+
+### `taskmate.remove_wish`
+Delete a wish. Saved points go back to the child and pledges are cancelled.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `wish_id` | ✅ | ID of the wish |
+
+## Inspection services (v6.0.0)
+
+Parent actions for [Surprise Inspections](Surprise-Inspections).
+
+### `taskmate.start_inspection`
+Flag a chore approved in the last 24 hours for a spot check.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `completion_id` | ✅ | ID of the approved chore completion |
+| `bonus` |  | Points paid if it passes (0–10000). Defaults to the Settings value |
+| `window` |  | How long you have to check it: `1h`, `2h`, `4h` or `bed` (until bedtime). Defaults to the Settings value |
+| `tell_child` |  | Show "Inspection coming" on the child's card now. Turn off for a secret check. Defaults to the Settings value |
+
+An inspection nobody passes or fails before its window ends closes quietly, with no bonus.
+
+### `taskmate.pass_inspection`
+The chore passed. Pays the bonus as a normal points entry and plays a celebration on the child's card.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `inspection_id` | ✅ | ID of the open inspection |
+| `bonus` |  | Points to pay. Defaults to the bonus set when the inspection started |
+| `note` |  | A note shown to the child |
+
+### `taskmate.fail_inspection`
+The chore didn't pass. No points are taken away.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `inspection_id` | ✅ | ID of the open inspection |
+| `redo` |  | Put the chore back on the child's list as not done for today. Defaults to the Settings value. The redo pays nothing extra; the original points stand |
+| `note` |  | A note shown to the child (what needs fixing) |
+
+### `taskmate.cancel_inspection`
+Call off an open inspection, as if it never started.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `inspection_id` | ✅ | ID of the open inspection |
+
 ## Miscellaneous
 
 ### `taskmate.set_chore_order`
@@ -657,6 +930,8 @@ Several services trigger additional actions beyond their primary purpose:
 
 ### `approve_chore`
 - Uses the `points` override as the base when one is given (v5.7.0) — every multiplier below still applies on top
+- Applies the **quality rating** multiplier when a `rating` is given and [quality ratings](Quality-Ratings) are on (v6.0.0)
+- Applies the **birthday multiplier** on the child's birthday (v6.0.0, see [Birthday Mode](Birthday-Mode))
 - Applies the **difficulty multiplier** to the base points (`easy` ×0.5, `medium` ×1.0, `hard` ×2.0 by default — see [Difficulty Tiers](Difficulty-Tiers))
 - Applies the **weekend multiplier** if the current day is Saturday or Sunday (see [Bonus Points](Bonus-Points))
 - Applies **time incentives** when the chore sets `due_time` — `+early_bonus` if completed at/before it, `−late_penalty` if after
@@ -672,6 +947,8 @@ Several services trigger additional actions beyond their primary purpose:
 ### `reject_chore`
 - **Decrements** the child's current streak by 1 (does not reset to 0)
 - Does not award any points
+- Stores the optional `reason` and shows it on the child's card for 24 hours (v6.0.0)
+- For a finished **bounty**, hands the bounty back to the same child with a fresh claim lock (v6.0.0)
 
 ### `approve_reward`
 - For **wallet rewards**: deducts cost from the child's balance
@@ -699,7 +976,9 @@ Several services trigger additional actions beyond their primary purpose:
 
 The full set of `taskmate.*` services registered by the integration:
 
-`complete_chore`, `complete_bonus_subtask`, `approve_chore`, `approve_all_chores`, `reject_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `record_allowance_payout`, `test_notification`, `gift_points`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`, `read_aloud`, `spin_roulette`.
+`complete_chore`, `complete_bonus_subtask`, `complete_next_chore`, `approve_chore`, `approve_all_chores`, `reject_chore`, `undo_chore`, `leave_team_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `record_allowance_payout`, `test_notification`, `gift_points`, `adjust_streak_freezes`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`, `read_aloud`, `spin_roulette`, `post_bounty`, `update_bounty`, `remove_bounty`, `claim_bounty`, `give_back_bounty`, `complete_bounty`, `add_wish`, `withdraw_wish`, `move_points_to_wish`, `take_points_from_wish`, `request_wish_redeem`, `approve_wish`, `decline_wish`, `pledge_to_wish`, `remove_wish_pledge`, `remove_wish`, `start_inspection`, `pass_inspection`, `fail_inspection`, `cancel_inspection`.
+
+[Chore auctions](Chore-Auctions) have no services: they are run from the admin panel's **Auctions** page and the auction card.
 
 ## Related
 
@@ -711,3 +990,5 @@ The full set of `taskmate.*` services registered by the integration:
 - [Allowance](Allowance) — feature context for the allowance payout service (v4.4.0)
 - [Read Aloud](Read-Aloud), [Chore Roulette](Chore-Roulette) — v5.0.0 feature pages
 - [Reactive Chores](Reactive-Chores) — `add_chore` with `expires_in_minutes` and `speed_bonus_points`
+- [Quality Ratings](Quality-Ratings), [Reject Reasons](Reject-Reasons), [Child Undo Window](Child-Undo-Window), [Teamwork Chores](Teamwork-Chores), [Streak Freezes](Streak-Freezes), [Watch Complications](Watch-Complications) — v6.0.0 changes to chore and points services
+- [Bounty Board](Bounty-Board), [Wishlist](Wishlist), [Surprise Inspections](Surprise-Inspections) — v6.0.0 service groups

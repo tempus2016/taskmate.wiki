@@ -99,7 +99,7 @@ TaskMate fires Home Assistant bus events for most state changes. Trigger your ow
 |-------|-------------|
 | `taskmate_chore_completed` | `child_id`, `child_name`, `chore_id`, `chore_name`, `points`, `difficulty`, `timestamp` |
 | `taskmate_chore_approved` | `child_id`, `chore_id`, `completion_id`, `timestamp` |
-| `taskmate_chore_rejected` | `child_id`, `child_name`, `chore_id`, `chore_name`, `completion_id`, `timestamp` |
+| `taskmate_chore_rejected` | `child_id`, `child_name`, `chore_id`, `chore_name`, `completion_id`, `reason` (v6.0.0, empty when none was given), `timestamp` |
 | `taskmate_swap_approved` | `chore_id`, `requester_id`, `from_child_id`, `timestamp` |
 
 ### Rewards
@@ -108,9 +108,9 @@ TaskMate fires Home Assistant bus events for most state changes. Trigger your ow
 |-------|-------------|
 | `taskmate_reward_claimed` | `child_id`, `reward_id`, `claim_id`, `cost`, `timestamp` |
 | `taskmate_reward_approved` | `child_id`, `child_name`, `reward_id`, `reward_name`, `claim_id`, `cost`, `timestamp` |
-| `taskmate_reward_rejected` | `child_id`, `child_name`, `reward_id`, `reward_name`, `claim_id`, `timestamp` |
+| `taskmate_reward_rejected` | `child_id`, `child_name`, `reward_id`, `reward_name`, `claim_id`, `reason` (v6.0.0), `timestamp` |
 
-`claim_id` is the same across all three reward events, so a claim can be followed from request to outcome — see [External Lock-Screen Shops](External-Lock-Screen-Shops).
+`claim_id` is the same across all three reward events, so a claim can be followed from request to outcome — see [External Lock-Screen Shops](External-Lock-Screen-Shops). Since v6.0.0, redeeming a [wish](Wishlist) runs through these same events, with an extra `wish_id`.
 
 ### Streaks, badges & gamification
 
@@ -157,6 +157,84 @@ TaskMate fires Home Assistant bus events for most state changes. Trigger your ow
 | `taskmate_scheduled_change_applied` | `change_id`, `chore_id`, `chore_name`, `changes`, `timestamp` — see [Scheduled Config Changes](Scheduled-Config-Changes) |
 | `taskmate_guest_archived` | `child_id`, `child_name`, `expired_on`, `timestamp` — see [Guest Child Profiles](Guest-Child-Profiles) |
 | `taskmate_read_aloud` | `child_id`, `media_player`, `tts_entity`, `message` — see [Read Aloud](Read-Aloud) |
+
+### v6.0.0 events
+
+Grouped the same way as the release notes. Every event carries a `timestamp` unless noted.
+
+**Chores and streaks**
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_tag_completion` | `tag_id`, `device_id`, `child_id`, `child_name`, `chore_id`, `chore_name`, `completion_id`, `pending_approval` (no `timestamp`) — a chore was completed by scanning an [NFC tag or QR code](NFC-Tag-Completion) |
+| `taskmate_team_chore_joined` | `child_id`, `child_name`, `chore_id`, `chore_name`, `joined`, `team_size` (no `timestamp`) — a child joined a [teamwork chore](Teamwork-Chores) that isn't full yet |
+| `taskmate_team_chore_completed` | `chore_id`, `chore_name`, `child_ids`, `team_size` (no `timestamp`) — the team filled up and everyone got a completion |
+| `taskmate_chore_undone` | `child_id`, `child_name`, `chore_id`, `chore_name`, `completion_id`, `timestamp` — a child took back their own chore inside the [undo window](Child-Undo-Window) (a parent's rejection fires `taskmate_chore_rejected` instead) |
+| `taskmate_streak_freeze_used` | `child_id`, `child_name`, `date`, `streak`, `freezes_left`, `timestamp` — a [streak freeze](Streak-Freezes) token saved the streak on `date` |
+
+**Recaps**
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_recap_ready` | `child_id`, `child_name`, `count`, `recaps`, `recipients` (no `timestamp`) — one per child when new [recaps](Recaps) are announced at the send time. Fires even when the Recap ready notification is off |
+
+**Bounties** — see [Bounty Board](Bounty-Board)
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_bounty_posted` | `bounty_id`, `title`, `points` (no `timestamp`) |
+| `taskmate_bounty_updated` | `bounty_id`, `title`, `points`, `claimed_by` (no `timestamp`) |
+| `taskmate_bounty_removed` | `bounty_id`, `title` (no `timestamp`) |
+| `taskmate_bounty_claimed` | `bounty_id`, `title`, `points`, `child_id`, `child_name`, `timestamp` — a child claimed it |
+| `taskmate_bounty_given_back` | same fields — the child handed it back to the board |
+| `taskmate_bounty_released` | same fields — a parent put a claimed bounty back on the board |
+| `taskmate_bounty_claim_lapsed` | same fields — the claim ran out before the job was finished |
+| `taskmate_bounty_completed` | same fields — the child marked it done; it is now waiting for approval |
+| `taskmate_bounty_approved` | same fields — a parent approved the finished job |
+| `taskmate_bounty_rejected` | same fields — a parent rejected it; the bounty goes back to the same child |
+| `taskmate_bounty_withdrawn` | same fields — the child took back their submission |
+| `taskmate_bounty_expired` | same fields (empty `child_id`) — an unclaimed bounty passed its expiry |
+
+A finished bounty also fires the usual `taskmate_chore_completed`, with the bounty ID as `chore_id` and an extra `bounty_id`.
+
+**Wishes** — see [Wishlist](Wishlist)
+
+All wish events carry `wish_id`, `wish_name`, `child_id`, `child_name`, `target`, `saved`, `pledged` and `timestamp`.
+
+| Event | Extra fields / when |
+|-------|---------------------|
+| `taskmate_wish_added` | A child added a wish |
+| `taskmate_wish_approved` | A parent approved it as a savings goal |
+| `taskmate_wish_declined` | A parent declined it |
+| `taskmate_wish_pledged` | `points`, `pledger` — someone pledged points towards it |
+| `taskmate_wish_saved` | `points` — the child moved points into it |
+
+**Inspections** — see [Surprise Inspections](Surprise-Inspections)
+
+All inspection events carry `inspection_id`, `completion_id`, `child_id`, `child_name`, `chore_id`, `chore_name`, `bonus`, `status` and `timestamp`.
+
+| Event | Extra fields / when |
+|-------|---------------------|
+| `taskmate_inspection_started` | A parent (or the daily pick) started one |
+| `taskmate_inspection_passed` | It passed and the bonus was paid |
+| `taskmate_inspection_failed` | `redo` — it didn't pass; `redo` is `true` when the chore was sent back |
+| `taskmate_inspection_expired` | Nobody decided before the window closed |
+| `taskmate_inspection_cancelled` | A parent called it off |
+| `taskmate_inspection_reopened` | A pass bonus was undone while the window was still open, so the inspection is open again |
+
+**Auctions** — see [Chore Auctions](Chore-Auctions)
+
+All auction events carry `auction_id`, `chore_id`, `chore_name`, `occurrence` (the chore's date), `max_points`, `bid_count`, `child_id`, `child_name` and `timestamp`. They **never** include what anyone bid.
+
+| Event | Extra fields / when |
+|-------|---------------------|
+| `taskmate_auction_opened` | An auction opened (`child_id` empty) |
+| `taskmate_auction_bid` | A child placed or changed a bid |
+| `taskmate_auction_bid_withdrawn` | A child withdrew their bid |
+| `taskmate_auction_closed` | `price` — bidding closed; `child_id` is the winner (empty when nobody bid) and `price` the winning price |
+| `taskmate_auction_cancelled` | The auction was cancelled (`child_id` empty) |
+
+> Several of these share a name with a v6.0.0 notification type (`taskmate_streak_freeze_used`, `taskmate_bounty_posted`, `taskmate_wish_pledged`, `taskmate_inspection_started`, `taskmate_inspection_passed`, `taskmate_auction_opened`). When the matching notification is sent as well, the event arrives a second time with a `recipients` list. Add the condition `{{ trigger.event.data.recipients is not defined }}` to react only to the feature's own event. See [Notifications](Notifications#bus-events).
 
 > Notification-type events (`taskmate_pending_chore_approval`, `taskmate_badge_earned`, `taskmate_weekly_digest`, …) carry an extra `recipients` list and are documented in [Notifications](Notifications#bus-events).
 
@@ -356,6 +434,8 @@ action:
  
 ## Complete a Chore via NFC Tag
  
+> **Since v6.0.0 this is built in.** Link tags to a chore in the chore editor under **More options → NFC / QR tags**, and TaskMate works out which child scanned. See [NFC Tag Completion](NFC-Tag-Completion). The automation below is still useful if you want to do something extra on a scan, such as sending a message.
+
 Tap an NFC tag to automatically complete a chore without opening the app.
  
 ```yaml
