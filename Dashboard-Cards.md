@@ -690,6 +690,8 @@ See [Photo Proof](Photo-Proof) for how proof photos are captured and reviewed.
 
 ## Kiosk Card
 
+![Kiosk Card](images/kiosk-child.png)
+
 **(v6.0.0)** **Purpose:** A full-screen card for a shared wall tablet. Each child taps their face, types their PIN if they have one, and sees only their own chores with big **Done** buttons, plus their points, streak and next-reward progress. See [Kiosk Mode](Kiosk-Mode).
 
 **Default header colour:** Purple `#9b59b6`
@@ -723,6 +725,8 @@ header_color: "#9b59b6"
 
 ## Bounty Card
 
+![Bounty Card](images/bounty-card.png)
+
 **(v6.0.0)** **Purpose:** One child's view of the [Bounty Board](Bounty-Board): the one-off jobs they can claim, their current claim, and recently finished jobs.
 
 **Default header colour:** Orange `#e67e22`
@@ -744,6 +748,8 @@ header_color: "#e67e22"
 ---
 
 ## Wishlist Card
+
+![Wishlist Card](images/wishlist-card.png)
 
 **(v6.0.0)** **Purpose:** One child's [Wishlist](Wishlist): the things they want, how much they've saved, and pledges from family.
 
@@ -768,6 +774,8 @@ header_color: "#e91e63"
 
 ## Recap Card
 
+![Recap Card](images/recap-card.png)
+
 **(v6.0.0)** **Purpose:** Plays a child's [Recaps](Recaps) as a "Wrapped"-style story: chores done, points earned, top chore, longest streak, best day, badges and rewards, and how it compares with the previous period.
 
 **Default header colour:** Purple `#9b59b6`
@@ -790,6 +798,8 @@ header_color: "#9b59b6"
 ---
 
 ## Auction Card
+
+![Auction Card](images/auction-card.png)
 
 **(v6.0.0)** **Purpose:** One child's view of [Chore Auctions](Chore-Auctions): the auctions they may bid on, their own bid, and recent results.
 
