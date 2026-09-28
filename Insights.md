@@ -79,6 +79,7 @@ Every issue carries a plain sentence and a **Show me** button that jumps to wher
 ## Related
 
 - [Admin Panel](Admin-Panel) — where Insights lives
+- [Recaps](Recaps) — a Wrapped-style story of each child's week, month or year
 - [Chores](Chores) — fixing what friction finds
 - [Chore Dependencies](Chore-Dependencies) — the broken-dependency error
 - [Timed Unlock Rewards](Timed-Unlock-Rewards) — the allowlist warning

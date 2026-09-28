@@ -381,5 +381,7 @@ To find a chore's ID: Developer Tools → States → `sensor.taskmate_overview` 
 - [Reactive Chores](Reactive-Chores) — automation-raised chores with a deadline and a speed bonus
 - [Scheduled Config Changes](Scheduled-Config-Changes) — queue an edit to take effect on a future date
 - [Chore Roulette](Chore-Roulette) — spin for a random outstanding chore with a multiplier
+- [Chore Auctions](Chore-Auctions) — let children bid the fewest points they'd do an unpopular chore for
+- [Bounty Board](Bounty-Board) — one-off jobs at a fixed price, first to claim
 - [Insights](Insights) — the friction report, for chores that never get done
 - [Services](Services) — the full service reference

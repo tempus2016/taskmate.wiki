@@ -1,6 +1,8 @@
 This guide walks you through setting up TaskMate for the first time after installation.
 
 ![The Children tab after first setup](images/panel-children.png)
+
+> **Prefer a guided start?** The [Setup Wizard](Setup-Wizard) opens by itself the first time you open the panel, and sets up children, age-suitable chores and starter rewards in one go.
  
 ---
  

@@ -1,6 +1,6 @@
 The Admin Panel is a web-based management dashboard accessible from the Home Assistant sidebar. It provides a single interface for managing all TaskMate configuration without navigating through the standard HA integration settings.
 
-![The Activity tab](images/panel-activity.png)
+![The Today page, the panel's home since v6.0.0](images/panel-today.png)
 
 ---
 
@@ -14,11 +14,51 @@ Click it to open the panel at `/taskmate-admin`.
 
 ---
 
+## Today (v6.0.0+)
+
+The panel opens on **Today**, a single page that shows how the day is going and everything that needs you.
+
+- **A card per child** with today's done/total ring, their points and streak, and a **±** button to give or take points. Click a child's card to filter the whole panel to them.
+- **Needs you** gathers everything waiting on a parent in one list: chore and bounty approvals, reward claims, swap requests, new wishes and open [surprise inspections](Surprise-Inspections). **Approve all** clears the chore approvals in one go.
+- **Chore board** shows each child's chores for today, grouped by time of day and marked done, awaiting approval, to do or missed. Click a chore to open its editor. The **This week** tab shows each day's done/total.
+- **Quick actions** (new chore, new bounty, give a bonus, apply a penalty) and **Recent activity**.
+
+When there are no children yet, Today offers **Start setup** (the [Setup Wizard](Setup-Wizard)) or **Add a child myself** instead.
+
+---
+
 ## Navigation
 
-On the **desktop**, sections are grouped in a left-hand rail — **Today** (Activity, Insights), **Manage** (Children, Chores, Rewards, Penalties, Bonuses, Groups, Quests, Challenges, Badges, Templates) and **System** (Notifications, Audit, Settings) — each showing a live count badge.
+On the **desktop**, the sidebar groups sections by what you're doing, each with a live count badge:
 
-On **mobile** (added in v4.5.1), that rail collapses into a **section picker**: a bar showing the current section. Tap it to open the same grouped list and jump straight to any section in one tap — no more swiping across a horizontal tab strip to reach Settings.
+| Group | Sections |
+|-------|----------|
+| **Family** | Children, Groups |
+| **Earn** | Chores, Bounties, Auctions, Quests, Challenges, Templates |
+| **Spend** | Rewards, Wishlists |
+| **Adjust** | Bonuses, Penalties, Badges |
+| **Review** | Activity, Insights, Audit |
+| **System** | Notifications, Settings |
+
+Click a group heading to collapse it, and use **«** at the top to shrink the sidebar to icons. Both are remembered in your browser.
+
+On a **phone**, a bottom bar gives one-tap access to **Today**, **Chores**, **Rewards** and **Children**, with **More** for everything else. The section picker at the top (added in v4.5.1) still lists every section, grouped the same way.
+
+### Command search (Ctrl K)
+
+Press **Ctrl K** (**⌘ K** on a Mac), or **/**, or click **Search or jump to…** in the top bar. Start typing to jump straight to any section, chore, reward, quest, challenge or child, or to run an action such as *Approve all*, *Give points*, *New chore* or *Run setup wizard*. Use the arrow keys and **Enter** to pick, **Esc** to close.
+
+![Command search](images/panel-command-search.png)
+
+### Child filter
+
+The row of faces in the top bar filters the panel to one child. With a child picked, Today, Children, Chores, Rewards, Quests, Challenges, Bonuses, Penalties, Activity and Wishlists show only what concerns them. A banner reminds you the filter is on; **Show everyone** (or **All**) clears it.
+
+![The Chores page filtered to one child](images/panel-child-filter.png)
+
+### New menu
+
+The **+ New** button in the top bar creates a chore, bounty, reward, quest, challenge, child or auction from anywhere in the panel.
 
 ---
 
@@ -30,6 +70,7 @@ The admin panel provides full management for every aspect of TaskMate:
 - Add new children with name and avatar
 - Edit existing children (name, avatar, availability entities)
 - Remove children
+- Set a **Kiosk PIN** for the shared wall tablet (v6.0.0+, see [Kiosk Mode](Kiosk-Mode))
 - View child stats (points, streaks, completions)
 - **Adjust points inline (v5.1.0+)** — each child card carries a row of quick buttons, **−20 −10 −5** and **+5 +10 +20** by default, plus **⋯** for a custom amount with an optional reason. Change the amounts in **Settings → Quick point amounts** (a comma-separated list, e.g. `5, 10, 20`). Every adjustment lands in the activity feed and can be undone from there.
 
@@ -40,11 +81,20 @@ The admin panel provides full management for every aspect of TaskMate:
 - Delete chores
 - Reorder chores per child
 
+#### The chore editor (v6.0.0+)
+
+Adding or editing a chore opens the editor as a **side panel** on the right, so the list stays visible behind it. On a phone it fills the screen. The same editor opens from the Chores list, the Today chore board, command search and the **New** menu.
+
+Its fields are grouped under five headings: **Basics**, **Who does it**, **When**, **Checking** and **More options**. More options holds the less-used sections: teamwork, bonus sub-tasks, NFC / QR tags, visibility and calendar, scheduled changes and weather. **Delete** sits in the footer when you're editing an existing chore, and **Esc** closes the panel. Nothing was removed from the old dialog; the fields are just grouped differently.
+
+![The chore editor side panel](images/panel-chore-editor.png)
+
 #### Chore row actions — kebab menu (v4.2.0+)
 
 The **Chores** table collapses each row's per-row actions into a **⋮ kebab menu**. **Edit** stays inline; everything else lives in the menu:
 
 - *Parent did it (no points)*
+- *Auction an occurrence* (v6.0.0+, see [Chore Auctions](Chore-Auctions))
 - *Deactivate / Activate chore*
 - *Skip* (rotation modes)
 - *Swap* (rotation / first-come)
@@ -63,6 +113,11 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
 - Configure jackpot rewards
 - Set quantity limits and expiration dates
 - Delete rewards
+
+### Bounties, Wishlists and Auctions (v6.0.0+)
+- **Bounties** — post one-off jobs any eligible child can claim, and follow them through Active, Waiting approval and History. See [Bounty Board](Bounty-Board)
+- **Wishlists** — approve or decline children's wishes, record family pledges and fulfil funded wishes. See [Wishlist](Wishlist)
+- **Auctions** — put one day of an unpopular chore up for sealed bids. See [Chore Auctions](Chore-Auctions)
 
 ### Penalty & Bonus Management
 - Create, edit, and delete penalty/bonus definitions
@@ -85,6 +140,9 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
   - Time-of-day boundaries (morning/afternoon/evening/night windows)
   - Default card design selector (see [Card Design Styles](Card-Design-Styles))
   - Show IDs toggle (see below)
+  - **Setup wizard** (v6.0.0+) — run the guided setup again to add more. See [Setup Wizard](Setup-Wizard)
+  - **Recaps** (v6.0.0+) — how often each child gets a Wrapped-style recap. See [Recaps](Recaps)
+  - **Surprise inspections** (v6.0.0+) — the bonus, window and random daily pick. See [Surprise Inspections](Surprise-Inspections)
 
 ### Badge Management
 - View built-in badge catalogue with enable/disable toggles
@@ -223,6 +281,7 @@ All management — children, chores, rewards, penalties/bonuses, task groups, se
 ## Related
 
 - [Getting Started](Getting-Started) — initial setup
+- [Setup Wizard](Setup-Wizard) — the guided setup with chores suggested by age
 - [Settings](Settings) — all configurable settings
 - [Insights](Insights) — fairness, friction, week-ahead and health reports
 - [Printable Weekly Chart](Printable-Weekly-Chart) — a fridge-ready A4 chore chart
