@@ -234,9 +234,9 @@ All auction events carry `auction_id`, `chore_id`, `chore_name`, `occurrence` (t
 | `taskmate_auction_closed` | `price` — bidding closed; `child_id` is the winner (empty when nobody bid) and `price` the winning price |
 | `taskmate_auction_cancelled` | The auction was cancelled (`child_id` empty) |
 
-> Several of these share a name with a v6.0.0 notification type (`taskmate_streak_freeze_used`, `taskmate_bounty_posted`, `taskmate_wish_pledged`, `taskmate_inspection_started`, `taskmate_inspection_passed`, `taskmate_auction_opened`). When the matching notification is sent as well, the event arrives a second time with a `recipients` list. Add the condition `{{ trigger.event.data.recipients is not defined }}` to react only to the feature's own event. See [Notifications](Notifications#bus-events).
+> Since v6.1.0 each of these events fires once. When the matching notification is also sent, the notification system fires a separate `taskmate_<type>_notification` event (e.g. `taskmate_bounty_posted_notification`) carrying the `recipients` list. See [Notifications](Notifications#bus-events).
 
-> Notification-type events (`taskmate_pending_chore_approval`, `taskmate_badge_earned`, `taskmate_weekly_digest`, …) carry an extra `recipients` list and are documented in [Notifications](Notifications#bus-events).
+> Notification-type events (`taskmate_pending_chore_approval`, `taskmate_badge_earned_notification`, `taskmate_weekly_digest`, …) carry an extra `recipients` list and are documented in [Notifications](Notifications#bus-events).
 
 ### Example — react to a celebration with lights
 

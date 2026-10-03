@@ -36,6 +36,8 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `family_goal` | object | (v4.4.0) Shared co-op [family goal](Family-Goals) state (`enabled`, `name`, `target`, `progress`, `reward`, `achieved`) |
 | `season_month` | string | (v4.4.0) Current leaderboard season month, `YYYY-MM`. See [Leaderboard Seasons](Leaderboard-Seasons) |
 | `season_champions` | list | (v4.4.0) Past monthly leaderboard champions (newest first, up to 12) |
+| `companion_entities` | dict | (v6.1.0) Where each companion sensor really lives: role (`chores`, `rewards`, `activity`, `bounties`, `auctions`, `chore_board`, …) → entity ID. Cards use it to find sensors that Home Assistant created with an area prefix or that you renamed. Not recorded in history |
+| `badge_entities` | dict | (v6.1.0) Child ID → that child's badges sensor entity ID. Not recorded in history |
 | Settings mirrors | various | `streak_reset_mode`, `weekend_multiplier`, `streak_milestones_enabled`, `streak_milestones`, `perfect_week_enabled`, `perfect_week_bonus`, and (v6.0.0) `streak_freeze_max`, `streak_freeze_earn_every` |
 
 > **Note:** Heavy lists (`chores`, `rewards`, `todays_completions`, `recent_completions`, `recent_transactions`, `pending_reward_claims`, `pool_allocations`) have been moved to companion sensors (`sensor.taskmate_chores`, `sensor.taskmate_rewards`, `sensor.taskmate_activity`). Cards merge them transparently via the `__taskmate_attrs` helper. See [Sensor Reference](Sensor-Reference) for full details.
@@ -184,6 +186,7 @@ The overview sensor's heavy data has been split across companion sensors to stay
 | `sensor.taskmate_incentives` | Penalty + bonus count | `penalties`, `bonuses`, `task_groups` |
 | `sensor.taskmate_bounties` | Open bounty count | (v6.0.0) `bounties` — the [bounty board](Bounty-Board): live bounties plus the last 24 hours' completed ones |
 | `sensor.taskmate_auctions` | Open auction count | (v6.0.0) `auctions` — open and recently closed [auctions](Chore-Auctions): bid counts and results only, never bid amounts |
+| `sensor.taskmate_chore_board` | Chores still to do today | (v6.1.0) `chore_board` — today's board for every child, as shown on the panel's Today page and the [Chore Board card](Dashboard-Cards#chore-board-card). Not recorded in history |
 
 See [Sensor Reference](Sensor-Reference) for full attribute details.
 

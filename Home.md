@@ -102,7 +102,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 
 | Topic | Description |
 |-------|-------------|
-| [Dashboard Cards](Dashboard-Cards) | All 26 Lovelace cards |
+| [Dashboard Cards](Dashboard-Cards) | All 27 Lovelace cards |
 | [Routine Mode](Routine-Mode) | Guided one-task-at-a-time flow for morning and bedtime |
 | [Kiosk Mode](Kiosk-Mode) | A full-screen card for a shared wall tablet, with optional PINs |
 | [Watch Complications](Watch-Complications) | Chores left, points and streak on an Apple Watch or Wear OS watch |
@@ -185,6 +185,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **6.0.0**  
+Current: **6.1.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT

@@ -1,4 +1,4 @@
-TaskMate includes 26 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 27 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -818,6 +818,39 @@ header_color: "#5e35b1"
 - The child only ever sees their own bid, how many bids are in, and the winning price once bidding closes
 - Changing a bid is allowed until it closes, but moves it to the back of the queue for tie-breaks
 - Auctions are opened by parents on the admin panel's **Auctions** page
+
+---
+
+## Chore Board Card
+
+![Chore Board Card](images/chore-board-card.png)
+
+**(v6.1.0)** **Purpose:** The admin panel's **Today** board on a dashboard. Every child's chores for today in one grid, with time periods down the side and children across the top. Good on a shared kitchen tablet.
+
+**Default header colour:** Indigo `#3f51b5`
+
+```yaml
+type: custom:taskmate-chore-board-card
+entity: sensor.taskmate_overview
+children:                     # optional — child IDs to show (default: all)
+  - a8c8376a
+default_view: today           # optional — today | week
+show_week: true               # optional — show the "This week" tab
+tap_to_complete: true         # optional — false gives a view-only board
+show_legend: true             # optional — status key under the board
+hide_done_periods: false      # optional — hide a time period once all its chores are done
+title: Chore board            # optional
+header_color: "#3f51b5"
+```
+
+**Behaviour:**
+- Each child's column header shows done/total for today. Each chore shows its status: **done** (green), **awaiting approval** (amber), **to do** or **missed** (red). Chores with a daily limit show progress like `1/3`
+- **Tap a to-do or missed chore** to complete it for that child. If the chore has a button entity the card presses it, so automations on the button fire; otherwise it calls `taskmate.complete_chore`. The chore's completion sound plays and a toast offers **Undo** (a parent's Undo rejects the completion; a child can undo inside their [undo window](Child-Undo-Window))
+- Done and awaiting-approval chips can't be tapped, so a passing tap can't undo anyone's chore
+- Photo, timed, open-ended and teamwork chores carry a small icon and can't be finished from the board. Tapping one says to finish it on the child's card
+- **This week** shows each child's done/total for the last 7 days. Days before TaskMate started recording show as grey
+- With a single child in `children`, the card becomes a simple list grouped by time of day with a progress bar
+- Reads `sensor.taskmate_chore_board`, so it works on a non-admin login such as a wall tablet
 
 ---
 

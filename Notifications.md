@@ -405,29 +405,30 @@ Every notification fires a Home Assistant bus event, even if the master toggle i
 
 ### Notification-Type Event Names
 
-Each notification type fires a matching `taskmate_<type_id>` event:
+Each notification type fires a matching `taskmate_<type_id>` event, except the 11 types marked † below. Their feature already fires a `taskmate_<type_id>` event of its own, so since **v6.1.0** the notification system fires `taskmate_<type_id>_notification` for them instead:
 
 | Event | Fired When |
 |-------|------------|
 | `taskmate_bedtime_reminder` | Bedtime reminder dispatched |
 | `taskmate_streak_at_risk` | Streak at risk alert dispatched |
 | `taskmate_all_chores_done` | Child finished all chores |
-| `taskmate_badge_earned` | Badge awarded to a child |
+| `taskmate_badge_earned_notification` † | Badge awarded to a child |
 | `taskmate_pending_chore_approval` | Chore completion awaiting approval |
 | `taskmate_pending_reward_claim` | Reward claim awaiting approval |
 | `taskmate_streak_milestone` | Streak milestone reached |
-| `taskmate_level_up` | Child gained an XP level |
-| `taskmate_celebration` | A notable moment (level-up, quest/challenge complete, …) |
+| `taskmate_level_up_notification` † | Child gained an XP level |
+| `taskmate_celebration_notification` † | A notable moment (level-up, quest/challenge complete, …) |
 | `taskmate_weekly_digest` | Weekly digest dispatched |
 | `taskmate_mandatory_reminder` | Mandatory-chore nudge sent to a child |
 | `taskmate_mandatory_parent_alert` | Mandatory chore still undone after the parent delay |
 | `taskmate_monthly_report` | Monthly report dispatched |
-| `taskmate_season_champion` | Previous month's leaderboard champion announced |
-| `taskmate_family_goal_reached` | Combined family points reached the goal |
-| `taskmate_birthday`, `taskmate_streak_freeze_used`, `taskmate_presence_arrival`, `taskmate_item_rejected`, `taskmate_recap_ready`, `taskmate_bounty_posted`, `taskmate_bounty_claim_lapsing`, `taskmate_wish_requested`, `taskmate_wish_pledged`, `taskmate_inspection_started`, `taskmate_inspection_passed`, `taskmate_inspection_reminder`, `taskmate_auction_opened`, `taskmate_auction_closing`, `taskmate_auction_result` | (v6.0.0) The matching notification was dispatched |
+| `taskmate_season_champion_notification` † | Previous month's leaderboard champion announced |
+| `taskmate_family_goal_reached_notification` † | Combined family points reached the goal |
+| `taskmate_birthday`, `taskmate_presence_arrival`, `taskmate_item_rejected`, `taskmate_recap_ready`, `taskmate_bounty_claim_lapsing`, `taskmate_wish_requested`, `taskmate_inspection_reminder`, `taskmate_auction_closing`, `taskmate_auction_result` | (v6.0.0) The matching notification was dispatched |
+| `taskmate_streak_freeze_used_notification` †, `taskmate_bounty_posted_notification` †, `taskmate_wish_pledged_notification` †, `taskmate_inspection_started_notification` †, `taskmate_inspection_passed_notification` †, `taskmate_auction_opened_notification` † | (v6.0.0) The matching notification was dispatched |
 | `taskmate_custom_notification` | Custom notification dispatched |
 
-> **Same name, two events.** Six v6.0.0 notification types share their name with an event the feature fires itself: `taskmate_streak_freeze_used`, `taskmate_bounty_posted`, `taskmate_wish_pledged`, `taskmate_inspection_started`, `taskmate_inspection_passed` and `taskmate_auction_opened`. When the feature also sends that notification, the event arrives twice: once from the feature (no `recipients` field, see [Automations](Automations#v600-events)) and once from the notification system (with `recipients`, empty if the type is switched off). To react only once, add a template condition such as `{{ trigger.event.data.recipients is not defined }}`.
+> **† Renamed in v6.1.0.** Before v6.1.0 these 11 notification events used the same name as the feature's own event, so an automation on, say, `taskmate_level_up` ran twice whenever the notification was sent. Now the feature event (no `recipients`, see [Automations](Automations)) fires once, and the notification event has the `_notification` suffix. If an automation reads `recipients` from one of these, trigger it on the `_notification` event. A `recipients is not defined` condition added to filter out the duplicate can be removed.
 
 ### Event Data
 

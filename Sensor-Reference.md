@@ -510,6 +510,25 @@ Penalties and bonuses catalogue.
 
 ---
 
+## sensor.taskmate_chore_board
+
+(v6.1.0) Today's chore board for every child: the same data as the admin panel's **Today** page, readable by any user. Feeds the [Chore Board card](Dashboard-Cards#chore-board-card).
+
+| Property | Value |
+|----------|-------|
+| State | Number of chores still to do today, across all children |
+| Icon | `mdi:view-grid-outline` |
+
+The state is handy in automations, e.g. a bedtime announcement when it isn't `0`.
+
+### Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `chore_board` | object | Today's board (time periods, and each child's chores with their status: done, awaiting approval, to do or missed) plus the last 7 days' done/total per child. Rebuilt at midnight. Not recorded in history |
+
+---
+
 ## Per-Child Sensors
 
 Each child gets two sensors:
