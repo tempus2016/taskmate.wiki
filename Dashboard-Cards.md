@@ -59,6 +59,27 @@ Everything else is optional and can be added later as you explore:
 3. Select a card and configure via the visual editor, or use YAML
  
 All cards default to `entity: sensor.taskmate_overview` — leave it as-is unless you have renamed the entity.
+
+### Shared kids' dashboards: `show_parent_actions` (v6.2.0)
+
+On a tablet or shared screen the children use, a parent account often stays signed in. Normally the cards then offer that parent's controls to whoever taps them, so a child could, say, undo a finished chore long after their own [undo window](Child-Undo-Window) has closed.
+
+Set `show_parent_actions: false` on a card and it behaves exactly as it would for a child, whoever is signed in. It defaults to `true`, and the switch is also in each card's visual editor as **Show parent actions**.
+
+| Card | With `show_parent_actions: false` |
+|------|-----------------------------------|
+| [Child](#child-card) | Tapping a done chore (or a done bonus sub-task) uses the child's own undo window. Outside it, the card says "Only a parent can undo a completed chore." |
+| [Chore Board](#chore-board-card) | The same: **Undo** follows the child's undo window |
+| [Overview](#overview-card) | Child tiles don't expand to offer completing chores on the child's behalf |
+| [Bonuses](#bonuses-card) / [Penalties](#penalties-card) | No Apply buttons and no edit or manage controls |
+
+```yaml
+type: custom:taskmate-child-card
+child_id: a8c8376a
+show_parent_actions: false
+```
+
+This only changes what the card shows. Every action still goes through TaskMate's normal permission checks. The Approvals, Points and Parent Dashboard cards are for parents only, so they have no such option; leave them off a kids' dashboard. The Activity card has its own `show_undo` option.
  
 ---
  
@@ -93,6 +114,7 @@ pre_reader_labels: false      # in pre-reader mode, put the chore name back unde
 pre_reader_points: false      # in pre-reader mode, show the point value instead of stars
 default_sound: coin           # default completion sound
 undo_sound: undo              # sound when undoing
+show_parent_actions: true     # (v6.2.0) false = act as the child even when a parent is signed in
 header_color: "#9b59b6"
 ```
  
@@ -332,6 +354,7 @@ type: custom:taskmate-overview-card
 entity: sensor.taskmate_overview
 title: TaskMate
 approvals_entity: sensor.taskmate_pending_approvals  # optional — override for pending approvals count
+show_parent_actions: true     # (v6.2.0) false = tiles don't expand to complete on a child's behalf
 header_color: "#8e44ad"
 ```
  
@@ -520,6 +543,7 @@ header_color: "#b7950b"
 type: custom:taskmate-penalties-card
 entity: sensor.taskmate_overview
 title: Penalties                # optional — custom card title
+show_parent_actions: true       # (v6.2.0) false = no Apply or edit controls
 header_color: "#e74c3c"
 ```
 
@@ -545,6 +569,7 @@ See [Penalties](Penalties) for service call details and automation examples.
 type: custom:taskmate-bonuses-card
 entity: sensor.taskmate_overview
 title: Bonuses                  # optional — custom card title
+show_parent_actions: true       # (v6.2.0) false = no Apply or edit controls
 header_color: "#2e7d32"
 ```
 
@@ -706,6 +731,9 @@ show_points: true                 # points and level
 show_streak: true
 show_reward_progress: true        # next reward progress
 show_picker_progress: true        # "3 of 6 done" under each face
+play_sounds: true                 # (v6.2.0) completion and undo sounds
+show_confetti: true               # (v6.2.0) confetti on Done
+show_completion_popup: true       # (v6.2.0) "AWESOME! You did it!" popup with the points
 children:                         # optional — order and PINs; omit to show every child
   - child_id: a8c8376a
     require_pin: true
@@ -716,6 +744,7 @@ header_color: "#9b59b6"
 
 **Behaviour:**
 - The card goes back to the picker after the timeout, or straight after the all-done celebration
+- **Celebrations (v6.2.0)** — tapping **Done** plays the chore's completion sound, drops confetti and shows the "AWESOME! You did it!" popup with the points, the same as the child card. `default_sound` and `undo_sound` work as on the child card (YAML only). See [Kiosk Mode](Kiosk-Mode#celebrations)
 - **PINs** are 4 digits, set per child by a parent under **Children → Edit** in the admin panel. They are stored hashed and never appear in the card's YAML. Five wrong tries lock the keypad, for longer after each lockout. A child with no PIN goes straight in
 - Photo, timed and open-ended chores are shown greyed out under "Do these on your phone" and don't stop "all done"
 - There are no parent controls and no reward claiming on the kiosk
@@ -840,6 +869,7 @@ tap_to_complete: true         # optional — false gives a view-only board
 show_legend: true             # optional — status key under the board
 hide_done_periods: false      # optional — hide a time period once all its chores are done
 title: Chore board            # optional
+show_parent_actions: true     # optional (v6.2.0) — false = Undo follows the child's undo window
 header_color: "#3f51b5"
 ```
 

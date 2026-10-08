@@ -150,13 +150,15 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 | `time_category` | string | morning / afternoon / evening / night / anytime |
 | `schedule_mode` | string | `specific_days` / `recurring` / `one_shot` |
 | `daily_limit` | int | Max completions per day (omitted when 1) |
+| `weekly_target` | int | Completions needed per week, see [Weekly Targets](Weekly-Targets) (omitted when 0) |
+| `weekly_target_bonus` | int | (v6.2.0) Bonus paid when the weekly target is reached. Only emitted when `weekly_target` is set and the bonus is non-zero |
 | `claim_allowance_minutes` | int | Grace minutes past the period end during which the chore stays claimable (omitted when 0) |
 | `assigned_to` | list | List of child IDs (empty = all children) |
 | `completion_sound` | string | Sound name (omitted when default `coin`) |
 | `due_days` | list | Scheduled days for `specific_days` mode (omitted when empty) |
-| `recurrence` | string | `every_2_days` / `weekly` / `every_2_weeks` / `monthly` / `every_3_months` / `every_6_months` (omitted when `weekly`) |
+| `recurrence` | string | `every_2_days` / `weekly` / `every_2_weeks` / `monthly` / `every_3_months` / `every_6_months`, or `every_<N>_days` (N = 2–365, v6.2.0) for a custom [Every N days](Chore-Scheduling#every-n-days-custom) chore (omitted when `weekly`) |
 | `recurrence_day` | string | Day-of-week anchor for recurring weekly/fortnightly (omitted when empty) |
-| `recurrence_start` | string | ISO date anchor for `every_2_days` recurrence (omitted when empty) |
+| `recurrence_start` | string | ISO date anchor for `every_2_days` / `every_<N>_days` recurrence (omitted when empty) |
 | `visibility_entity` / `visibility_operator` / `visibility_state` | string | Dynamic visibility guard — emitted together when `visibility_entity` is set. See [Dynamic Chore Visibility](Dynamic-Chore-Visibility) |
 | `requires_approval` | bool | Whether parent approval is needed (omitted when `true` — default) |
 | `assignment_mode` | string | `everyone` / `alternating` / `random` / `balanced` / `first_come` / `unassigned`. See [Chore Scheduling](Chore-Scheduling) |

@@ -39,11 +39,35 @@ TaskMate automatically uses your Home Assistant language setting. There is no se
 - **Dashboard cards** — all card titles, button labels, status messages, empty states, and tooltips
 - **Admin panel** — all management screens, forms, and labels (v3.6.2+)
 - **Service descriptions** — shown in Developer Tools when browsing services
+- **Push notifications** (v6.2.0) — message text and action buttons. See [Push Notifications](#push-notifications) below
 
 ### What Does Not Get Translated
 
 - **Your data** — child names, chore names, reward names, and descriptions are entered by you and displayed as-is
 - **Points currency name** — this is set by you during setup (e.g. "Stars", "Coins") and is not translated
+- **Custom notifications** — the message you write for a [custom notification](Notifications#custom-notifications) is sent exactly as written
+
+---
+
+## Push Notifications
+
+> **New in v6.2.0**
+
+TaskMate's push notifications are written in Home Assistant's **server** language, set under **Settings → System → General**. This is separate from the language in your user profile, which the cards and panel follow. Pushes are built on the server and go to several people at once, so they use the household's language.
+
+What's translated:
+
+- Every built-in notification message (approvals, reminders, badges, streaks, auctions, inspections, recaps, celebrations, …)
+- The **Approve** / **Reject** buttons, the reject reply box and its "Reason (optional)" placeholder
+- The "Open the TaskMate panel to approve or reject." hint sent to Telegram, email and other non-mobile backends
+- Auction results, weekly digest and monthly report lines, and lists of names ("Malia, Vaiha und Alex")
+- Month and weekday names in dates, for example in the monthly report, the season champion and auction dates
+- The `message` of the `taskmate_celebration` event, so automations that speak it use your language
+- The sample names in a **Send test** push
+
+A regional language falls back to its base language (Swiss German `de-CH` uses German). If a message has no translation, it goes out in English, so a notification is always readable. A change of language takes effect straight away, with no restart.
+
+Action button identifiers stay the same in every language, so existing automations and notifications already on phones keep working.
 
 ---
 
@@ -74,3 +98,4 @@ To add a new language or improve an existing translation, submit a pull request 
 
 - [Installation](Installation) — initial setup
 - [Getting Started](Getting-Started) — first-time configuration
+- [Notifications](Notifications) — notification types and messages

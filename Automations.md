@@ -101,6 +101,7 @@ TaskMate fires Home Assistant bus events for most state changes. Trigger your ow
 | `taskmate_chore_approved` | `child_id`, `chore_id`, `completion_id`, `timestamp` |
 | `taskmate_chore_rejected` | `child_id`, `child_name`, `chore_id`, `chore_name`, `completion_id`, `reason` (v6.0.0, empty when none was given), `timestamp` |
 | `taskmate_swap_approved` | `chore_id`, `requester_id`, `from_child_id`, `timestamp` |
+| `taskmate_weekly_target_reached` | `child_id`, `child_name`, `chore_id`, `chore_name`, `target`, `bonus`, `timestamp` — (v6.2.0) a child's approved completions reached a chore's [weekly target](Weekly-Targets#weekly-target-bonus) and the bonus was paid. Only fires on chores with a bonus set, once per child, chore and week |
 
 ### Rewards
 

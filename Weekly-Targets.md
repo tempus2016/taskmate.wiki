@@ -23,8 +23,44 @@ The count is worked out from completions every time it's needed, never stored. N
 | Field | Default | Description |
 |-------|---------|-------------|
 | **Weekly target** | `0` | How many times a week this must be done. `0` = off, the chore behaves exactly as before. |
+| **Weekly target bonus** | `0` | *(v6.2.0)* Extra points paid once the target is reached. `0` = no bonus. See [Weekly Target Bonus](#weekly-target-bonus) below. |
 
-That's the whole feature — one number. Everything else about the chore stays as it is.
+The target is one number, and the bonus is optional. Everything else about the chore stays as it is.
+
+The weekly target fields sit under the day buttons, so they show when the chore's **Schedule mode** is *Specific days*.
+
+---
+
+## Weekly Target Bonus
+
+> **New in v6.2.0**
+
+A weekly target can carry a reward for hitting it. Set **Weekly target bonus** and the child gets those extra points once they reach the target, on top of the normal points for each completion.
+
+![The Weekly target and Weekly target bonus fields in the chore editor](images/weekly-target-bonus-editor.png)
+
+*Example:* **Brush teeth**, weekly target 7, bonus 10. Each brush pays its usual points, and at 7/7 the child gets **+10** once.
+
+### When it's paid
+
+- **On approval.** A pending completion still counts towards the target, but the bonus is only paid once enough completions are **approved** to reach it. On a chore that doesn't need approval, that is the tap that fills the quota. On one that does, it is when you approve the last completion needed.
+- **Once per week.** Each child can earn it once per chore per week (Monday to Sunday).
+- **For the week the work was done.** Approving last Sunday's completion on a Monday settles *last* week's bonus. This week's bonus is still there to earn.
+- [Bonus sub-tasks](Bonus-Subtasks) don't count towards the target.
+
+The payment shows in the child's history as its own line, **Weekly target bonus: Brush teeth**. It can't be undone on its own from the panel or the activity card, because that would leave the week marked as paid. Undo or reject the completion instead (see below).
+
+### When it's taken back
+
+If an undone approval, a rejection or a [child undo](Child-Undo-Window) drops the week back below the target, the bonus is refunded automatically. It shows as **Weekly target bonus reversed: Brush teeth**. Once the child is back at the target, they can earn it again.
+
+### What the child sees
+
+When a tap on the [child card](Dashboard-Cards#child-card) fills the quota on a chore that doesn't need approval, the celebration popup adds a line: **🎉 Weekly target reached! +10**.
+
+### For automations
+
+Reaching the target fires a `taskmate_weekly_target_reached` event (see [Automations](Automations#chores)) and a medium (tier 2) [celebration](Celebrations) of kind `weekly_target_reached`. If you've turned on celebration notifications, that covers it too.
 
 ---
 
@@ -78,3 +114,4 @@ Anything where the requirement is a weekly minimum rather than a particular day.
 - [Chore Scheduling](Chore-Scheduling) — specific days, recurring, rotation and first-come
 - [Mandatory Chores](Mandatory-Chores) — must-do chores with late penalties
 - [Challenges](Challenges) — the other Monday-anchored weekly system
+- [Celebrations](Celebrations) — the `weekly_target_reached` celebration

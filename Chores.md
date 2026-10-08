@@ -18,7 +18,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Points** | `10` | Stars earned when the chore is completed and approved. A parent can override this per approval — see [Open-Ended Chores](Open-Ended-Chores). |
 | **Difficulty** | `medium` | `easy` / `medium` / `hard` — scales the awarded points by the tier multiplier. See [Difficulty Tiers](Difficulty-Tiers). |
 | **Time of Day** | `anytime` | Groups the chore into a time slot — controls which child card instance shows it |
-| **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window. `one_shot` — single-use task, valid for one day only. See [Chore Scheduling](Chore-Scheduling). |
+| **Scheduling Mode** | `specific_days` | `specific_days` — appear on selected days. `recurring` — rolling recurrence window (every 2 days to every 6 months, or a custom every N days from v6.2.0). `one_shot` — single-use task, valid for one day only. See [Chore Scheduling](Chore-Scheduling). |
 | **Due Days** | none | Days of the week this chore is scheduled — see below |
 | **Assigned To** | all children | Which children this chore belongs to — leave empty for all |
 | **Depends On** | none | Prerequisite chores (`depends_on`); this chore stays locked until they're all approved for the child today. See [Chore Dependencies](Chore-Dependencies). |
@@ -32,6 +32,7 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Late Penalty** | `0` | Points subtracted when completed after the due time |
 | **Daily Limit** | `1` | How many times per day this chore can be completed |
 | **Weekly Target** | `0` | How many times a *week* this must be done, on any of its days. `0` = off — see [Weekly Targets](Weekly-Targets) |
+| **Weekly Target Bonus** | `0` | *(v6.2.0)* Extra points paid once a week when the weekly target is reached. `0` = no bonus — see [Weekly Target Bonus](Weekly-Targets#weekly-target-bonus) |
 | **Completion Sound** | `coin` | Sound played when ticked off on the child card |
 | **Claim Allowance** | `0` min | Grace period (in minutes) after the time window ends during which the chore can still be completed |
 | **Assignment Mode** | `everyone` | How the chore is distributed among assigned children — see [Assignment Modes](#assignment-modes) below |

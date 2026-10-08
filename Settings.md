@@ -9,7 +9,7 @@ All TaskMate settings are configured via the **TaskMate** panel → **Settings**
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
 | **Points Currency Name** | `Stars` | — | Display name for the points currency (Stars, Coins, Bucks, Tokens, etc.). Shown on all cards and notifications. |
-| **Points Currency Icon** | `mdi:star` | Any MDI icon | Icon shown next to point values throughout the UI. |
+| **Points Currency Icon** | `mdi:star` | Any MDI icon | Icon shown next to point values throughout the UI. Since v6.2.0 the icon and name are used everywhere points appear, including bounties, auctions and every card, instead of a fixed star or "pts". |
 | **Weekend Points Multiplier** | `2.0` | 1.0–5.0 | Multiplier applied to chore points on Saturday and Sunday. Set `1.0` to disable. Formula: `weekend_bonus = round(base_points × (multiplier − 1.0))`. The bonus is logged as a separate transaction. |
 | **Streak Reset Mode** | `reset` | `reset` / `pause` | What happens when a child misses a day. **Reset**: streak goes back to 0. **Pause**: streak freezes and resumes on the next completion. |
 | **Streak Milestone Bonuses** | `on` | on / off | Master toggle for streak milestone point bonuses. |

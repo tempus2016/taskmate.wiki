@@ -15,6 +15,7 @@ The following moments fire a celebration, each with a tier set by how big a deal
 | **Perfect week** | 3 (epic) | See [Bonus Points](Bonus-Points) |
 | **Quest completed** | 3 (epic) | See [Quests](Quests) |
 | **Challenge completed** | 2 (medium) | See [Challenges](Challenges) |
+| **Weekly target reached** | 2 (medium) | v6.2.0. Only on chores with a weekly target bonus. See [Weekly Targets](Weekly-Targets#weekly-target-bonus) |
 
 ---
 
@@ -40,12 +41,14 @@ Every celebration fires a single `taskmate_celebration` bus event. This is the i
 |-------|-------------|
 | `child_id` | The child the celebration is for |
 | `child_name` | The child's name |
-| `kind` | The moment type: `level_up`, `streak_milestone`, `perfect_week`, `quest_completed`, `challenge_completed` |
+| `kind` | The moment type: `level_up`, `streak_milestone`, `perfect_week`, `quest_completed`, `challenge_completed`, `weekly_target_reached` |
 | `tier` | `1` (small), `2` (medium), or `3` (epic) |
 | `message` | A ready-made human-readable message |
 | `timestamp` | ISO timestamp |
 
-Some kinds add extras, e.g. `level`, `days`, `bonus`, or `quest_id` / `challenge_id`, depending on the moment.
+Some kinds add extras, e.g. `level`, `days`, `bonus`, or `quest_id` / `challenge_id` / `chore_id`, depending on the moment.
+
+Since v6.2.0 the `message` is written in Home Assistant's language (**Settings → System → General**), so a TTS automation that speaks it talks in your language too. See [Localization](Localization#push-notifications).
 
 ### The celebration notification (opt-in)
 
@@ -62,9 +65,13 @@ Configure both in the **Admin Panel → Settings** tab. Notifications still rout
 
 ---
 
-## On-screen Celebration (Child Card)
+## On-screen Celebration (Child and Kiosk Cards)
 
 Separately from the celebration funnel, the [child card](Dashboard-Cards) plays its own on-screen flourish — a confetti burst and a completion sound — when a child ticks off a chore, and a pop/shimmer highlight when they earn a badge. This is local card feedback for the child in front of the screen; it is driven by the card itself, not by the `taskmate_celebration` event.
+
+When a tick-off reaches a chore's [weekly target](Weekly-Targets#weekly-target-bonus) on a chore that doesn't need approval, the popup adds **🎉 Weekly target reached! +N** (v6.2.0).
+
+Since v6.2.0 the [Kiosk card](Kiosk-Mode#celebrations) gives the same feedback when a child taps **Done**: the chore's sound, confetti and the "AWESOME! You did it!" popup.
 
 ---
 
@@ -108,4 +115,6 @@ actions:
 - [Quests](Quests) and [Challenges](Challenges) — completions fire celebrations
 - [Notifications](Notifications) — routing for the `celebration` notification type
 - [Dashboard Cards](Dashboard-Cards) — the child card's on-screen confetti
+- [Kiosk Mode](Kiosk-Mode) — the same celebrations on a shared tablet
+- [Weekly Targets](Weekly-Targets) — the weekly target bonus
 - [Completion Sounds](Completion-Sounds) — the per-chore sound played on a tick-off

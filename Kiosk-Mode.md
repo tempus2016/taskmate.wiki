@@ -53,9 +53,31 @@ The card works best in a **Panel** view, so it fills the screen. The full-screen
 | `show_streak` | boolean | `true` | Streak in the child's view |
 | `show_reward_progress` | boolean | `true` | Progress towards the next reward |
 | `show_picker_progress` | boolean | `true` | "3 of 6 done" under each face on the picker |
+| `play_sounds` | boolean | `true` | *(v6.2.0)* Play the chore's completion sound on **Done**, and the undo sound on an undo |
+| `show_confetti` | boolean | `true` | *(v6.2.0)* Confetti over the card on **Done** |
+| `show_completion_popup` | boolean | `true` | *(v6.2.0)* The "AWESOME! You did it!" popup with the points earned |
+| `default_sound` | string | `coin` | *(v6.2.0)* Sound for chores without their own. YAML only, same as the child card |
+| `undo_sound` | string | `undo` | *(v6.2.0)* Sound played when a child undoes a chore. YAML only, same as the child card |
 | `children` | list | all children | Which children appear on the picker, in order. Each entry is `child_id` plus an optional `require_pin` (default `true`) |
 
 Leave `children` out and every child is shown (guest profiles excepted), with a PIN asked for wherever one is set. The visual editor lists each child with a tick box to show or hide them, up/down arrows to set the order, and a **Require PIN** switch. That switch is greyed out ("No PIN set — goes straight in") until you give the child a PIN.
+
+---
+
+## Celebrations
+
+> **New in v6.2.0**
+
+Tapping **Done** on the kiosk gets the same reward as on the [child card](Dashboard-Cards#child-card):
+
+- **Sound.** The chore's own [completion sound](Completion-Sounds), built-in or uploaded. Chores without one play `default_sound` (a coin, unless you change it).
+- **Confetti** over the card.
+- **A popup**: "AWESOME! You did it!" with the points earned. It closes by itself after 2.5 seconds, or on a tap. If that chore was the child's last one, the "all done" celebration takes over instead.
+- **Undo** plays the undo sound, but only once the undo has actually gone through.
+
+Nothing celebrates if the tick doesn't go through. On a device set to reduce motion, there is no confetti and the popup appears without animating.
+
+Each of the three can be switched off in the card's visual editor (**Sounds**, **Confetti**, **Celebration popup**) or in YAML. See [Configuration](#configuration).
 
 ---
 
@@ -113,4 +135,5 @@ When the kiosk isn't allowed to act for a child, their face shows **Ask a grown-
 - [Children](Children) — where kiosk PINs are set
 - [Routine Mode](Routine-Mode) — a guided, one-chore-at-a-time view for a single child
 - [Card Design Styles](Card-Design-Styles) — the six designs the kiosk follows
+- [Celebrations](Celebrations) — on-screen celebrations and the celebration event
 - [Parent Access](Parent-Access) — linked accounts and parent permissions

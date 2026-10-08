@@ -166,7 +166,14 @@ For [Chore Auctions](Chore-Auctions). **Auction Opened** and **Auction Closing**
 
 ## Notification Messages
 
-Each built-in type has a fixed message template:
+Each built-in type has a fixed message template. The English wording is shown below.
+
+**Your language (v6.2.0).** Push notifications follow Home Assistant's language, set under **Settings → System → General**, the same as the cards and the admin panel. That covers every built-in message, the **Approve** / **Reject** buttons and the reject reason box, the "Open the TaskMate panel…" hint for non-mobile backends, celebration and recap messages, auction results, the weekly digest and monthly report lines, and month and weekday names in dates. A German household gets, for example:
+
+> Alex hat „Spülmaschine ausräumen“ erledigt (+5 Punkte) – wartet auf Freigabe.
+> Buttons: **Genehmigen / Ablehnen**
+
+Changing Home Assistant's language takes effect straight away, with no restart. Where a language has no translation for a message, it goes out in English. Your own [custom notifications](#custom-notifications) are sent exactly as you wrote them. See [Localization](Localization#push-notifications) for the list of languages.
 
 | Type | Message |
 |------|---------|
@@ -205,7 +212,7 @@ Each built-in type has a fixed message template:
 
 ## Testing a Notification
 
-To confirm that a notification type is routed correctly without waiting for the real trigger, use the **test notification** feature. It sends a sample message to that type's enabled recipients **ignoring the master on/off toggle**, so you can verify routing before you switch the type on. The sample message is prefixed with `[TEST] ` and filled with placeholder data (child "Alex", chore "Tidy room", and so on). A test send does **not** fire a bus event.
+To confirm that a notification type is routed correctly without waiting for the real trigger, use the **test notification** feature. It sends a sample message to that type's enabled recipients **ignoring the master on/off toggle**, so you can verify routing before you switch the type on. The sample message is prefixed with `[TEST] ` and filled with placeholder data (child "Alex", chore "Tidy room", and so on). Since v6.2.0 the sample names are in your language too. A test send does **not** fire a bus event.
 
 Each notification type row in the **Admin Panel → Notifications** tab has a **Send test** button. You can also call the service directly:
 
@@ -230,7 +237,7 @@ The `pending_chore_approval` and `pending_reward_claim` types send actionable no
 - **Approve** — approve the pending item directly from the notification
 - **Reject** — reject the pending item
 
-Action identifiers follow the format `TASKMATE_APPROVE_{entry_id}` and `TASKMATE_REJECT_{entry_id}`.
+Action identifiers follow the format `TASKMATE_APPROVE_{entry_id}` and `TASKMATE_REJECT_{entry_id}`. Since v6.2.0 the button labels follow Home Assistant's language; the identifiers don't change, so automations that listen for them keep working.
 
 **Reject with a reason (v6.0.0).** Tapping **Reject** opens a text box on the phone ("Reason (optional)"). Whatever you type is saved as the [reject reason](Reject-Reasons) and shown to the child; sending it empty is a plain reject.
 
@@ -377,7 +384,7 @@ Parents can create their own scheduled notifications for anything not covered by
 | Field | Description |
 |-------|-------------|
 | **Name** | Display name (e.g. "Homework Reminder") |
-| **Message Template** | Text with `{child_name}` and `{time}` placeholders |
+| **Message Template** | Text with `{child_name}` and `{time}` placeholders. Sent as written, never translated |
 | **Time** | Scheduled dispatch time in `HH:MM` format |
 | **Day Mask** | Which days of the week this notification fires (Mon–Sun toggles) |
 | **Recipients** | Which children and/or parents receive it |

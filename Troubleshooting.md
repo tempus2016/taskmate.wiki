@@ -33,6 +33,14 @@ JavaScript is failing to parse. Usually caused by a corrupted or outdated JS fil
  
 ---
  
+## Child Card Blank on an Older iPhone or iPad
+
+On iOS 15 (Safari 16.3 and older, including the Home Assistant companion app on those devices), the Child Card showed nothing from v6.0.0 to v6.1.0, while the other cards still worked.
+
+**Fix:** update TaskMate to **v6.2.0** or later, then hard refresh or restart the companion app.
+
+---
+
 ## Resources Keep Disappearing After Restart
  
 This was a known issue that has been fixed across two releases:

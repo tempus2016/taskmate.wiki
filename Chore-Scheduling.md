@@ -30,8 +30,9 @@ The chore has a rolling recurrence window. Once completed, it cannot be done aga
 | Field | Applies To | Description |
 |---|---|---|
 | **Recurrence** | All | How often the chore can be completed |
+| **Repeat every (days)** | Every N days (custom) | *(v6.2.0)* The interval, a whole number of days from 2 to 365. Replaces the Day of Week field when this option is picked. |
 | **Day of Week** | Weekly, Every 2 Weeks | Pin to a specific day. Leave empty for any day. |
-| **Start Date** | Every 2 Days | Anchor date for the rhythm. Leave empty for today. |
+| **Start Date** | Every 2 Days, Every N days | Anchor date for the rhythm. See [Every N Days](#every-n-days-custom) for how it works. |
 | **First Occurrence** | All | Available immediately or wait for first scheduled occurrence |
  
 ### Recurrence Windows
@@ -39,12 +40,30 @@ The chore has a rolling recurrence window. Once completed, it cannot be done aga
 | Option | Window |
 |---|---|
 | Every 2 days | 2 days from last completion date |
+| Every N days (custom) | N days from last completion date, N from 2 to 365 (v6.2.0) |
 | Weekly | 7 days from last completion date |
 | Every 2 weeks | 14 days from last completion date |
 | Monthly | 30 days from last completion date |
 | Every 3 months | 90 days from last completion date |
 | Every 6 months | 180 days from last completion date |
  
+### Every N Days (custom)
+
+> **New in v6.2.0**
+
+When none of the fixed options fit, pick **Every N days (custom)** and set **Repeat every (days)** to any whole number from **2 to 365**: towels every 3 days, plants every 5, a deep clean every 10.
+
+![Every N days (custom) with Repeat every (days) set to 5](images/every-n-days-editor.png)
+
+**TaskMate panel → Chores → edit a chore → Schedule mode: Recurring → Recurrence: Every N days (custom) → Repeat every (days)**
+
+- **No start date:** the chore opens again N days after it was last done, so the rhythm moves with the child.
+- **With a start date:** the chore is pinned to fixed days, the start date and every N days after it (5 Oct, 10 Oct, 15 Oct, …). Before the start date it stays locked. Once it has been done, it only opens again on one of those days, and can be done once that day.
+
+The panel won't save a number outside 2–365 and shows a message instead. *Every 2 days* is the same thing as *Every N days* with N = 2. The Chores list shows the schedule as "Every 5 days", and so does the child card.
+
+> The Start date field is still labelled *(every-2-days only)* in the editor. It applies to Every N days too.
+
 Windows are **midnight-rounded** — if completed at 7pm Wednesday, the window starts from Wednesday midnight. A weekly chore completed Wednesday is available again the following Wednesday from midnight.
  
 ### First Occurrence Mode
@@ -58,7 +77,7 @@ When a recurring chore is first created (no completions yet):
  
 For **Weekly/Every 2 Weeks** with a Day of Week set — "wait" means locked until that day of the week arrives.
  
-For **Every 2 Days** with a Start Date — "wait" means locked until the start date.
+For **Every 2 Days** or **Every N days** with a Start Date, the chore is locked until the start date (whatever this setting says).
  
 For **Monthly and longer** — "wait" means locked for the full window from creation date before first use.
  
@@ -228,9 +247,9 @@ Each chore in `sensor.taskmate_overview` → `chores` exposes:
 | Attribute | Description |
 |-----------|-------------|
 | `schedule_mode` | `specific_days`, `recurring`, or `one_shot` |
-| `recurrence` | e.g. `weekly`, `every_2_weeks` |
+| `recurrence` | e.g. `weekly`, `every_2_weeks`, or `every_5_days` for a custom Every N days chore (v6.2.0) |
 | `recurrence_day` | e.g. `tuesday` (if pinned) |
-| `recurrence_start` | ISO date anchor (Every 2 Days) |
+| `recurrence_start` | ISO date anchor (Every 2 Days / Every N days) |
 | `first_occurrence_mode` | `available_immediately` or `wait_for_first_occurrence` |
 | `enabled` | `true` / `false` — whether the chore is active (one-shot soft-disable) |
 | `disabled_for` | List of child IDs this chore is individually disabled for |

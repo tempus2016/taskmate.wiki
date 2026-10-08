@@ -24,7 +24,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Mandatory Chores](Mandatory-Chores) | Must-do chores with parent-reviewed late penalties |
 | [Difficulty Tiers](Difficulty-Tiers) | Easy / medium / hard tiers with a points multiplier |
 | [Timed Tasks](Timed-Tasks) | Duration-based chores with start/pause/stop timers |
-| [Weekly Targets](Weekly-Targets) | "Three times this week, any day" quotas on a chore |
+| [Weekly Targets](Weekly-Targets) | "Three times this week, any day" quotas on a chore, with an optional bonus for hitting them |
 | [Task Groups](Task-Groups) | Coordinate rotation chores with sticky or spread policies |
 | [Bonus Subtasks](Bonus-Subtasks) | Optional extra-credit tasks within a chore |
 | [Photo Proof](Photo-Proof) | Require a photo as evidence before approval |
@@ -185,6 +185,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **6.1.0**  
+Current: **6.2.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT
