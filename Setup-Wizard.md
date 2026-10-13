@@ -1,4 +1,4 @@
-The **setup wizard** gets a new family from an empty panel to a working chore chart in a few minutes. You add your children with an age or birthday, tick from chores suggested for their age, pick some starter rewards, and it creates the lot in one go, along with a ready-made **Family chores** dashboard. You can run it again at any time to add more; it never deletes or changes anything you already have.
+The **setup wizard** gets a new family from an empty panel to a working chore chart in a few minutes. You add your children with an age or birthday, tick from chores suggested for their age, pick some starter rewards, and it creates the lot in one go, along with [ready-made dashboards](Ready-Made-Dashboards) for the kids, the parents or a wall tablet. You can run it again at any time to add more; it never deletes or changes anything you already have.
 
 ![Picking chores suggested for each child's age](images/wizard-chores.png)
 
@@ -33,7 +33,7 @@ Add each child with a name plus one of:
 - **just the age**, or
 - **rather not say**, and pick an age group by hand.
 
-Choose an avatar icon and a colour, and a preview shows their card header. The colour becomes their card's header on the Family chores dashboard.
+Choose an avatar icon and a colour, and a preview shows their card header. The colour becomes their card's header on the Kids dashboard.
 
 ![Adding children in the setup wizard](images/wizard-children.png)
 
@@ -50,21 +50,38 @@ Suggestions are grouped by age: **3–5**, **6–8**, **9–12** and **13+**, 32
 
 Starter rewards in three tiers: **Small treats**, **Worth saving for** and **Big goals**. Each shows roughly how often it could be earned with the chores you picked. Adjust the costs, or add your own. Costs are fixed.
 
-### 5. Review
+### 5. Dashboards
 
-A summary per child, plus three choices:
+> **New in v6.3.0.** Replaces the old "Create a Family chores dashboard" switch.
+
+Pick any, all or none of the three [ready-made dashboards](Ready-Made-Dashboards): **Kids** (ticked by default), **Parents** and **Wall tablet**. Each ticked one shows its options: the Kids layout and **Hide parent buttons**, **Admins only** for Parents, and the chore board tab for the wall tablet. An address that's already in use is never overwritten.
+
+![The Dashboards step](images/wizard-dashboards.png)
+
+You can make more at any time from **Settings → Ready-made dashboards**.
+
+### 6. Review
+
+A summary per child and the dashboards you picked, plus two choices:
 
 | Choice | Default | What it does |
 |--------|---------|--------------|
 | **Chores that need a parent's OK** | Big jobs (4+) | None, big jobs worth 4 points or more, or all |
-| **Create a "Family chores" dashboard** | on | One child card per child plus a rewards card. Skipped if a dashboard already exists at that address; never overwrites |
 | **Tell me when something needs approving** | on | Switches on the approval notifications if they're off. Never switches anything off |
 
 ![The review step](images/wizard-review.png)
 
-### 6. Done
+### 7. Done
 
-**Add everything** on the review step creates it all in one go, and the Done step confirms what was added, with a link to the new dashboard. Everything is checked before anything is written, so a mistake leaves nothing half-created.
+**Add everything** on the review step creates it all in one go, and the Done step confirms what was added. Each dashboard is listed with an **Open** button, and any that already existed are noted as left alone. Everything is checked before anything is written, so a mistake leaves nothing half-created.
+
+---
+
+## Just the Dashboards
+
+Already set up and only after the dashboards? Run the wizard, untick any chores and rewards it suggests, and tick the dashboards you want. The Review step says "Nothing new for the family this time: just the dashboards you picked", and nothing else in TaskMate is changed.
+
+A draft saved by an older version carries over: its "Family chores" switch becomes the Kids dashboard.
 
 ---
 
@@ -88,6 +105,7 @@ A child's age group can also be set by hand under **Children → Edit → Age gr
 
 ## Related
 
+- [Ready-Made Dashboards](Ready-Made-Dashboards) — the dashboard presets, also in Settings
 - [Getting Started](Getting-Started) — setting TaskMate up by hand
 - [Template Packs](Template-Packs) — the built-in and shareable chore packs
 - [Children](Children) — editing children, birthdays and age groups

@@ -141,6 +141,7 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
   - Default card design selector (see [Card Design Styles](Card-Design-Styles))
   - Show IDs toggle (see below)
   - **Setup wizard** (v6.0.0+) — run the guided setup again to add more. See [Setup Wizard](Setup-Wizard)
+  - **Ready-made dashboards** (v6.3.0+) — create a Kids, Parents or Wall tablet dashboard filled in with your family. See [Ready-Made Dashboards](Ready-Made-Dashboards)
   - **Recaps** (v6.0.0+) — how often each child gets a Wrapped-style recap. See [Recaps](Recaps)
   - **Surprise inspections** (v6.0.0+) — the bonus, window and random daily pick. See [Surprise Inspections](Surprise-Inspections)
 

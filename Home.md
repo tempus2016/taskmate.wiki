@@ -11,6 +11,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Installation](Installation) | How to install via HACS or manually |
 | [Getting Started](Getting-Started) | First-time setup walkthrough |
 | [Setup Wizard](Setup-Wizard) | A guided start: add children, pick age-suggested chores and starter rewards |
+| [Ready-Made Dashboards](Ready-Made-Dashboards) | Dashboards for the kids, the parents and a wall tablet, built from your family in one click |
 | [Admin Panel](Admin-Panel) | Management dashboard in the HA sidebar, with a Today home page |
 | [Children](Children) | Managing children, levels, and avatars |
 | [Settings](Settings) | All configurable settings in one place |
@@ -104,7 +105,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 |-------|-------------|
 | [Dashboard Cards](Dashboard-Cards) | All 27 Lovelace cards |
 | [Routine Mode](Routine-Mode) | Guided one-task-at-a-time flow for morning and bedtime |
-| [Kiosk Mode](Kiosk-Mode) | A full-screen card for a shared wall tablet, with optional PINs |
+| [Kiosk Mode](Kiosk-Mode) | A full-screen card for a shared wall tablet, with optional PINs and bounties |
 | [Watch Complications](Watch-Complications) | Chores left, points and streak on an Apple Watch or Wear OS watch |
 | [Pre-Reader Mode](Pre-Reader-Mode) | Picture-only child card for children who can't read yet |
 | [Card Design Styles](Card-Design-Styles) | Per-card visual themes: Classic, Playroom, Console, Clean Pro, Accessible |
@@ -185,6 +186,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **6.2.1**  
+Current: **6.3.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT

@@ -734,6 +734,7 @@ show_picker_progress: true        # "3 of 6 done" under each face
 play_sounds: true                 # (v6.2.0) completion and undo sounds
 show_confetti: true               # (v6.2.0) confetti on Done
 show_completion_popup: true       # (v6.2.0) "AWESOME! You did it!" popup with the points
+show_bounties: false              # (v6.3.0) Bounty Board section: claim, finish and give back bounties
 children:                         # optional — order and PINs; omit to show every child
   - child_id: a8c8376a
     require_pin: true
@@ -747,6 +748,7 @@ header_color: "#9b59b6"
 - **Celebrations (v6.2.0)** — tapping **Done** plays the chore's completion sound, drops confetti and shows the "AWESOME! You did it!" popup with the points, the same as the child card. `default_sound` and `undo_sound` work as on the child card (YAML only). See [Kiosk Mode](Kiosk-Mode#celebrations)
 - **PINs** are 4 digits, set per child by a parent under **Children → Edit** in the admin panel. They are stored hashed and never appear in the card's YAML. Five wrong tries lock the keypad, for longer after each lockout. A child with no PIN goes straight in
 - Photo, timed and open-ended chores are shown greyed out under "Do these on your phone" and don't stop "all done"
+- **Bounties (v6.3.0)** — with `show_bounties: true` a child can claim, finish (with a photo from the tablet if one is needed) and give back bounties. Off by default. See [Kiosk Mode](Kiosk-Mode#bounties)
 - There are no parent controls and no reward claiming on the kiosk
 - If "Require a linked account per child" is on, the tablet shows "Ask a grown-up" rather than getting around it
 

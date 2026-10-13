@@ -316,7 +316,11 @@ Set under **Children → Edit** for each child, not globally.
 
 ### Setup Wizard (v6.0.0)
 
-**Settings → Run setup wizard** opens the [Setup Wizard](Setup-Wizard) again at any time (it is also in the command search, **Ctrl K**). It only ever adds children, chores and rewards; it never deletes anything.
+**Settings → Run setup wizard** opens the [Setup Wizard](Setup-Wizard) again at any time (it is also in the command search, **Ctrl K**). It only ever adds children, chores, rewards and dashboards; it never deletes anything.
+
+### Ready-Made Dashboards (v6.3.0)
+
+**Settings → Ready-made dashboards** creates a Kids, Parents or Wall tablet dashboard filled in with your children (also in the command search, **Ctrl K**). An existing dashboard is never overwritten. See [Ready-Made Dashboards](Ready-Made-Dashboards).
 
 ## Where Settings Apply
 

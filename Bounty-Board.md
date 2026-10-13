@@ -61,6 +61,8 @@ Each child gets their own view of the board. The card shows:
 - Jobs **waiting for approval**, with an undo while the [child undo window](Child-Undo-Window) allows
 - **Recently completed** bounties from the last 24 hours
 
+Children can also claim and finish bounties on the shared wall tablet: switch on **Bounty Board** in the [kiosk card](Kiosk-Mode#bounties) *(v6.3.0)*.
+
 ### Adding the card
 
 ```yaml
@@ -125,5 +127,6 @@ Every step fires a `taskmate_bounty_*` event you can automate on: `posted`, `upd
 - [Chore Auctions](Chore-Auctions) — the other way to shift a job nobody wants
 - [Chores](Chores) — regular, recurring jobs
 - [Photo Proof](Photo-Proof) — how evidence photos work
+- [Kiosk Mode](Kiosk-Mode#bounties) — bounties on the shared wall tablet
 - [Managing Rewards](Managing-Rewards) — the approval queue
 - [Automations](Automations) — every TaskMate bus event

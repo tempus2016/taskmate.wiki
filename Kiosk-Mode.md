@@ -58,6 +58,7 @@ The card works best in a **Panel** view, so it fills the screen. The full-screen
 | `show_completion_popup` | boolean | `true` | *(v6.2.0)* The "AWESOME! You did it!" popup with the points earned |
 | `default_sound` | string | `coin` | *(v6.2.0)* Sound for chores without their own. YAML only, same as the child card |
 | `undo_sound` | string | `undo` | *(v6.2.0)* Sound played when a child undoes a chore. YAML only, same as the child card |
+| `show_bounties` | boolean | `false` | *(v6.3.0)* A **Bounty Board** section in the child's view, where they can claim and finish bounties. See [Bounties](#bounties) |
 | `children` | list | all children | Which children appear on the picker, in order. Each entry is `child_id` plus an optional `require_pin` (default `true`) |
 
 Leave `children` out and every child is shown (guest profiles excepted), with a PIN asked for wherever one is set. The visual editor lists each child with a tick box to show or hide them, up/down arrows to set the order, and a **Require PIN** switch. That switch is greyed out ("No PIN set — goes straight in") until you give the child a PIN.
@@ -78,6 +79,24 @@ Tapping **Done** on the kiosk gets the same reward as on the [child card](Dashbo
 Nothing celebrates if the tick doesn't go through. On a device set to reduce motion, there is no confetti and the popup appears without animating.
 
 Each of the three can be switched off in the card's visual editor (**Sounds**, **Confetti**, **Celebration popup**) or in YAML. See [Configuration](#configuration).
+
+---
+
+## Bounties
+
+> **New in v6.3.0**
+
+Switch on **Bounty Board** in the card's visual editor (or `show_bounties: true` in YAML) and the [bounty board](Bounty-Board) appears in each child's view, under today's chores.
+
+![The Bounty Board on the kiosk: one bounty a sibling is on, one open to claim](images/kiosk-bounties.png)
+
+- **Claim.** A child can claim an open bounty they're eligible for. A confirm tells them how long they'll have to finish it. While they hold a claim, the other Claim buttons are greyed out ("Finish your bounty first").
+- **Done!** sends the job to your approval queue, with the completion sound, confetti and a "Nice work!" note.
+- **Photo bounties.** For a bounty that needs [photo proof](Photo-Proof), Done opens "Show us the finished job". The child takes the photo on the tablet and it's attached to the completion. The child chooses the camera, because a wall-mounted tablet's rear camera usually faces the wall.
+- **Give back** returns a claimed bounty to the board. **Undo** takes back a finished one within the [child undo window](Child-Undo-Window).
+- **Siblings.** A bounty a sibling has claimed shows greyed out ("Malia is on it", with the time until it's back on the board). Bounties the child can't claim, and siblings' finished ones, are hidden.
+
+Bounties don't count towards the done/total ring, so the "all done" celebration still happens when today's chores are finished. While the camera is open the idle countdown pauses for up to 2 minutes. A photo that arrives after the kiosk has locked still counts for the child who took it.
 
 ---
 
@@ -136,4 +155,6 @@ When the kiosk isn't allowed to act for a child, their face shows **Ask a grown-
 - [Routine Mode](Routine-Mode) — a guided, one-chore-at-a-time view for a single child
 - [Card Design Styles](Card-Design-Styles) — the six designs the kiosk follows
 - [Celebrations](Celebrations) — on-screen celebrations and the celebration event
+- [Bounty Board](Bounty-Board) — posting bounties and the rules for claiming them
+- [Ready-Made Dashboards](Ready-Made-Dashboards) — a wall tablet dashboard with the kiosk, built for you
 - [Parent Access](Parent-Access) — linked accounts and parent permissions
