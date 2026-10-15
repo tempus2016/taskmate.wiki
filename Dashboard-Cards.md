@@ -916,7 +916,7 @@ child_id: a8c8376a            # optional — leave out for every child, side by 
 reward_id: abc123             # optional — default: the cheapest reward not yet affordable
 goal: reward                  # optional — reward | week
 title: Ellie's chart          # optional — default "{name}'s Sticker Chart"
-columns: 4                    # optional — stickers per row, 2–6
+columns: 4                    # optional — job tiles per row, 2–6
 show_today: true              # optional — the "Today: x / y jobs done" line
 show_claim: true              # optional — the Claim button
 allow_undo: true              # optional — press and hold to take a sticker back (parents only)

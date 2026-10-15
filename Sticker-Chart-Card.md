@@ -78,7 +78,7 @@ Set `goal: week` (**What the stickers count towards → This week's jobs** in th
 | `reward_id` | automatic | The reward to save for. Automatic aims at the cheapest reward the child can't afford yet |
 | `goal` | `reward` | `reward` or `week` — what the stickers and blocks count towards |
 | `title` | "{name}'s Sticker Chart" | Heading above each chart |
-| `columns` | `4` | Stickers per row, 2–6 |
+| `columns` | `4` | Job tiles per row, 2–6 |
 | `show_today` | `true` | Show the "Today: x / y jobs done" line |
 | `show_claim` | `true` | Show the Claim button |
 | `allow_undo` | `true` | Press and hold a sticker to take it back (parents only) |
