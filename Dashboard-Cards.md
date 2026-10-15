@@ -1,4 +1,4 @@
-TaskMate includes 27 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 28 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -49,6 +49,7 @@ Everything else is optional and can be added later as you explore:
 | Wishlist Card | Letting a child save towards things they want |
 | Recap Card | A "Wrapped"-style story of a child's week, month or year |
 | Auction Card | Letting a child bid on auctioned chores |
+| Sticker Chart Card | A young child's whole day as stickers to tap, with stars filling towards a reward |
 
 ---
 
@@ -80,6 +81,22 @@ show_parent_actions: false
 ```
 
 This only changes what the card shows. Every action still goes through TaskMate's normal permission checks. The Approvals, Points and Parent Dashboard cards are for parents only, so they have no such option; leave them off a kids' dashboard. The Activity card has its own `show_undo` option.
+ 
+### Adult profiles: `show_adults` (v6.4.0)
+
+Cards that list the whole family leave [adult profiles](Adult-Profiles) out by default. Set `show_adults: true` to include them, listed after the children. The **Show adults** switch appears in the card editor once your family has an adult profile (on the Chore Board, set it in YAML).
+
+```yaml
+type: custom:taskmate-leaderboard-card
+entity: sensor.taskmate_overview
+show_adults: true
+```
+
+It applies to the Leaderboard, Overview, Points, Points Display, Points Graph, Streak, Weekly, Calendar, Sticker Chart, Reward Progress, Parent Dashboard, Kiosk, Chore Board, Rewards, Bonuses, Penalties, Bounty and Auction cards. A card set to one `child_id` always shows that profile, adult or not. See [Adult Profiles](Adult-Profiles#which-cards) for what each card leaves out.
+
+### Child photos (v6.4.0)
+
+When a child has a [photo](Children#child-photos), every card shows it in place of their avatar icon. There is nothing to configure on the card.
  
 ---
  
@@ -883,6 +900,37 @@ header_color: "#3f51b5"
 - **This week** shows each child's done/total for the last 7 days. Days before TaskMate started recording show as grey
 - With a single child in `children`, the card becomes a simple list grouped by time of day with a progress bar
 - Reads `sensor.taskmate_chore_board`, so it works on a non-admin login such as a wall tablet
+
+---
+
+## Sticker Chart Card
+
+![Sticker Chart Card](images/sticker-chart-card.png)
+
+**(v6.4.0)** **Purpose:** A young child's whole day as stickers to tap. Every job due today is a big tile, the points they've saved show as a row of stickers, and blocks fill towards the reward they're saving for. Made for a wall tablet. See [Sticker Chart Card](Sticker-Chart-Card) for the full guide.
+
+```yaml
+type: custom:taskmate-sticker-chart-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # optional — leave out for every child, side by side
+reward_id: abc123             # optional — default: the cheapest reward not yet affordable
+goal: reward                  # optional — reward | week
+title: Ellie's chart          # optional — default "{name}'s Sticker Chart"
+columns: 4                    # optional — stickers per row, 2–6
+show_today: true              # optional — the "Today: x / y jobs done" line
+show_claim: true              # optional — the Claim button
+allow_undo: true              # optional — press and hold to take a sticker back (parents only)
+sound: true                   # optional — play the chore's completion sound
+show_adults: false            # optional (v6.4.0) — include adult profiles
+```
+
+**Behaviour:**
+- **Tap** a job to mark it done, through the chore's button entity if it has one. A celebration pops up, and a bigger one when the day is finished
+- **Press and hold** a done job to undo it. Only a parent can
+- Jobs waiting for approval show amber with ⏳. Photo-proof jobs show 📷 and are finished on the child card; open-ended chores aren't shown
+- **Claim** needs two taps, and the claim goes to a parent for approval
+- `goal: week` makes the stickers and blocks count this week's points against everything the week's jobs could pay, instead of the reward
+- The same chart powers the admin panel's [Log a past job](Logging-Past-Jobs) dialog
 
 ---
 

@@ -59,6 +59,7 @@ Each entry in the `children` array:
 | `id` | string | Child's unique ID |
 | `name` | string | Child's display name |
 | `avatar` | string | MDI icon (the child's currently selected avatar) |
+| `avatar_image` | string | (v6.4.0) The child's [photo](Children#child-photos), read from their **Photo from** entity. Empty when there is none; cards then show `avatar` |
 | `level` | int | Current XP level (derived from `total_points_earned`). See [Levels and XP](Levels-and-XP) |
 | `level_progress` | int | XP earned toward the next level within the current level band |
 | `level_target` | int | XP required per level (the `level_xp_step` setting; default 100) |
@@ -72,6 +73,8 @@ Each entry in the `children` array:
 | `current_streak` | int | Current consecutive day streak |
 | `best_streak` | int | Best streak ever |
 | `season_points` | int | (v4.4.0) Points earned this leaderboard season (current month). See [Leaderboard Seasons](Leaderboard-Seasons) |
+| `week_points_earned` | int | (v6.4.0) Approved chore points since Monday, bonus sub-tasks excluded |
+| `week_points_available` | int | (v6.4.0) The most this week's scheduled chores could pay: every scheduled chore at its daily limit across Monday–Sunday, with the weekend and birthday multipliers, without vacation days; a weekly-target chore adds its target × points once. Rotation chores aren't counted, so `week_points_earned` can run past it. Read by the [Sticker Chart](Sticker-Chart-Card)'s week goal |
 | `chore_order` | list | Custom chore display order |
 | `last_completion_date` | string | ISO date of last completion |
 | `streak_paused` | bool | Whether streak is paused |
@@ -84,6 +87,7 @@ Each entry in the `children` array:
 | `avatar_options` | list | The [avatar catalogue](Avatars) resolved for this child — each entry has `id`, `label`, `icon`, `unlocked`, `requirement` (human-readable unlock condition) |
 | `is_guest` | bool | (v5.0.0) Present only for [guest profiles](Guest-Child-Profiles) |
 | `guest_expires_on` | string | (v5.0.0) ISO date the guest profile is archived; present only for guests |
+| `is_adult` | bool | (v6.4.0) `true` for an [adult profile](Adult-Profiles); present only for adults |
 | `roulette` | object | (v5.0.0) Today's [roulette](Chore-Roulette) pick and `spins_left`; present only while roulette is enabled |
 | `birthday` | object | (v6.0.0) Present only on the child's [birthday](Birthday-Mode): `multiplier` (float), `age` (int, when the birth year is known) and `chores_off: true` when the birthday day off is on |
 | `streak_freezes` | int | (v6.0.0) [Streak freeze](Streak-Freezes) tokens the child holds. Present only while streak freezes are switched on, so `0` means "none left" rather than "not in use" |
@@ -542,19 +546,21 @@ Each child gets two sensors:
 | `child_id` | string | Child ID |
 | `child_name` | string | Display name |
 | `avatar` | string | MDI icon |
+| `avatar_image` | string | (v6.4.0) The child's [photo](Children#child-photos), or empty |
 | `total_points_earned` | int | Lifetime points earned |
 | `total_chores_completed` | int | Lifetime completions |
 | `current_streak` | int | Current consecutive day streak |
 | `best_streak` | int | Best streak ever |
 | `career_score` | int | Long-term score (`total_points_earned − total_penalties_received`) |
 
-**`sensor.{child_name}_stats`** — State: total chores completed. State class: `total`.
+**`sensor.{child_name}_stats`** — State: total chores completed. State class: `total`. From v6.4.0 its entity picture is the child's [photo](Children#child-photos) when they have one.
 
 | Attribute | Type | Description |
 |-----------|------|-------------|
 | `child_id` | string | Child ID |
 | `child_name` | string | Display name |
 | `avatar` | string | MDI icon |
+| `avatar_image` | string | (v6.4.0) The child's [photo](Children#child-photos), or empty |
 | `points` | int | Current points balance |
 | `total_points_earned` | int | Lifetime points earned |
 | `total_chores_completed` | int | Lifetime completions |
@@ -610,6 +616,9 @@ Each child gets two sensors:
 | `earned` | list | Array of earned badge objects, each with `badge_id`, `name`, `icon`, `tier`, `earned_at`, `manually_awarded` (bool), `silent` (bool) |
 | `available` | list | Array of not-yet-earned applicable badges, each with `badge_id`, `name`, `icon`, `tier`, `progress_pct`, `criteria_summary` |
 | `total_badges` | int | Number of badges applicable to this child (earned + locked) |
+| `child_name` | string | (v6.4.0) Whose badges these are |
+| `child_avatar` | string | (v6.4.0) The child's MDI icon |
+| `avatar_image` | string | (v6.4.0) The child's [photo](Children#child-photos), or empty |
 
 See [Achievement Badges](Achievement-Badges) for full details.
 

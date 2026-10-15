@@ -49,6 +49,8 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `id` | string | Stable child ID |
 | `name` | string | Display name |
 | `avatar` | string | MDI icon (currently selected avatar) |
+| `avatar_image` | string | (v6.4.0) The child's [photo](Children#child-photos), from their **Photo from** entity. Empty when there is none; cards then show `avatar` |
+| `is_adult` | bool | (v6.4.0) `true` for an [adult profile](Adult-Profiles). Present only for adults |
 | `level` | int | (v4.0+) XP level derived from `total_points_earned`. See [Levels and XP](Levels-and-XP) |
 | `level_progress` | int | (v4.0+) XP into the current level band |
 | `level_target` | int | (v4.0+) XP per level (`level_xp_step`, default 100) |
@@ -62,6 +64,8 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `current_streak` | int | Current consecutive-day streak |
 | `best_streak` | int | Highest streak achieved |
 | `season_points` | int | (v4.4.0) Points earned this leaderboard season (current month). See [Leaderboard Seasons](Leaderboard-Seasons) |
+| `week_points_earned` | int | (v6.4.0) Approved chore points since Monday (bonus sub-tasks excluded). Used by the [Sticker Chart](Sticker-Chart-Card)'s week goal |
+| `week_points_available` | int | (v6.4.0) The most this week's scheduled chores could pay, with the weekend multiplier and without vacation days. Rotation chores aren't counted, so `week_points_earned` can run past it |
 | `last_completion_date` | string \| null | ISO date of last completion |
 | `streak_paused` | bool | `true` if streak is currently paused |
 | `streak_milestones_achieved` | list[int] | Streak milestones unlocked |
@@ -165,8 +169,8 @@ Attributes include `pending_chore_completions`, `pending_reward_claims`, `pendin
 
 Each child gets two sensors created at onboarding:
 
-- **`sensor.taskmate_<child_name>_points`** — state is current gross balance; attributes include `child_id`, `child_name`, `avatar`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`
-- **`sensor.taskmate_<child_name>_stats`** — state is total chores completed; attributes include `child_id`, `child_name`, `avatar`, `points`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`, `assigned_chores` (list of today's assigned chores), `chore_order`
+- **`sensor.taskmate_<child_name>_points`** — state is current gross balance; attributes include `child_id`, `child_name`, `avatar`, `avatar_image` (v6.4.0), `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`
+- **`sensor.taskmate_<child_name>_stats`** — state is total chores completed; attributes include `child_id`, `child_name`, `avatar`, `avatar_image` (v6.4.0), `points`, `total_points_earned`, `total_chores_completed`, `current_streak`, `best_streak`, `assigned_chores` (list of today's assigned chores), `chore_order`. From v6.4.0 the stats sensor's entity picture is the child's [photo](Children#child-photos) when they have one
 
 (v6.0.0) Two more per child:
 

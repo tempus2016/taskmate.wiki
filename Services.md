@@ -28,6 +28,7 @@ Mark a chore as completed by a child.
 | `photo_url` |  | — | Optional evidence photo URL/path attached to the completion. Required in spirit when the chore has [photo proof](Photo-Proof) enabled. |
 | `note` |  | — | The child's own description of what they did (v5.7.0, #832). **Required** when the chore is [open-ended](Open-Ended-Chores). Trimmed to 200 characters. |
 | `suggested_points` |  | `0` | What the child reckons the work was worth (v5.7.0, #832). A hint for the approving parent — it awards nothing on its own. Clamped to 0–999. |
+| `completed_date` |  | — | (v6.4.0) Log the job for an earlier day that was done but not ticked: up to 7 days back, not today. Parents only (an HA admin or a [TaskMate parent](Parent-Access); automations are allowed). Approved straight away and left out of the streak. See [Logging Past Jobs](Logging-Past-Jobs). |
 
 ```yaml
 service: taskmate.complete_chore
@@ -39,6 +40,18 @@ data:
 ```
 
 > **Note:** `as_parent: true` records the completion under the parent (`__parent__`) and skips the approval queue. A chore with `require_photo` enabled always routes to approval so the photo can be reviewed.
+
+Logging a job done on an earlier day (v6.4.0):
+
+```yaml
+service: taskmate.complete_chore
+data:
+  chore_id: 8a3b2c1d4e5f6789
+  child_id: ef19c56175c14bd9
+  completed_date: "2026-10-13"
+```
+
+The day's daily limit and the week's [weekly target](Weekly-Targets) still apply. The call is refused, with a message saying why, for a day the chore wasn't due, a vacation day, a rotation, teamwork or open-ended chore, or a day it was won at auction. An [adult profile](Adult-Profiles)'s own completions are always approved straight away, with or without `completed_date`.
 
 ### `taskmate.approve_chore`
 Approve a completed chore and award points.

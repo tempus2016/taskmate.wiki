@@ -13,7 +13,8 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Setup Wizard](Setup-Wizard) | A guided start: add children, pick age-suggested chores and starter rewards |
 | [Ready-Made Dashboards](Ready-Made-Dashboards) | Dashboards for the kids, the parents and a wall tablet, built from your family in one click |
 | [Admin Panel](Admin-Panel) | Management dashboard in the HA sidebar, with a Today home page |
-| [Children](Children) | Managing children, levels, and avatars |
+| [Children](Children) | Managing children, levels, avatars and photos |
+| [Adult Profiles](Adult-Profiles) | Profiles for parents who log their own chores, approved straight away and kept off the kids' cards |
 | [Settings](Settings) | All configurable settings in one place |
 
 ## Chores
@@ -48,6 +49,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Reject Reasons](Reject-Reasons) | Tell the child why a chore or reward was sent back |
 | [Surprise Inspections](Surprise-Inspections) | Spot-check a recently approved chore and pay a bonus if it passes |
 | [Child Undo Window](Child-Undo-Window) | Let children take back their own chore tap within a set time |
+| [Logging Past Jobs](Logging-Past-Jobs) | Record a job done on an earlier day that nobody ticked |
 
 ## Points, Rewards & Economy
 
@@ -103,9 +105,10 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 
 | Topic | Description |
 |-------|-------------|
-| [Dashboard Cards](Dashboard-Cards) | All 27 Lovelace cards |
+| [Dashboard Cards](Dashboard-Cards) | All 28 Lovelace cards |
 | [Routine Mode](Routine-Mode) | Guided one-task-at-a-time flow for morning and bedtime |
 | [Kiosk Mode](Kiosk-Mode) | A full-screen card for a shared wall tablet, with optional PINs and bounties |
+| [Sticker Chart Card](Sticker-Chart-Card) | Today's jobs as stickers to tap, with stars filling towards a reward |
 | [Watch Complications](Watch-Complications) | Chores left, points and streak on an Apple Watch or Wear OS watch |
 | [Pre-Reader Mode](Pre-Reader-Mode) | Picture-only child card for children who can't read yet |
 | [Card Design Styles](Card-Design-Styles) | Per-card visual themes: Classic, Playroom, Console, Clean Pro, Accessible |
@@ -186,6 +189,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **6.3.0**  
+Current: **6.4.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT

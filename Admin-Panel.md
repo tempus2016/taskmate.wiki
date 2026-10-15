@@ -69,6 +69,9 @@ The admin panel provides full management for every aspect of TaskMate:
 ### Child Management
 - Add new children with name and avatar
 - Edit existing children (name, avatar, availability entities)
+- Show a child's **photo** from their person entity instead of an icon (v6.4.0+, see [Children](Children#child-photos))
+- Mark a profile as an **adult** with the **Adult profile** switch (v6.4.0+, see [Adult Profiles](Adult-Profiles))
+- **Log a past job** for a job done on an earlier day that nobody ticked (v6.4.0+, see [Logging Past Jobs](Logging-Past-Jobs))
 - Remove children
 - Set a **Kiosk PIN** for the shared wall tablet (v6.0.0+, see [Kiosk Mode](Kiosk-Mode))
 - View child stats (points, streaks, completions)
