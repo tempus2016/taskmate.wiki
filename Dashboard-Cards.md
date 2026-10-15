@@ -92,7 +92,7 @@ entity: sensor.taskmate_overview
 show_adults: true
 ```
 
-It applies to the Leaderboard, Overview, Points, Points Display, Points Graph, Streak, Weekly, Calendar, Sticker Chart, Reward Progress, Parent Dashboard, Kiosk, Chore Board, Rewards, Bonuses, Penalties, Bounty and Auction cards. A card set to one `child_id` always shows that profile, adult or not. See [Adult Profiles](Adult-Profiles#which-cards) for what each card leaves out.
+It applies to the Leaderboard, Overview, Points, Points Display, Points Graph, Streak, Weekly, Calendar, Sticker Chart, Reward Progress, Parent Dashboard, Kiosk, Chore Board, Rewards, Bonuses, Penalties and Bounty cards. A card set to one `child_id` always shows that profile, adult or not. See [Adult Profiles](Adult-Profiles#which-cards) for what each card leaves out.
 
 ### Child photos (v6.4.0)
 

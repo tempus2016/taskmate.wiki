@@ -65,11 +65,10 @@ Adults are then listed after the children. The **Show adults** switch only appea
 | [Rewards](Dashboard-Cards#rewards-card) | No tab for adults, and they're left off a reward's list of children. A [jackpot](Rewards) still shows an adult who has put points into it, so the total adds up |
 | [Bonuses](Dashboard-Cards#bonuses-card) / [Penalties](Dashboard-Cards#penalties-card) | Adults aren't offered when applying one |
 | [Bounty](Dashboard-Cards#bounty-card) | Adults aren't shown among who can claim an open bounty |
-| [Auction](Dashboard-Cards#auction-card) | Adults are left out of the family lists on the card |
 
 The **Kiosk** and **Chore Board** cards can also be given a list of children. An adult you pick in that list is always shown; the filter only applies when the card shows everyone.
 
-Cards that belong to one child (the child card, routine, badges, wishlist and recap cards) and the [Approvals card](Approvals-Card) aren't affected. The admin panel always shows everyone.
+Cards that belong to one child (the child card, routine, badges, wishlist, recap and auction cards) and the [Approvals card](Approvals-Card) aren't affected. The admin panel always shows everyone.
 
 ---
 
