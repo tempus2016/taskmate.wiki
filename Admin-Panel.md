@@ -22,6 +22,8 @@ The panel opens on **Today**, a single page that shows how the day is going and 
 - **Needs you** gathers everything waiting on a parent in one list: chore and bounty approvals, reward claims, swap requests, new wishes and open [surprise inspections](Surprise-Inspections). **Approve all** clears the chore approvals in one go.
 - **Chore board** shows each child's chores for today, grouped by time of day and marked done, awaiting approval, to do or missed. Click a chore to open its editor. The **This week** tab shows each day's done/total.
 - **Quick actions** (new chore, new bounty, give a bonus, apply a penalty) and **Recent activity**.
+- **Asked for help** *(v7.0.0)* lists each open "I'm stuck" request: who, which chore, their message and when. **On my way** marks it answered, so the child's card stops saying help is on its way. See [Help Requests](Help-Requests).
+- **Sick day** *(v7.0.0)* — the 🤒 button on each child's card gives them a sick day today (chores hidden, streak safe, no mandatory chore missed); tap it again to take it back. The card shows a **Sick day** pill, and a **Mood** pill with today's face once the child has done the [mood check-in](Mood-Check-In). See [Sick Days](Sick-Days).
 
 When there are no children yet, Today offers **Start setup** (the [Setup Wizard](Setup-Wizard)) or **Add a child myself** instead.
 
@@ -35,7 +37,7 @@ On the **desktop**, the sidebar groups sections by what you're doing, each with 
 |-------|----------|
 | **Family** | Children, Groups |
 | **Earn** | Chores, Bounties, Auctions, Quests, Challenges, Templates |
-| **Spend** | Rewards, Wishlists |
+| **Spend** | Rewards, Wishlists, Raffles (v7.0.0) |
 | **Adjust** | Bonuses, Penalties, Badges |
 | **Review** | Activity, Insights, Audit |
 | **System** | Notifications, Settings |
@@ -72,6 +74,7 @@ The admin panel provides full management for every aspect of TaskMate:
 - Show a child's **photo** from their person entity instead of an icon (v6.4.0+, see [Children](Children#child-photos))
 - Mark a profile as an **adult** with the **Adult profile** switch (v6.4.0+, see [Adult Profiles](Adult-Profiles))
 - **Log a past job** for a job done on an earlier day that nobody ticked (v6.4.0+, see [Logging Past Jobs](Logging-Past-Jobs))
+- Pick each child's **Colour** (v7.0.0+), which marks their avatar and name around the panel; *Automatic* picks one from their place in the list
 - Remove children
 - Set a **Kiosk PIN** for the shared wall tablet (v6.0.0+, see [Kiosk Mode](Kiosk-Mode))
 - View child stats (points, streaks, completions)
@@ -122,8 +125,16 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
 - **Wishlists** — approve or decline children's wishes, record family pledges and fulfil funded wishes. See [Wishlist](Wishlist)
 - **Auctions** — put one day of an unpopular chore up for sealed bids. See [Chore Auctions](Chore-Auctions)
 
+### Raffles (v7.0.0+)
+The **Raffles** tab, under **Spend**, lists every raffle with its ticket price, tickets bought per child and the result.
+- **New raffle** — name, prize, a fixed ticket price, the most tickets per child (0 = no limit), when it is drawn, and which children may take part (empty = everyone). Once anyone has bought a ticket the price can't change
+- **Draw now** picks the winner straight away instead of waiting for the draw time
+- **Call off** cancels an open raffle and refunds every ticket
+- Children buy tickets on the [Raffle card](Dashboard-Cards#raffle-card). See [Raffles](Raffles)
+
 ### Penalty & Bonus Management
 - Create, edit, and delete penalty/bonus definitions
+- *(v7.0.0)* Give a penalty a **Make it right** chore, so the child can earn some or all of it back. See [Make-It-Right Penalties](Make-It-Right-Penalties)
 - Apply penalties and bonuses to children directly
 
 ### Task Group Management
@@ -147,6 +158,9 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
   - **Ready-made dashboards** (v6.3.0+) — create a Kids, Parents or Wall tablet dashboard filled in with your family. See [Ready-Made Dashboards](Ready-Made-Dashboards)
   - **Recaps** (v6.0.0+) — how often each child gets a Wrapped-style recap. See [Recaps](Recaps)
   - **Surprise inspections** (v6.0.0+) — the bonus, window and random daily pick. See [Surprise Inspections](Surprise-Inspections)
+  - **Auto-approve after (hours)** (v7.0.0+) — approve chores nobody reviewed in time. See [Auto-Approve](Auto-Approve)
+  - **Virtual pets** (v7.0.0+) — switch pets on and tune how they grow. See [Virtual Pets](Virtual-Pets)
+  - **Personal weekly goals** (v7.0.0+) — let children set their own weekly target, and the bonus for reaching it. See [Weekly Goals](Weekly-Goals)
 
 ### Badge Management
 - View built-in badge catalogue with enable/disable toggles
@@ -160,6 +174,7 @@ This also fixed the wide-screen horizontal scrolling the old inline button row c
 - **Friction** — which chores actually get done versus how often they come up, with a suggested action per chore
 - **Week ahead** — chores and points projected across the next 7 / 14 / 28 days, including rotation
 - **Health** — configuration problems (broken dependencies, deleted children, missing entities) with a **Show me** jump to each
+- **Moods** (v7.0.0) — each child's end-of-day mood check-ins, with a count of tough days. The fairness view also shows [estimated minutes](Estimated-Minutes) when chores have them
 - See [Insights](Insights)
 
 ### Templates (v4.0.0+)
@@ -287,7 +302,9 @@ All management — children, chores, rewards, penalties/bonuses, task groups, se
 - [Getting Started](Getting-Started) — initial setup
 - [Setup Wizard](Setup-Wizard) — the guided setup with chores suggested by age
 - [Settings](Settings) — all configurable settings
-- [Insights](Insights) — fairness, friction, week-ahead and health reports
+- [Insights](Insights) — fairness, friction, week-ahead, health and mood reports
+- [Raffles](Raffles), [Help Requests](Help-Requests), [Sick Days](Sick-Days), [Make-It-Right Penalties](Make-It-Right-Penalties) — v7.0.0 features run from the panel
+- [Repairs & Diagnostics](Repairs-and-Diagnostics) — setup problems raised in Home Assistant's Settings → Repairs
 - [Printable Weekly Chart](Printable-Weekly-Chart) — a fridge-ready A4 chore chart
 - [Template Packs](Template-Packs) — export and import shareable chore-template packs
 - [Admin Audit Log](Admin-Audit-Log) — who changed what, and when

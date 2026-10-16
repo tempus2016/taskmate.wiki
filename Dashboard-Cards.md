@@ -1,4 +1,4 @@
-TaskMate includes 28 Lovelace cards. They are automatically registered as resources when the integration loads.
+TaskMate includes 30 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.
  
@@ -50,6 +50,8 @@ Everything else is optional and can be added later as you explore:
 | Recap Card | A "Wrapped"-style story of a child's week, month or year |
 | Auction Card | Letting a child bid on auctioned chores |
 | Sticker Chart Card | A young child's whole day as stickers to tap, with stars filling towards a reward |
+| Pet Card | A virtual pet that hatches and grows as the child does chores |
+| Raffle Card | Children buy raffle tickets with points, and watch the draw |
 
 ---
 
@@ -119,6 +121,10 @@ recurrence_done_mode: dim     # dim | hide | show — for recurring chores alrea
 dependency_mode: hide         # hide | dim | show — chores waiting on another to be approved
 first_come_claimed_mode: hide # hide | dim | show — first-come chores claimed by another child
 show_countdown: true          # show midnight reset countdown
+show_minutes_left: true       # (v7.0.0) "About 25 min left" from the chores' estimated minutes
+show_help_button: true        # (v7.0.0) the "I'm stuck" button on each outstanding chore
+show_mood: true               # (v7.0.0) end-of-day mood check-in once the day's chores are done
+show_weekly_goal: true        # (v7.0.0) the child's own weekly goal (needs the global setting)
 elapsed_time_mode: dim        # dim | hide | show — time-of-day chores whose window has passed
 show_description: false       # show chore description below name
 show_badges: true             # show earned badge strip below points
@@ -163,6 +169,13 @@ header_color: "#9b59b6"
 - **Inspections (v6.0.0)** — an "Inspection coming" banner (unless it's a secret check), then the result, for [surprise inspections](Surprise-Inspections). A pass plays a celebration
 - **Child undo (v6.0.0)** — with the [child undo window](Child-Undo-Window) on, a child can take back a chore they just did, without a parent
 - **Auction wins (v6.0.0)** — a chore won at [auction](Chore-Auctions) shows only on the winner's card that day, at the winning price
+- **Minutes left (v7.0.0)** — chores with [estimated minutes](Estimated-Minutes) show a `~10 mins` tag, and the card adds up what's still to do into "About 25 min left" beside the countdown. Hide the total with `show_minutes_left: false`
+- **I'm stuck (v7.0.0)** — each outstanding chore has an "I'm stuck" button that asks a parent for help without completing or skipping anything; the chore then shows "Help is on its way". Hidden with `show_help_button: false`, and always hidden in pre-reader mode. See [Help Requests](Help-Requests)
+- **Mood check-in (v7.0.0)** — once the day's chores are done, the card asks "How was your day?" with five faces. One answer per day. Hide it with `show_mood: false`. See [Mood Check-In](Mood-Check-In)
+- **Weekly goal (v7.0.0)** — while weekly goals are on in Settings, the child sets their own points target for the week and sees a progress bar towards it. Hide it with `show_weekly_goal: false`. See [Weekly Goals](Weekly-Goals)
+- **Sick day (v7.0.0)** — on a [sick day](Sick-Days) the card says "Rest up and get better" and shows no chores due; anything already ticked stays listed so it can still be undone
+- **Make it right (v7.0.0)** — after a penalty with a [make-it-right](Make-It-Right-Penalties) chore, the card says which chore to do and by when to earn points back, and that chore appears on the list even if it isn't normally due
+- **Quantity chores (v7.0.0)** — tapping a [quantity chore](Quantity-Chores) asks "How many pages?" with − / + buttons and shows what it's worth before it is sent
 - **`first_come_claimed_mode` (v5.4.0+)** controls what the rest of the pool sees once a [first-come](Chore-Scheduling#first-come-first-served) chore has been claimed: `hide` (default — the row disappears for everyone, matching pre-5.4.0 behaviour), `dim` (greyed out) or `show` (full opacity). Under `dim` and `show` the winner keeps their normal completed row with undo, and every other child gets a locked row reading *"Already done by {name}"*. Not tappable in either case
  
 **`time_category` values:**
@@ -752,6 +765,11 @@ play_sounds: true                 # (v6.2.0) completion and undo sounds
 show_confetti: true               # (v6.2.0) confetti on Done
 show_completion_popup: true       # (v6.2.0) "AWESOME! You did it!" popup with the points
 show_bounties: false              # (v6.3.0) Bounty Board section: claim, finish and give back bounties
+completed_mode: show              # (v7.0.0) show | hide — done and waiting-for-approval chores
+elapsed_time_mode: show           # (v7.0.0) show | dim | hide — time-of-day chores whose part of the day has passed
+ambient_mode: "off"               # (v7.0.0) off | progress | photos — what the picker turns into when nobody's using it
+ambient_after: 120                # (v7.0.0) seconds untouched before ambient mode starts (30–1800)
+show_raffle_draws: true           # (v7.0.0) spin the names and land on the winner when a raffle is drawn
 children:                         # optional — order and PINs; omit to show every child
   - child_id: a8c8376a
     require_pin: true
@@ -766,6 +784,12 @@ header_color: "#9b59b6"
 - **PINs** are 4 digits, set per child by a parent under **Children → Edit** in the admin panel. They are stored hashed and never appear in the card's YAML. Five wrong tries lock the keypad, for longer after each lockout. A child with no PIN goes straight in
 - Photo, timed and open-ended chores are shown greyed out under "Do these on your phone" and don't stop "all done"
 - **Bounties (v6.3.0)** — with `show_bounties: true` a child can claim, finish (with a photo from the tablet if one is needed) and give back bounties. Off by default. See [Kiosk Mode](Kiosk-Mode#bounties)
+- **Hide completed (v7.0.0)** — `completed_mode: hide` drops done and waiting chores from the list. They still count towards the "3 of 6 done" total, but can't be undone from the kiosk
+- **Missed chores (v7.0.0)** — `elapsed_time_mode: dim` greys out a morning/afternoon/evening/night chore once its part of the day has passed, and `hide` removes it. Either way it can't be ticked off and leaves the day's total. `show` (default) keeps it tappable
+- **Ambient mode (v7.0.0)** — with `ambient_mode: progress` the picker turns into a clock with every child's progress and any open raffles after `ambient_after` seconds untouched; `photos` shows a slideshow of chore photos instead. The first tap only wakes it. See [Kiosk Mode](Kiosk-Mode#ambient-mode)
+- **Offline taps (v7.0.0)** — a **Done** tapped while Home Assistant can't be reached is kept as "Waiting to send" and sent when the connection is back. See [Kiosk Mode](Kiosk-Mode#offline-taps)
+- **Raffle draws (v7.0.0)** — when a [raffle](Raffles) is drawn the tablet spins the names and lands on the winner, once per draw. Turn off with `show_raffle_draws: false`
+- Quantity chores join photo, timed and open-ended chores under "Do these on your phone"
 - There are no parent controls and no reward claiming on the kiosk
 - If "Require a linked account per child" is on, the tablet shows "Ask a grown-up" rather than getting around it
 
@@ -896,7 +920,7 @@ header_color: "#3f51b5"
 - Each child's column header shows done/total for today. Each chore shows its status: **done** (green), **awaiting approval** (amber), **to do** or **missed** (red). Chores with a daily limit show progress like `1/3`
 - **Tap a to-do or missed chore** to complete it for that child. If the chore has a button entity the card presses it, so automations on the button fire; otherwise it calls `taskmate.complete_chore`. The chore's completion sound plays and a toast offers **Undo** (a parent's Undo rejects the completion; a child can undo inside their [undo window](Child-Undo-Window))
 - Done and awaiting-approval chips can't be tapped, so a passing tap can't undo anyone's chore
-- Photo, timed, open-ended and teamwork chores carry a small icon and can't be finished from the board. Tapping one says to finish it on the child's card
+- Photo, timed, open-ended, teamwork and (v7.0.0) quantity chores carry a small icon and can't be finished from the board. Tapping one says to finish it on the child's card
 - **This week** shows each child's done/total for the last 7 days. Days before TaskMate started recording show as grey
 - With a single child in `children`, the card becomes a simple list grouped by time of day with a progress bar
 - Reads `sensor.taskmate_chore_board`, so it works on a non-admin login such as a wall tablet
@@ -927,10 +951,60 @@ show_adults: false            # optional (v6.4.0) — include adult profiles
 **Behaviour:**
 - **Tap** a job to mark it done, through the chore's button entity if it has one. A celebration pops up, and a bigger one when the day is finished
 - **Press and hold** a done job to undo it. Only a parent can
-- Jobs waiting for approval show amber with ⏳. Photo-proof jobs show 📷 and are finished on the child card; open-ended chores aren't shown
+- Jobs waiting for approval show amber with ⏳. Photo-proof jobs show 📷 and are finished on the child card; open-ended and (v7.0.0) quantity chores aren't shown
 - **Claim** needs two taps, and the claim goes to a parent for approval
 - `goal: week` makes the stickers and blocks count this week's points against everything the week's jobs could pay, instead of the reward
 - The same chart powers the admin panel's [Log a past job](Logging-Past-Jobs) dialog
+
+---
+
+## Pet Card
+
+![Pet Card](images/pet-card.png)
+
+**(v7.0.0)** **Purpose:** A child's [virtual pet](Virtual-Pets). Before adoption the card is the adoption form: pick a dragon, cat, dog, bunny, dino or unicorn and give it a name. After that the pet hatches from an egg and grows as the child does chores.
+
+**Default header colour:** Teal `#16a085`
+
+```yaml
+type: custom:taskmate-pet-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # required — whose pet this is
+title: Sparky                 # optional — default: the pet's name
+header_color: "#16a085"
+```
+
+**Behaviour:**
+- The pet grows from egg to baby, little, big and fully grown. A bar shows how far it is to the next step
+- It is happy on days the child does a chore, proud of a streak, and sleepy after a missed day or two. Nothing is ever lost: a sleepy pet perks up with the next chore
+- Accessories (bow, top hat, scarf, crown) unlock as the child goes up [levels](Levels-and-XP)
+- After fully grown, whatever the parents switched on in Settings: its home fills up, it turns legendary gold, it lays an egg the child hatches into a new pet (earlier pets stay in the pet family row), and it gains pet levels
+- A short "evolving" moment plays the first time each device sees the pet grow
+- Shows "Pets are switched off" until a parent turns pets on in **Settings → Virtual pets**
+
+---
+
+## Raffle Card
+
+**(v7.0.0)** **Purpose:** [Raffles](Raffles): children spend points on tickets, one ticket is one chance, and one winner is drawn at the time the parent picked. With a `child_id` it is that child's card, for buying tickets and seeing their chance. Without one it is a family view for a wall tablet: everyone's tickets, no buying.
+
+**Default header colour:** Purple `#8e44ad`
+
+```yaml
+type: custom:taskmate-raffle-card
+entity: sensor.taskmate_overview
+child_id: a8c8376a            # optional — leave out for the family view (no buying)
+title: Raffles                # optional
+show_reveal: true             # optional — spin the names and land on the winner when a raffle is drawn
+header_color: "#8e44ad"
+```
+
+**Behaviour:**
+- Each open raffle shows its prize, ticket price, per-child limit, how many tickets are in and a countdown to the draw
+- On a child's card, **Buy** spends points through `taskmate.buy_raffle_tickets` and shows "You have 3 tickets · 25% chance"
+- A drawn raffle stays on the card for a day with its winner; a called-off one says the tickets were refunded
+- The draw animation plays once per browser, when a raffle is drawn while the card is on screen or within the last ten minutes
+- Raffles are set up by parents on the admin panel's **Raffles** tab. A raffle limited to some children is only shown on their cards
 
 ---
 

@@ -80,6 +80,12 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `streak_freezes` | int | (v6.0.0) [Streak freeze](Streak-Freezes) tokens held. Only present while streak freezes are on |
 | `rejections` | list | (v6.0.0) Items sent back with a [reason](Reject-Reasons) in the last 24 hours (`kind`, `id`, `reason`, `at`). Only present when there is one |
 | `inspections` | list | (v6.0.0) Today's [inspection](Surprise-Inspections) banners (`id`, `chore_id`, `name`, `status`, plus `bonus` / `until` / `points` / `note` where relevant). Only present when there is one |
+| `help` | list | (v7.0.0) Chore IDs with an open [help request](Help-Requests). Present only when there is one |
+| `mood_today` | string | (v7.0.0) Today's [mood](Mood-Check-In) (`great` / `good` / `ok` / `sad` / `upset`), once the child has said |
+| `sick_today` | bool | (v7.0.0) `true` on a [sick day](Sick-Days). Present only then |
+| `pet` | object | (v7.0.0) The child's [virtual pet](Virtual-Pets) (`adopted`, `name`, `species`, `stage`, `mood`, `xp`, `accessories`, …). Present only while pets are on |
+| `weekly_goal` | object | (v7.0.0) The child's [weekly goal](Weekly-Goals) (`target`, `bonus`, `earned`, `reached`). Present only while weekly goals are on |
+| `redemptions` | list | (v7.0.0) Open [make-it-right](Make-It-Right-Penalties) offers (`id`, `chore_id`, `chore_name`, `penalty_name`, `points`, `expires`). Present only when there is one |
 
 > Full field-by-field tables for `quests`, `challenges`, and `avatar_options` are in the [Sensor Reference](Sensor-Reference#children-array).
 
@@ -144,6 +150,8 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 | `occ_today` | bool | (v6.0.0) Overrides whether the chore is due today — after a [calendar](Two-Way-Calendar) move or skip, or for a one-off dated another day |
 | `moved_occurrences` | `{iso: iso}` | (v6.0.0) Calendar moves, original date → new date (empty = skipped) |
 | `auction_wins` / `auction_prices` / `auction` | dict / dict / object | (v6.0.0) [Auction](Chore-Auctions) results this week: winner and price per day, and today's `{child_id, points}` |
+| `estimated_minutes` | int | (v7.0.0) [Estimated minutes](Estimated-Minutes). Only present when set |
+| `quantity_unit` / `quantity_max` / `unit_points` | string / int / float | (v7.0.0) [Quantity chores](Quantity-Chores): the unit, the per-completion cap (when set) and the unrounded per-unit worth (when it differs from `effective_points`) |
 
 ### `pending_reward_claims[]` entries
 
@@ -163,7 +171,7 @@ This is the main sensor. Its `extra_state_attributes` contain everything most ca
 
 **State**: total pending (chores + claims).
 
-Attributes include `pending_chore_completions`, `pending_reward_claims`, `pending_mandatory_misses` (count), `chore_completions` (enriched list; a finished [bounty](Bounty-Board) carries `bounty_id`), `reward_claims` (enriched list; a [wish](Wishlist) being redeemed appears here like a reward), `quality_rating` (v6.0.0, present only while [quality ratings](Quality-Ratings) are on — `multipliers` for ★, ★★, ★★★), and `mandatory_misses` (enriched list of [mandatory-miss](Mandatory-Chores) review items — each has `id`, `chore_id`, `child_id`, `chore_name`, `child_name`, `due_date`, `period_id`, `penalty_points`, `postpone_count`, `created_at`). See [Sensor Reference](Sensor-Reference#sensortaskmate_pending_approvals) and [Mandatory Chores](Mandatory-Chores).
+Attributes include `pending_chore_completions`, `pending_reward_claims`, `pending_mandatory_misses` (count), `chore_completions` (enriched list; a finished [bounty](Bounty-Board) carries `bounty_id`), `reward_claims` (enriched list; a [wish](Wishlist) being redeemed appears here like a reward), `quality_rating` (v6.0.0, present only while [quality ratings](Quality-Ratings) are on — `multipliers` for ★, ★★, ★★★), (v7.0.0) `quantity` / `quantity_unit` and a signed `reference_image_url` on chore completions where the chore has them ([Quantity Chores](Quantity-Chores), [Reference Photos](Reference-Photos)), and `mandatory_misses` (enriched list of [mandatory-miss](Mandatory-Chores) review items — each has `id`, `chore_id`, `child_id`, `chore_name`, `child_name`, `due_date`, `period_id`, `penalty_points`, `postpone_count`, `created_at`). See [Sensor Reference](Sensor-Reference#sensortaskmate_pending_approvals) and [Mandatory Chores](Mandatory-Chores).
 
 ## Per-child sensors
 
@@ -185,7 +193,7 @@ The overview sensor's heavy data has been split across companion sensors to stay
 |--------|-------|----------------|
 | `sensor.taskmate_chores` | Chore count | `chores`, `todays_completions` |
 | `sensor.taskmate_chore_availability` | Available chore/child pairs | `chore_availability` (matrix `{chore_id: {child_id: bool}}`) |
-| `sensor.taskmate_rewards` | Reward count | `rewards`, `pending_reward_claims`, `pool_allocations` |
+| `sensor.taskmate_rewards` | Reward count | `rewards`, `pending_reward_claims`, `pool_allocations`, (v7.0.0) `raffles` — open [raffles](Raffles) and those finished in the last day. Not recorded in history |
 | `sensor.taskmate_activity` | All-time completion count | `recent_completions` (max 35), `recent_transactions` (max 20), `career_score_history`, `photo_gallery` (v4.4.0, max 40) |
 | `sensor.taskmate_incentives` | Penalty + bonus count | `penalties`, `bonuses`, `task_groups` |
 | `sensor.taskmate_bounties` | Open bounty count | (v6.0.0) `bounties` — the [bounty board](Bounty-Board): live bounties plus the last 24 hours' completed ones |
@@ -229,6 +237,10 @@ always available on the state.
 
 See [Sensor Reference](Sensor-Reference#configuration-entities-v440) and [Configuration Entities](Configuration-Entities).
 
+## Event entities
+
+(v7.0.0) One **`event.taskmate_<child>_activity`** entity per child, plus **`event.taskmate_family_activity`**. They re-publish TaskMate's bus events, with the event's data as attributes, so they can be picked in the UI automation editor. See [Event Entities](Event-Entities) and [Sensor Reference](Sensor-Reference#event-entities-v700).
+
 ## Related
 
 - [Services](Services) — services that modify these attributes
@@ -238,3 +250,4 @@ See [Sensor Reference](Sensor-Reference#configuration-entities-v440) and [Config
 - [Mandatory Chores](Mandatory-Chores), [Card Design Styles](Card-Design-Styles), [Calendar](Calendar) — v4.1.0–v4.2.0 features that surface in these attributes
 - [Family Goals](Family-Goals), [Leaderboard Seasons](Leaderboard-Seasons), [Allowance](Allowance), [Photo Proof](Photo-Proof), [Configuration Entities](Configuration-Entities) — v4.4.0 features that surface in these attributes
 - [Birthday Mode](Birthday-Mode), [Streak Freezes](Streak-Freezes), [Reject Reasons](Reject-Reasons), [Surprise Inspections](Surprise-Inspections), [Teamwork Chores](Teamwork-Chores), [Chore Auctions](Chore-Auctions), [Bounty Board](Bounty-Board), [Wishlist](Wishlist), [Watch Complications](Watch-Complications) — v6.0.0 features that surface in these attributes
+- [Help Requests](Help-Requests), [Mood Check-In](Mood-Check-In), [Sick Days](Sick-Days), [Virtual Pets](Virtual-Pets), [Weekly Goals](Weekly-Goals), [Make-It-Right Penalties](Make-It-Right-Penalties), [Raffles](Raffles), [Estimated Minutes](Estimated-Minutes), [Quantity Chores](Quantity-Chores), [Reference Photos](Reference-Photos), [Event Entities](Event-Entities) — v7.0.0 features that surface in these attributes

@@ -239,6 +239,27 @@ All auction events carry `auction_id`, `chore_id`, `chore_name`, `occurrence` (t
 
 > Notification-type events (`taskmate_pending_chore_approval`, `taskmate_badge_earned_notification`, `taskmate_weekly_digest`, …) carry an extra `recipients` list and are documented in [Notifications](Notifications#bus-events).
 
+### v7.0.0 events
+
+| Event | Data fields |
+|-------|-------------|
+| `taskmate_chore_auto_approved` | `child_id`, `child_name`, `chore_id`, `chore_name`, `points`, `hours`, `timestamp` — a chore nobody reviewed within `hours` approved itself. See [Auto-Approve](Auto-Approve). The usual `taskmate_chore_approved` fires as well |
+| `taskmate_help_requested` | `child_id`, `child_name`, `chore_id`, `chore_name`, `message`, `message_text`, `request_id`, `recipients` (no `timestamp`) — a child tapped "I'm stuck". Pass `request_id` to `taskmate.answer_help`. See [Help Requests](Help-Requests) |
+| `taskmate_mood_logged` | `child_id`, `child_name`, `mood`, `emoji`, `timestamp` — a child did the end-of-day [mood check-in](Mood-Check-In). `mood` is `great`, `good`, `ok`, `sad` or `upset` |
+| `taskmate_mood_low` | `child_id`, `child_name`, `mood`, `emoji`, `recipients` (no `timestamp`) — the mood was `sad` or `upset` |
+| `taskmate_sick_day` | `child_id`, `child_name`, `date`, `sick`, `timestamp` — a [sick day](Sick-Days) was given (`sick: true`) or taken back (`sick: false`) |
+| `taskmate_weekly_goal_reached` | `child_id`, `child_name`, `target`, `earned`, `bonus`, `points_name`, `recipients` (no `timestamp`) — a child reached their [weekly goal](Weekly-Goals) |
+| `taskmate_penalty_redeemed` | `child_id`, `child_name`, `penalty_name`, `chore_name`, `points`, `points_name`, `recipients` (no `timestamp`) — a child did the [make-it-right](Make-It-Right-Penalties) chore and earned `points` back |
+| `taskmate_raffle_won` | `child_id`, `child_name`, `raffle_id`, `raffle_name`, `prize`, `tickets`, `timestamp` — the winner of a [raffle](Raffles); `tickets` is how many they held |
+| `taskmate_raffle_drawn` | `raffle_id`, `raffle_name`, `prize`, `winner_id`, `winner_name`, `tickets`, `recipients` (no `timestamp`) — a raffle was drawn; `tickets` is the total in the draw. Fires even when nobody entered (`winner_id` empty) |
+| `taskmate_pet_evolved` | `child_id`, `child_name`, `pet_name`, `species`, `kind`, `news`, `recipients` (no `timestamp`), plus `pet_level` when `kind` is `level` — a [virtual pet](Virtual-Pets) reached something new. `kind` is `stage`, `legendary`, `egg` or `level`; `news` is the ready-made sentence |
+
+The events with a `recipients` list come from the notification system and fire whether or not the matching notification is switched on (`recipients` is then empty). See [Notifications](Notifications#bus-events).
+
+#### Event entities
+
+Since v7.0.0 the same moments are also published as **event entities**: one per child (`event.taskmate_<child>_activity`) and one for the family (`event.taskmate_family_activity`). They make TaskMate moments pickable in the UI automation editor without typing an event name ("When Malia's activity has event type chore_approved"), and show the latest moment on a dashboard. See [Event Entities](Event-Entities).
+
 ### Example — react to a celebration with lights
 
 The `taskmate_celebration` event carries a `tier` (1 = small, 2 = medium, 3 = epic) so a single automation can scale its reaction to the size of the moment.
@@ -553,6 +574,8 @@ Or use a conditional card to show a banner:
  
 ## Auto-Approve Chores After a Timeout
  
+> **Since v7.0.0 this is built in.** Set **Settings → Auto-approve after (hours)** instead; it approves at the points the child was promised, leaves open-ended chores and bounties for you, and fires `taskmate_chore_auto_approved`. See [Auto-Approve](Auto-Approve). The automation below still works if you want different rules.
+
 Automatically approve all pending completions if the parent hasn't approved after 24 hours.
  
 ```yaml

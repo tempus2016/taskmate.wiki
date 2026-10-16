@@ -303,6 +303,48 @@ On the **Notifications** tab, under the **Arrived home** type. Each child's pres
 |---------|---------|-------|-------------|
 | **Only after being away for** (`presence_arrival_min_away`) | `30` | 0–1440 minutes | The "You're home" message is only sent if the child was away at least this long |
 
+### Auto-Approve (v7.0.0)
+
+In **Settings → Parents (no admin rights)**, below the child undo window. See [Auto-Approve](Auto-Approve).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Auto-approve after (hours)** (`auto_approve_hours`) | `0` (off) | 0–168 | A chore still waiting for approval this many hours after the child finished it approves itself, at the points the child was promised, exactly as if a parent had tapped Approve. Open-ended chores and bounties always wait for you. Checked once a minute |
+
+### Personal Weekly Goals (v7.0.0)
+
+In **Settings → Personal weekly goals**. See [Weekly Goals](Weekly-Goals).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Let children set a weekly goal** (`weekly_goal_enabled`) | `off` | on / off | Shows the goal on the child card, where each child picks their own points target for the week |
+| **Bonus for reaching it** (`weekly_goal_bonus`) | `10` | 0–100000 | Paid once a week, the first time the child's points earned since Monday reach their goal. `0` = no bonus |
+
+### Virtual Pets (v7.0.0)
+
+In **Settings → Virtual pets**. Growth is counted from the day the pet is adopted. See [Virtual Pets](Virtual-Pets).
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Turn on virtual pets** (`pets_enabled`) | `off` | on / off | Master toggle. Children adopt a pet on the Pet card |
+| **Growth per chore** (`pet_xp_per_chore`) | `10` | 0–1000 | Growth added by every finished chore |
+| **Chore points count too** (`pet_points_count`) | `on` | on / off | Each point earned adds 1 growth, so bigger jobs grow the pet faster. Spending points never shrinks it |
+| **Hatches (baby)** (`pet_stage_baby`) | `30` | 1–1000000 | Growth needed to hatch |
+| **Little** (`pet_stage_kid`) | `200` | 1–1000000 | Growth needed for the next stage |
+| **Big** (`pet_stage_teen`) | `600` | 1–1000000 | Growth needed for the next stage |
+| **Fully grown** (`pet_stage_grown`) | `1500` | 1–1000000 | Growth needed to be fully grown. The four stage numbers must go up in order |
+| **Its home grows** (`pet_home_enabled`) | `on` | on / off | After fully grown, a new item for the pet's home every so often, up to 10 |
+| **New home item every** (`pet_home_every`) | `300` | 1–1000000 | Growth between home items |
+| **Turns legendary** (`pet_legendary_enabled`) | `on` | on / off | A gold, sparkling look after fully grown |
+| **Legendary at** (`pet_legendary_at`) | `3000` | 1–1000000 | Total growth for legendary. Must be above **Fully grown** |
+| **Lays an egg** (`pet_eggs_enabled`) | `on` | on / off | The child hatches the egg into a new pet; the old one joins the pet family |
+| **Egg at** (`pet_egg_at`) | `3000` | 1–1000000 | Used when legendary is off; otherwise the egg comes with legendary |
+| **Largest pet family** (`pet_family_max`) | `6` | 2–12 | Pets per child, counting the current one. No more eggs once it's full |
+| **Pet levels** (`pet_levels_enabled`) | `off` | on / off | A level badge that keeps going up after fully grown |
+| **New level every** (`pet_level_every`) | `300` | 1–1000000 | Growth between pet levels |
+
+A pet never loses a stage, home item, level or egg it has reached: raising a number, undoing a chore or turning an option off only changes what happens next. **Reset numbers to defaults** puts every number back.
+
 ### Per-child settings (v6.0.0)
 
 Set under **Children → Edit** for each child, not globally.
@@ -312,6 +354,7 @@ Set under **Children → Edit** for each child, not globally.
 | **Birthday** (`birthday`) | `YYYY-MM-DD`, or `MM-DD` to leave the age off | Turns on [Birthday Mode](Birthday-Mode) for that day. 29 February is celebrated on 28 February in other years |
 | **Age group** (`age_group`) | `3_5` / `6_8` / `9_12` / `13_plus` | Used by the [Setup Wizard](Setup-Wizard) to suggest chores when no birthday is given |
 | **Presence (for reminders)** (`presence_entity`) | a `person.*` or `device_tracker.*` entity | While it isn't `home`, this child's reminders are held back. An `unavailable` tracker counts as home. See [Presence-Aware Reminders](Presence-Aware-Reminders) |
+| **Colour** (`color`) | `#rrggbb`, or *Automatic* | (v7.0.0) Marks this child's avatar and name in the admin panel. *Automatic* picks one from the child's place in the list |
 | **Kiosk PIN** | 4 digits | Asked for on a shared [kiosk](Kiosk-Mode) tablet. Stored hashed, so it can't be read back; leave blank to keep the current PIN |
 
 ### Setup Wizard (v6.0.0)
@@ -352,6 +395,9 @@ Set under **Children → Edit** for each child, not globally.
 - **Recaps** — built just after midnight at the end of each period; announced at the send time
 - **Surprise inspections** — the random pick rolls daily at the pick time; a parent reminder goes out 30 minutes before an undecided inspection closes
 - **Presence** — checked before each reminder, and when the child's tracker changes to `home`
+- **Auto-approve** — checked once a minute against every chore waiting for approval
+- **Weekly goals** — checked once a minute; the bonus is paid at most once per child per week (weeks start Monday)
+- **Virtual pets** — growth is worked out from the child's chores and points since adoption; new stages are announced within a minute
 
 ---
 
@@ -377,4 +423,5 @@ Set under **Children → Edit** for each child, not globally.
 - [Read Aloud](Read-Aloud) — the spoken-summary templates
 - [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) — the `parent_routing` setting
 - [Streak Freezes](Streak-Freezes), [Birthday Mode](Birthday-Mode), [Quality Ratings](Quality-Ratings), [Child Undo Window](Child-Undo-Window), [Recaps](Recaps), [Surprise Inspections](Surprise-Inspections), [Presence-Aware Reminders](Presence-Aware-Reminders), [Kiosk Mode](Kiosk-Mode), [Setup Wizard](Setup-Wizard) — v6.0.0 settings
+- [Auto-Approve](Auto-Approve), [Weekly Goals](Weekly-Goals), [Virtual Pets](Virtual-Pets) — v7.0.0 settings
 - [Getting Started](Getting-Started) — initial currency setup

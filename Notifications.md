@@ -58,8 +58,18 @@ TaskMate ships with these built-in notification types:
 | **Auction Opened** | `auction_opened` | Children | No | No | Off |
 | **Auction Closing** | `auction_closing` | Children | No | No | Off |
 | **Auction Result** | `auction_result` | Both | No | No | Off |
+| **Asked for help** | `help_requested` | Parents | No | No | **On** |
+| **Tough day** | `mood_low` | Parents | No | No | Off |
+| **Weekly goal reached** | `weekly_goal_reached` | Both | No | No | Off |
+| **Penalty earned back** | `penalty_redeemed` | Both | No | No | Off |
+| **Raffle drawn** | `raffle_drawn` | Both | No | No | Off |
+| **Pet grew up** | `pet_evolved` | Both | No | No | Off |
 
-The last 15 rows were added in v6.0.0. All of them start **switched off**, apart from the parent **Inspection Reminder**, which only ever fires for an inspection a parent started. Turn on the ones you want on the Notifications tab.
+The 15 rows from **Birthday** to **Auction Result** were added in v6.0.0. All of them start **switched off**, apart from the parent **Inspection Reminder**, which only ever fires for an inspection a parent started. Turn on the ones you want on the Notifications tab.
+
+The last 6 rows were added in v7.0.0. **Asked for help** starts **switched on**, because an "I'm stuck" button that reaches nobody is worse than no button; the rest start off.
+
+> **Upgrading to v7.0.0.** A notification type your install has never seen before now starts in its default state, exactly as on a fresh install, and is routed to every parent. So **Asked for help** is switched on for you when you upgrade; the other new types arrive switched off. Types you had already configured are left alone.
 
 ### Bedtime Reminder
 
@@ -162,6 +172,18 @@ For [Surprise Inspections](Surprise-Inspections). **Inspection Started** tells t
 
 For [Chore Auctions](Chore-Auctions). **Auction Opened** and **Auction Closing** (bidding closes within the hour) go to the children who may bid, when the parent ticks "tell children". **Auction Result** goes to them and to parents. No notification ever reveals another child's bid.
 
+### Asked for help / Tough day *(v7.0.0)*
+
+**Asked for help** tells parents a child tapped "I'm stuck" on a chore, with their message if they wrote one. Answer it from the admin panel's **Today** page (or with `taskmate.answer_help`) so the child's card stops saying help is on its way. See [Help Requests](Help-Requests). **Tough day** tells parents a child picked the sad or cross face in the end-of-day [mood check-in](Mood-Check-In).
+
+### Weekly goal reached / Penalty earned back *(v7.0.0)*
+
+**Weekly goal reached** goes to the child and parents when a child reaches the [weekly goal](Weekly-Goals) they set themselves. **Penalty earned back** goes out when a child does a penalty's [make-it-right](Make-It-Right-Penalties) chore and gets points back.
+
+### Raffle drawn / Pet grew up *(v7.0.0)*
+
+**Raffle drawn** announces a [raffle](Raffles)'s winner and how many tickets were in the draw. **Pet grew up** tells the child and parents a [virtual pet](Virtual-Pets) reached a new stage, turned legendary, laid an egg or reached a new pet level.
+
 ---
 
 ## Notification Messages
@@ -207,6 +229,12 @@ Changing Home Assistant's language takes effect straight away, with no restart. 
 | Auction Opened | `"🔨 New auction: {chore_name} on {date}, up to {max_points} {points_name}. Lowest bid wins!"` |
 | Auction Closing | `"⏳ {child_name}, bidding on '{chore_name}' closes in {minutes} minutes."` |
 | Auction Result | `"🔨 Auction closed: {result_text}"` |
+| Asked for help | `"🙋 {child_name} needs help with '{chore_name}'{message_text}"` |
+| Tough day | `"{emoji} {child_name} had a tough day today. Maybe check in?"` |
+| Weekly goal reached | `"🎯 {child_name} reached their weekly goal of {target} {points_name} — +{bonus} bonus!"` |
+| Penalty earned back | `"🤝 {child_name} made it right with '{chore_name}' and earned back {points} {points_name}."` |
+| Raffle drawn | `"🎟️ {raffle_name}: {winner_name} won! ({tickets} tickets in the draw)"` |
+| Pet grew up | `"{news}"` — one of: `"🐣 {pet_name} just grew up! Have a look at {child_name}'s pet."`, `"✨ {pet_name} turned legendary! {child_name}'s pet is shining gold."`, `"🥚 {pet_name} laid an egg! {child_name} can hatch a new pet."`, `"💖 {pet_name} reached pet level {pet_level}!"` |
 
 ---
 
@@ -433,6 +461,7 @@ Each notification type fires a matching `taskmate_<type_id>` event, except the 1
 | `taskmate_family_goal_reached_notification` † | Combined family points reached the goal |
 | `taskmate_birthday`, `taskmate_presence_arrival`, `taskmate_item_rejected`, `taskmate_recap_ready`, `taskmate_bounty_claim_lapsing`, `taskmate_wish_requested`, `taskmate_inspection_reminder`, `taskmate_auction_closing`, `taskmate_auction_result` | (v6.0.0) The matching notification was dispatched |
 | `taskmate_streak_freeze_used_notification` †, `taskmate_bounty_posted_notification` †, `taskmate_wish_pledged_notification` †, `taskmate_inspection_started_notification` †, `taskmate_inspection_passed_notification` †, `taskmate_auction_opened_notification` † | (v6.0.0) The matching notification was dispatched |
+| `taskmate_help_requested`, `taskmate_mood_low`, `taskmate_weekly_goal_reached`, `taskmate_penalty_redeemed`, `taskmate_raffle_drawn`, `taskmate_pet_evolved` | (v7.0.0) The matching notification was dispatched. These features have no separate event of their own, so automate on these. The per-child and family [event entities](Event-Entities) re-publish them too |
 | `taskmate_custom_notification` | Custom notification dispatched |
 
 > **† Renamed in v6.1.0.** Before v6.1.0 these 11 notification events used the same name as the feature's own event, so an automation on, say, `taskmate_level_up` ran twice whenever the notification was sent. Now the feature event (no `recipients`, see [Automations](Automations)) fires once, and the notification event has the `_notification` suffix. If an automation reads `recipients` from one of these, trigger it on the `_notification` event. A `recipients is not defined` condition added to filter out the duplicate can be removed.

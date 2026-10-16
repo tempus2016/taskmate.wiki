@@ -59,6 +59,11 @@ The card works best in a **Panel** view, so it fills the screen. The full-screen
 | `default_sound` | string | `coin` | *(v6.2.0)* Sound for chores without their own. YAML only, same as the child card |
 | `undo_sound` | string | `undo` | *(v6.2.0)* Sound played when a child undoes a chore. YAML only, same as the child card |
 | `show_bounties` | boolean | `false` | *(v6.3.0)* A **Bounty Board** section in the child's view, where they can claim and finish bounties. See [Bounties](#bounties) |
+| `completed_mode` | string | `show` | *(v7.0.0)* `show` keeps done and waiting chores in the list with their Undo button; `hide` drops them. See [Less clutter](#less-clutter) |
+| `elapsed_time_mode` | string | `show` | *(v7.0.0)* What happens to a time-of-day chore once its part of the day has passed: `show`, `dim` or `hide`. See [Less clutter](#less-clutter) |
+| `ambient_mode` | string | `off` | *(v7.0.0)* What the picker turns into when nobody's using it: `off`, `progress` (the family's day) or `photos` (a slideshow of chore photos). See [Ambient mode](#ambient-mode) |
+| `ambient_after` | number | `120` | *(v7.0.0)* Seconds untouched before ambient mode starts (30–1800) |
+| `show_raffle_draws` | boolean | `true` | *(v7.0.0)* Spin the names and land on the winner when a [raffle](Raffles) is drawn. See [Raffle draws](#raffle-draws) |
 | `children` | list | all children | Which children appear on the picker, in order. Each entry is `child_id` plus an optional `require_pin` (default `true`) |
 
 Leave `children` out and every child is shown (guest profiles excepted), with a PIN asked for wherever one is set. The visual editor lists each child with a tick box to show or hide them, up/down arrows to set the order, and a **Require PIN** switch. That switch is greyed out ("No PIN set — goes straight in") until you give the child a PIN.
@@ -100,6 +105,84 @@ Bounties don't count towards the done/total ring, so the "all done" celebration 
 
 ---
 
+## Less clutter
+
+> **New in v7.0.0**
+
+Two options keep a child's list short. Both are in the card's visual editor (**Completed chores** and **Missed time-of-day chores**) and default to showing everything, as before.
+
+**Completed chores** (`completed_mode`)
+
+| Value | What the child sees |
+|-------|---------------------|
+| `show` | **Default.** Done chores stay in the list with their **Undo** button |
+| `hide` | Done chores, and chores waiting for a grown-up, drop out of the list |
+
+Hidden chores still count towards the "3 of 6 done" ring and the "all done" celebration. They just can't be undone from the kiosk; a parent can undo them as usual.
+
+**Missed time-of-day chores** (`elapsed_time_mode`)
+
+A morning, afternoon, evening or night chore that wasn't done once that part of the day is over. Anytime chores are never missed, and a chore still inside its claim allowance after the period ends stays live. The same rule the [child card](Dashboard-Cards#child-card) uses.
+
+| Value | What the child sees |
+|-------|---------------------|
+| `show` | **Default.** The chore stays in the list and can still be ticked off |
+| `dim` | Greyed out with a **Missed** label. It can't be ticked off |
+| `hide` | Not shown |
+
+A dimmed or hidden missed chore leaves the day's total, so a child can still reach "all done".
+
+```yaml
+type: custom:taskmate-kiosk-card
+entity: sensor.taskmate_overview
+completed_mode: hide
+elapsed_time_mode: dim
+```
+
+---
+
+## Ambient mode
+
+> **New in v7.0.0**
+
+A wall tablet spends most of the day with nobody touching it. With ambient mode on, the picker changes after `ambient_after` seconds untouched (two minutes by default):
+
+- **`progress`** — a large clock and date, every child's face with a ring showing how much of today is done and their points, and any open [raffles](Raffles) with their prize and how many tickets are in.
+- **`photos`** — a slideshow of recent chore [photos](Photo-Proof), a new one every 8 seconds, captioned with the time, the child and the chore. With no photos to show, it falls back to the family's day.
+
+The first tap only wakes the tablet back to the picker, so a child brushing past doesn't open anyone's screen. Pick **When nobody's using it** in the card's visual editor, or in YAML:
+
+```yaml
+type: custom:taskmate-kiosk-card
+entity: sensor.taskmate_overview
+ambient_mode: progress
+ambient_after: 300
+```
+
+---
+
+## Offline taps
+
+> **New in v7.0.0**
+
+If the tablet loses its connection to Home Assistant (a wobbly Wi-Fi extender, Home Assistant restarting), the top bar says **No connection** and a **Done** still works. The chore is marked **Waiting to send**, the top bar counts how many are waiting, and they are sent in order as soon as the connection is back.
+
+- A chore that is refused when it finally arrives (a parent already did it, it's no longer due) is dropped, and the kiosk says so.
+- Waiting taps are kept by the open page, not saved to the tablet. Reloading the page while it's offline loses them.
+- Only plain **Done** taps are kept. Undo, bounties and anything else need the connection.
+
+---
+
+## Raffle draws
+
+> **New in v7.0.0**
+
+When a [raffle](Raffles) is drawn, the kiosk takes over the screen, spins through the names of the children who bought tickets, slows down and lands on the winner, with the prize. Tap to close it. Each draw is shown once, and only for a draw in the last 15 minutes, so a tablet that was switched off doesn't replay old results.
+
+Turn it off with **Show raffle draws** in the card's visual editor, or `show_raffle_draws: false`.
+
+---
+
 ## Setting a PIN
 
 **TaskMate panel → Children → edit a child → Kiosk PIN**
@@ -130,6 +213,7 @@ Some chores need more than a tap, so they are shown greyed out under **Do these 
 | [Photo proof](Photo-Proof) | Needs a camera |
 | [Timed tasks](Timed-Tasks) | Needs a running timer |
 | [Open-ended chores](Open-Ended-Chores) | Needs a description |
+| [Quantity chores](Quantity-Chores) | Needs a number ("how many pages?") |
 
 These don't count against "all done", so a child with one of them still gets the celebration.
 
@@ -158,5 +242,6 @@ When the kiosk isn't allowed to act for a child, their face shows **Ask a grown-
 - [Card Design Styles](Card-Design-Styles) — the six designs the kiosk follows
 - [Celebrations](Celebrations) — on-screen celebrations and the celebration event
 - [Bounty Board](Bounty-Board) — posting bounties and the rules for claiming them
+- [Raffles](Raffles) — setting up the raffles the kiosk shows and draws
 - [Ready-Made Dashboards](Ready-Made-Dashboards) — a wall tablet dashboard with the kiosk, built for you
 - [Parent Access](Parent-Access) — linked accounts and parent permissions

@@ -1,4 +1,4 @@
-**TaskMate panel → Insights.** Four reports that answer the questions the raw numbers don't.
+**TaskMate panel → Insights.** Five reports that answer the questions the raw numbers don't.
 
 | Report | Question it answers |
 |--------|--------------------|
@@ -6,8 +6,9 @@
 | [Friction](#friction--what-isnt-working) | Which chores are quietly never getting done? |
 | [Week ahead](#week-ahead--whats-coming-up) | What points are actually available in the next seven days? |
 | [Health](#health--is-anything-broken) | Is anything misconfigured? |
+| [Moods](#moods--how-the-days-felt) | *(v7.0.0)* How have the children's days felt lately? |
 
-All four are computed **on demand and never cached**. A stale report is worse than a slow one.
+All of them are computed **on demand and never cached**. A stale report is worse than a slow one.
 
 ---
 
@@ -20,6 +21,8 @@ For a chosen window (7, 14 or 30 days) it shows each child's completed chores, p
 **Judged on chore count, not points.** A pricier chore shouldn't be able to hide an uneven split. Points are shown alongside because the two can genuinely disagree: three quick jobs versus one hard one is balanced by points and lopsided by count, and only you can say which you meant.
 
 A child is flagged as **doing more** or **doing less** when they are more than **15 percentage points** off an even share — wide enough that normal week-to-week variation doesn't nag, narrow enough to catch a real imbalance.
+
+**Minutes too (v7.0.0).** When chores have [estimated minutes](Estimated-Minutes), each child's row also shows the time their approved chores took and their share of it, e.g. "85 min (40% of the time)". A 30-minute job and a 2-minute one are each "one chore", so time is a third view of effort. Only chores with an estimate count towards it, and the line is hidden when none have one.
 
 **Only approved, non-bonus completions count.** Unapproved work isn't yet work you've agreed happened, and bonus sub-tasks hang off a chore that is already counted.
 
@@ -76,6 +79,16 @@ Every issue carries a plain sentence and a **Show me** button that jumps to wher
 
 ---
 
+## Moods — how the days felt
+
+> **New in v7.0.0**
+
+Once a child's chores are done for the day, the child card asks "How was your day?" with five faces: great, good, OK, sad and cross. **Insights → Moods** lays out each child's answers day by day, with how many days they logged and how many were tough (sad or cross). A run of tough days is worth a chat.
+
+Moods are kept for 90 days. A sad or cross day can also send you a gentle push (the **Tough day** notification, off by default). See [Mood Check-In](Mood-Check-In).
+
+---
+
 ## Related
 
 - [Admin Panel](Admin-Panel) — where Insights lives
@@ -84,3 +97,5 @@ Every issue carries a plain sentence and a **Show me** button that jumps to wher
 - [Chore Dependencies](Chore-Dependencies) — the broken-dependency error
 - [Timed Unlock Rewards](Timed-Unlock-Rewards) — the allowlist warning
 - [Mandatory Chores](Mandatory-Chores) — the ⚠ miss counts
+- [Mood Check-In](Mood-Check-In) — the end-of-day check-in behind the Moods view
+- [Estimated Minutes](Estimated-Minutes) — the minutes in the fairness report

@@ -13,6 +13,22 @@ A separate kind of penalty comes from **mandatory chores**. A chore marked manda
  
 ---
  
+## Make it right (v7.0.0)
+
+A penalty can name a **make-it-right** chore: when the penalty is applied, the child can do that chore within a set number of days and earn back some or all of the points. Losing points teaches less than putting right whatever went wrong ("tidy the mess you made").
+
+Set it in the penalty editor in the admin panel, under **Make it right**:
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| **Chore to earn it back** | None — no way back | The chore that repairs things. It is open to the child even on days it isn't normally due, until the offer runs out |
+| **Points back (%)** | `100` | How much of the deducted points comes back, 1–100 |
+| **Days to do it** | `1` | 1 = today only; up to 7 |
+
+The child card shows the offer ("Do “Tidy the playroom” by Friday to earn back 10"). The points come back when the chore is approved (or straight away if it needs no approval), and are taken back again if that chore is undone or rejected. These fields are set in the admin panel only; the `add_penalty` / `update_penalty` services don't take them. See [Make-It-Right Penalties](Make-It-Right-Penalties).
+
+---
+
 ## Penalties Card
  
 ```yaml
@@ -64,6 +80,9 @@ Changes are saved to the integration immediately — no separate save step.
 | `description` | No | — | Optional explanation shown below the name |
 | `icon` | No | `mdi:alert-circle-outline` | MDI icon slug |
 | `assigned_to` | No | All children | List of child IDs — leave empty to show for all children |
+| `redemption_chore_id` | No | none | (v7.0.0, panel only) The [make-it-right](#make-it-right-v700) chore |
+| `redemption_percent` | No | `100` | (v7.0.0, panel only) Percent of the penalty given back, 1–100 |
+| `redemption_days` | No | `1` | (v7.0.0, panel only) Days the child has to do it, 1–7 |
  
 ---
  
@@ -194,4 +213,5 @@ automation:
  
 - **Keep penalties consistent** — named penalties mean the same behaviour always costs the same, which feels fairer to kids
 - **Use descriptions** — add context like "After three warnings" so there's no ambiguity about when the penalty applies
+- **Offer a way back** — a [make-it-right](Make-It-Right-Penalties) chore turns a penalty into something the child can fix
 - **Use `assigned_to`** — if you have children of different ages, assign age-appropriate penalties to specific children rather than showing all penalties for all children

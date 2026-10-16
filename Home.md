@@ -50,6 +50,12 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Surprise Inspections](Surprise-Inspections) | Spot-check a recently approved chore and pay a bonus if it passes |
 | [Child Undo Window](Child-Undo-Window) | Let children take back their own chore tap within a set time |
 | [Logging Past Jobs](Logging-Past-Jobs) | Record a job done on an earlier day that nobody ticked |
+| [Estimated Minutes](Estimated-Minutes) | Say roughly how long a chore takes, and show "about 25 minutes of jobs left" |
+| [Reference Photos](Reference-Photos) | A picture of the job done well, shown beside the child's photo when you approve |
+| [Quantity Chores](Quantity-Chores) | "Read 20 pages": the child says how many they did and earns points per unit |
+| [Auto-Approve](Auto-Approve) | Approve chores nobody reviewed within a set number of hours |
+| [Help Requests](Help-Requests) | An "I'm stuck" button that asks a parent for help without skipping the chore |
+| [Sick Days](Sick-Days) | One tap gives a child the day off: chores hidden, streak frozen |
 
 ## Points, Rewards & Economy
 
@@ -61,6 +67,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Bonus Points](Bonus-Points) | Weekend multiplier, streaks, perfect week |
 | [Bonuses](Bonuses) | Reusable point awards for positive behaviour |
 | [Penalties](Penalties) | Named point deductions for unwanted behaviour |
+| [Make-It-Right Penalties](Make-It-Right-Penalties) | Let a child earn a penalty back by doing a chore that puts things right |
 | [Points Economy](Points-Economy) | Savings interest, points decay, surprise bonus, negative-balance policy, and undo |
 | [Gifting Points](Gifting-Points) | Parent-controlled child-to-child point transfers |
 | [Allowance](Allowance) | Convert points into a real-money allowance with a payout ledger |
@@ -70,6 +77,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [External Lock-Screen Shops](External-Lock-Screen-Shops) | Let a kiosk or parental-control system present the shop, safely |
 | [Bounty Board](Bounty-Board) | Post one-off jobs for a fixed number of points; first to claim gets it |
 | [Wishlist](Wishlist) | Children save towards things they want, with pledges from family |
+| [Raffles](Raffles) | Children buy tickets with points for a chance at a big prize |
 
 ## Gamification
 
@@ -85,6 +93,8 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Streak Freezes](Streak-Freezes) | Tokens that save a streak on a missed day |
 | [Birthday Mode](Birthday-Mode) | Bonus points, an optional day off and a badge on a child's birthday |
 | [Recaps](Recaps) | A "Wrapped"-style story of each child's week, month or year |
+| [Virtual Pets](Virtual-Pets) | A pet that hatches and grows as the child does chores |
+| [Weekly Goals](Weekly-Goals) | Children set their own weekly points goal and earn a bonus for reaching it |
 
 ## Notifications & Admin
 
@@ -97,15 +107,17 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Weekly Digest](Weekly-Digest) | A weekly summary sent to parents, plus a monthly report |
 | [Admin Audit Log](Admin-Audit-Log) | Who changed what, and when |
 | [Multi-Parent Approval Routing](Multi-Parent-Approval-Routing) | Route approvals to whoever is home, or round-robin |
-| [Insights](Insights) | Fairness, friction, week-ahead, health and quality reports |
+| [Insights](Insights) | Fairness, friction, week-ahead, health, quality and mood reports |
+| [Mood Check-In](Mood-Check-In) | Children say how their day went; parents see the trend |
 | [Parent Access](Parent-Access) | Give a second parent day-to-day control without HA admin rights |
 | [Backup & Restore](Backup-and-Restore) | Export and import your TaskMate configuration |
+| [Repairs & Diagnostics](Repairs-and-Diagnostics) | Problems raised in Settings → Repairs, and a diagnostics file for bug reports |
 
 ## Reference
 
 | Topic | Description |
 |-------|-------------|
-| [Dashboard Cards](Dashboard-Cards) | All 28 Lovelace cards |
+| [Dashboard Cards](Dashboard-Cards) | All 30 Lovelace cards |
 | [Routine Mode](Routine-Mode) | Guided one-task-at-a-time flow for morning and bedtime |
 | [Kiosk Mode](Kiosk-Mode) | A full-screen card for a shared wall tablet, with optional PINs and bounties |
 | [Sticker Chart Card](Sticker-Chart-Card) | Today's jobs as stickers to tap, with stars filling towards a reward |
@@ -122,6 +134,7 @@ Welcome to the TaskMate documentation. TaskMate is a Home Assistant integration 
 | [Services](Services) | All callable services with examples |
 | [Sensor Reference](Sensor-Reference) | All entities and their attributes |
 | [Sensor Attributes](Sensor-Attributes) | The overview and per-child sensor attributes in detail |
+| [Event Entities](Event-Entities) | Per-child and family activity event entities for the automation editor |
 | [Approvals Card](Approvals-Card) | The parent sign-off card for chores and reward claims |
 | [Visibility Configuration Guide](Visibility-Configuration-Guide) | Configuring dynamic chore visibility end to end |
 | [Visibility Operators Reference](Visibility-Operators-Reference) | Every visibility operator, with examples |
@@ -189,6 +202,6 @@ All data is stored locally in Home Assistant. Nothing is sent to external servic
 ---
 
 ## Version
-Current: **6.4.0**  
+Current: **7.0.0**  
 Requires: Home Assistant 2024.7+  
 License: MIT

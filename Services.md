@@ -28,6 +28,7 @@ Mark a chore as completed by a child.
 | `photo_url` |  | — | Optional evidence photo URL/path attached to the completion. Required in spirit when the chore has [photo proof](Photo-Proof) enabled. |
 | `note` |  | — | The child's own description of what they did (v5.7.0, #832). **Required** when the chore is [open-ended](Open-Ended-Chores). Trimmed to 200 characters. |
 | `suggested_points` |  | `0` | What the child reckons the work was worth (v5.7.0, #832). A hint for the approving parent — it awards nothing on its own. Clamped to 0–999. |
+| `quantity` |  | — | (v7.0.0) How many units the child did on a [quantity chore](Quantity-Chores) ("read 20 pages"), 0–10000. Required from a child on those chores; the chore's points are paid per unit, capped at the chore's maximum. Ignored on other chores. |
 | `completed_date` |  | — | (v6.4.0) Log the job for an earlier day that was done but not ticked: up to 7 days back, not today. Parents only (an HA admin or a [TaskMate parent](Parent-Access); automations are allowed). Approved straight away and left out of the streak. See [Logging Past Jobs](Logging-Past-Jobs). |
 
 ```yaml
@@ -854,6 +855,146 @@ Call off an open inspection, as if it never started.
 | --- | --- | --- |
 | `inspection_id` | ✅ | ID of the open inspection |
 
+## Family services (v7.0.0)
+
+Services for the v7.0.0 family features. The ones a child can use for themselves (`request_help`, `log_mood`, `set_weekly_goal`, `buy_raffle_tickets`, `adopt_pet`) go through the same linked-child check as `complete_chore`, so a child's account can only act for that child. `answer_help`, `set_sick_day` and `draw_raffle` are parent actions (an HA admin or a [TaskMate parent](Parent-Access); automations are allowed).
+
+### `taskmate.request_help`
+A child says they are stuck on a chore. Sends the parents a push; nothing is completed or skipped. See [Help Requests](Help-Requests).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | The child asking for help |
+| `chore_id` | ✅ | The chore they are stuck on |
+| `message` |  | Optional words from the child, e.g. "I can't reach the shelf" (up to 120 characters) |
+
+```yaml
+service: taskmate.request_help
+data:
+  child_id: ef19c56175c14bd9
+  chore_id: 8a3b2c1d4e5f6789
+  message: "I can't reach the shelf"
+```
+
+A request stays open for two hours, or until a parent answers it. Asking again about the same chore within ten minutes is refused ("Help is already on its way").
+
+### `taskmate.answer_help`
+Mark a help request as answered, so the child's card stops saying help is on its way.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `request_id` | ✅ | The help request to close. It is in the `request_id` of the `taskmate_help_requested` event, and on the admin panel's Today page |
+
+```yaml
+service: taskmate.answer_help
+data:
+  request_id: 3c9e1a7b5d2f4e60
+```
+
+### `taskmate.log_mood`
+A child says how their day went. One per day; logging again replaces it. See [Mood Check-In](Mood-Check-In).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | The child |
+| `mood` | ✅ | `great`, `good`, `ok`, `sad` or `upset` |
+
+```yaml
+service: taskmate.log_mood
+data:
+  child_id: ef19c56175c14bd9
+  mood: good
+```
+
+A `sad` or `upset` day can send the parents a gentle push (the `mood_low` notification, off by default). Moods are kept for 90 days.
+
+### `taskmate.set_sick_day`
+Give a child a sick day: their chores are hidden, their streak is frozen and no mandatory chore is missed. See [Sick Days](Sick-Days).
+
+| Field | Required | Default | Description |
+| --- | --- | --- | --- |
+| `child_id` | ✅ | — | The child who is unwell |
+| `date` |  | today | The day, from a week ago to a month ahead |
+| `sick` |  | `true` | Set to `false` to take the sick day back |
+
+```yaml
+service: taskmate.set_sick_day
+data:
+  child_id: ef19c56175c14bd9
+  sick: true
+```
+
+### `taskmate.set_weekly_goal`
+Set a child's own weekly points goal. Reaching it pays the family's weekly goal bonus once a week. See [Weekly Goals](Weekly-Goals).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `child_id` | ✅ | The child |
+| `target` | ✅ | Points to earn this week (0–100000). `0` clears the goal |
+
+```yaml
+service: taskmate.set_weekly_goal
+data:
+  child_id: ef19c56175c14bd9
+  target: 120
+```
+
+Refused while **Weekly goals** is switched off in Settings. The goal carries over from week to week until it is changed.
+
+### `taskmate.buy_raffle_tickets`
+A child spends points on tickets for a raffle. Each ticket is one chance in the draw. See [Raffles](Raffles).
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `raffle_id` | ✅ | The raffle. Find it in the `raffles` attribute of [`sensor.taskmate_rewards`](Sensor-Reference) |
+| `child_id` | ✅ | The child buying |
+| `tickets` | ✅ | How many tickets to buy (1–100) |
+
+```yaml
+service: taskmate.buy_raffle_tickets
+data:
+  raffle_id: 5b7d9f1e3a2c4b68
+  child_id: ef19c56175c14bd9
+  tickets: 3
+```
+
+Refused when the raffle has closed, isn't open to that child, the child can't afford the tickets, or the purchase would take them past the raffle's ticket cap. Raffles themselves are set up, edited and called off from the admin panel's **Raffles** tab; calling one off refunds every ticket.
+
+### `taskmate.draw_raffle`
+Draw a raffle's winner now instead of waiting for its draw time.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `raffle_id` | ✅ | The raffle to draw |
+
+```yaml
+service: taskmate.draw_raffle
+data:
+  raffle_id: 5b7d9f1e3a2c4b68
+```
+
+The winner is picked at random, weighted by tickets. A raffle nobody entered closes with no winner.
+
+### `taskmate.adopt_pet`
+A child adopts (or renames) their virtual pet. It grows with every chore they finish from now on. See [Virtual Pets](Virtual-Pets).
+
+| Field | Required | Default | Description |
+| --- | --- | --- | --- |
+| `child_id` | ✅ | — | The child |
+| `species` | ✅ | — | `dragon`, `cat`, `dog`, `bunny`, `dino` or `unicorn` |
+| `name` | ✅ | — | The pet's name (up to 24 characters) |
+| `hatch_egg` |  | `false` | Hatch the egg the grown-up pet laid into a new pet. The old pet joins the pet family |
+
+```yaml
+service: taskmate.adopt_pet
+data:
+  child_id: ef19c56175c14bd9
+  species: dragon
+  name: Sparky
+```
+
+Refused while pets are switched off in Settings. Calling it again for a child who already has a pet renames it (or changes its species) and keeps its growth. `hatch_egg: true` is refused until the pet has laid an egg.
+
 ## Miscellaneous
 
 ### `taskmate.set_chore_order`
@@ -989,9 +1130,9 @@ Several services trigger additional actions beyond their primary purpose:
 
 The full set of `taskmate.*` services registered by the integration:
 
-`complete_chore`, `complete_bonus_subtask`, `complete_next_chore`, `approve_chore`, `approve_all_chores`, `reject_chore`, `undo_chore`, `leave_team_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `record_allowance_payout`, `test_notification`, `gift_points`, `adjust_streak_freezes`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`, `read_aloud`, `spin_roulette`, `post_bounty`, `update_bounty`, `remove_bounty`, `claim_bounty`, `give_back_bounty`, `complete_bounty`, `add_wish`, `withdraw_wish`, `move_points_to_wish`, `take_points_from_wish`, `request_wish_redeem`, `approve_wish`, `decline_wish`, `pledge_to_wish`, `remove_wish_pledge`, `remove_wish`, `start_inspection`, `pass_inspection`, `fail_inspection`, `cancel_inspection`.
+`complete_chore`, `complete_bonus_subtask`, `complete_next_chore`, `approve_chore`, `approve_all_chores`, `reject_chore`, `undo_chore`, `leave_team_chore`, `apply_mandatory_penalty`, `postpone_mandatory_chore`, `dismiss_mandatory_chore`, `undo_transaction`, `undo_chore_approval`, `record_allowance_payout`, `test_notification`, `gift_points`, `adjust_streak_freezes`, `request_swap`, `choose_avatar`, `claim_reward`, `approve_reward`, `reject_reward`, `allocate_points_to_pool`, `add_points`, `remove_points`, `preview_sound`, `set_chore_order`, `add_penalty`, `update_penalty`, `remove_penalty`, `apply_penalty`, `add_bonus`, `update_bonus`, `remove_bonus`, `apply_bonus`, `add_chore`, `skip_chore`, `set_chore_manual_start`, `add_task_group`, `update_task_group`, `remove_task_group`, `start_timed_task`, `pause_timed_task`, `stop_timed_task`, `add_badge`, `update_badge`, `remove_badge`, `award_badge_manually`, `revoke_badge`, `rebuild_badges`, `read_aloud`, `spin_roulette`, `post_bounty`, `update_bounty`, `remove_bounty`, `claim_bounty`, `give_back_bounty`, `complete_bounty`, `add_wish`, `withdraw_wish`, `move_points_to_wish`, `take_points_from_wish`, `request_wish_redeem`, `approve_wish`, `decline_wish`, `pledge_to_wish`, `remove_wish_pledge`, `remove_wish`, `start_inspection`, `pass_inspection`, `fail_inspection`, `cancel_inspection`, `request_help`, `answer_help`, `log_mood`, `set_sick_day`, `set_weekly_goal`, `buy_raffle_tickets`, `draw_raffle`, `adopt_pet`.
 
-[Chore auctions](Chore-Auctions) have no services: they are run from the admin panel's **Auctions** page and the auction card.
+[Chore auctions](Chore-Auctions) have no services: they are run from the admin panel's **Auctions** page and the auction card. Raffles are created, edited and called off from the admin panel's **Raffles** tab; only buying tickets and drawing have services.
 
 ## Related
 
@@ -1005,3 +1146,4 @@ The full set of `taskmate.*` services registered by the integration:
 - [Reactive Chores](Reactive-Chores) — `add_chore` with `expires_in_minutes` and `speed_bonus_points`
 - [Quality Ratings](Quality-Ratings), [Reject Reasons](Reject-Reasons), [Child Undo Window](Child-Undo-Window), [Teamwork Chores](Teamwork-Chores), [Streak Freezes](Streak-Freezes), [Watch Complications](Watch-Complications) — v6.0.0 changes to chore and points services
 - [Bounty Board](Bounty-Board), [Wishlist](Wishlist), [Surprise Inspections](Surprise-Inspections) — v6.0.0 service groups
+- [Help Requests](Help-Requests), [Mood Check-In](Mood-Check-In), [Sick Days](Sick-Days), [Weekly Goals](Weekly-Goals), [Raffles](Raffles), [Virtual Pets](Virtual-Pets), [Quantity Chores](Quantity-Chores) — v7.0.0 services

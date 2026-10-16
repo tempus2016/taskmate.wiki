@@ -93,6 +93,12 @@ Each entry in the `children` array:
 | `streak_freezes` | int | (v6.0.0) [Streak freeze](Streak-Freezes) tokens the child holds. Present only while streak freezes are switched on, so `0` means "none left" rather than "not in use" |
 | `rejections` | list | (v6.0.0) Recently sent-back chores and reward claims with a [reason](Reject-Reasons), newest first — each has `kind` (`chore` / `reward`), `id` (the chore or reward ID), `reason` and `at` (ISO datetime). Kept for 24 hours, or until the child tries again. Present only when there is one |
 | `inspections` | list | (v6.0.0) Today's [inspection](Surprise-Inspections) banners for the child card (up to 4) — each has `id`, `chore_id`, `name`, `status` (`open` / `passed` / `failed` / `redo`), plus `bonus` and `until` while open, `bonus` when passed, `points` for a redo, and an optional `note`. A secret inspection is not listed until it is decided. Present only when there is one |
+| `help` | list | (v7.0.0) Chore IDs the child has an open [help request](Help-Requests) for ("I'm stuck"), newest first. A request stays open until a parent answers it, or for two hours. Present only when there is one |
+| `mood_today` | string | (v7.0.0) Today's [mood check-in](Mood-Check-In): `great`, `good`, `ok`, `sad` or `upset`. Present only once the child has said |
+| `sick_today` | bool | (v7.0.0) `true` on a [sick day](Sick-Days). Present only then |
+| `pet` | object | (v7.0.0) The child's [virtual pet](Virtual-Pets), present only while pets are switched on. `{adopted: false}` before adoption; afterwards `adopted`, `name`, `species`, `stage` (`egg` / `baby` / `kid` / `teen` / `grown`), `chores` (since adoption), `xp` (growth), `mood` (`happy` / `proud` / `content` / `sleepy`), `accessories`, plus, when reached or switched on, `goal`, `legendary`, `home`, `pet_level`, `egg_ready` and `family` (earlier pets: `species`, `name`, `legendary`) |
+| `weekly_goal` | object | (v7.0.0) The child's own [weekly goal](Weekly-Goals), present only while weekly goals are switched on: `target` (0 = not set), `bonus`, and once a target is set `earned` (points since Monday) and `reached` |
+| `redemptions` | list | (v7.0.0) Open [make-it-right](Make-It-Right-Penalties) offers — each has `id`, `chore_id`, `chore_name`, `penalty_name`, `points` (what doing the chore gives back) and `expires` (ISO date, the last day it can be done). Present only when there is one |
 
 **`quests` entry fields:**
 
@@ -181,6 +187,10 @@ Each entry in the `chores` array (from `sensor.taskmate_chores`):
 | `auction_wins` | dict | (v6.0.0) Days this week won at [auction](Chore-Auctions), `{ISO date: child_id}` |
 | `auction_prices` | dict | (v6.0.0) What each won day pays, `{ISO date: points}` |
 | `auction` | object | (v6.0.0) Today's auction result, `{child_id, points}`. Only the winner does the chore today, and `effective_points` is the winning price |
+| `estimated_minutes` | int | (v7.0.0) Roughly how long the chore takes, in minutes. See [Estimated Minutes](Estimated-Minutes). Only emitted when set |
+| `quantity_unit` | string | (v7.0.0) The unit of a [quantity chore](Quantity-Chores) ("pages"); `points` is then per unit. Only emitted when set (and never on open-ended or timed chores) |
+| `quantity_max` | int | (v7.0.0) Most units one completion counts. Only emitted when the chore has a cap |
+| `unit_points` | float | (v7.0.0) Per-unit worth after the difficulty multiplier, unrounded. Only emitted on a quantity chore when it differs from `effective_points` |
 
 > **Compact payloads:** The chores sensor deliberately omits rarely-used fields to stay under the 16KB recorder limit. `publish_calendar_entities`, `last_completed_at`, `first_occurrence_mode`, `assignment_rotation_anchor`, and the per-child availability matrix are **not** in this list. Per-child availability lives on [`sensor.taskmate_chore_availability`](#sensortaskmate_chore_availability). The chore editor fields `expires_on`, `due_time` / `early_bonus` / `late_penalty`, and `require_availability` are stored on the chore but are not emitted on this sensor; manage them in the [Admin Panel](Admin-Panel).
 
@@ -228,6 +238,7 @@ Completions from today (both approved and pending):
 | `completed_at` | string | ISO datetime |
 | `child_undo_pending` | bool | (v6.0.0) `true` when the child may still withdraw this pending submission. Only present while the [child undo window](Child-Undo-Window) is on |
 | `child_undo_until` | string | (v6.0.0) ISO datetime until which the child may undo this automatically approved chore. Only present while it can still be undone |
+| `quantity` | int | (v7.0.0) How many units the child did on a [quantity chore](Quantity-Chores). Only present on those |
 
 A chore that a [surprise inspection](Surprise-Inspections) sent back to redo is left out, because it is owed again today.
  
@@ -330,6 +341,8 @@ Numeric count of total pending items.
 | `time_category` | Time of day |
 | `completed_at` | ISO datetime |
 | `bounty_id` | (v6.0.0) Present when the completion is a finished [bounty](Bounty-Board) |
+| `quantity` / `quantity_unit` | (v7.0.0) How many units were done on a [quantity chore](Quantity-Chores), e.g. `12` and `pages`, so you can see what is being paid for |
+| `reference_image_url` | (v7.0.0) A signed link to the chore's [reference photo](Reference-Photos) — what the job looks like done well — shown beside the child's evidence photo. Present only when the chore has one |
  
 **`reward_claims` entries:**
  
@@ -419,6 +432,7 @@ Rewards catalogue, pending claims, and pool allocations.
 | `rewards` | list | Full reward definitions (see `rewards` array above) |
 | `pending_reward_claims` | list | Pending reward claims (see `pending_reward_claims` array above) |
 | `pool_allocations` | list | Raw pool allocation records |
+| `raffles` | list | (v7.0.0) Open [raffles](Raffles) and those drawn or called off in the last 24 hours. Each has `id`, `name`, `prize`, `icon`, `cost` (ticket price), `draw_at`, `status` (`open` / `drawn` / `cancelled`), `tickets` (`{child_id: count}`), `total`, plus `max` (tickets per child) and `assigned_to` when set, and `winner_id` / `drawn_at` once drawn. Present only when there is one. Not recorded in history |
 
 ---
 
@@ -698,6 +712,19 @@ See [Configuration Entities](Configuration-Entities) and [Settings](Settings).
 
 ---
 
+## Event Entities (v7.0.0)
+
+TaskMate's [bus events](Automations#bus-events-reference) are also published as event entities, so they can be picked in the UI automation editor and shown on a dashboard. See [Event Entities](Event-Entities).
+
+| Entity | Description |
+|--------|-------------|
+| `event.taskmate_<child>_activity` | One per child (friendly name `<child> activity`). Fires for that child's moments: `chore_completed`, `chore_approved`, `chore_rejected`, `chore_approval_undone`, `chore_auto_approved`, `reward_claimed`, `reward_approved`, `reward_rejected`, `badge_earned`, `level_up`, `streak_updated`, `streak_freeze_used`, `perfect_week`, `weekly_target_reached`, `weekly_goal_reached`, `quest_completed`, `challenge_completed`, `bonus_applied`, `penalty_applied`, `penalty_redeemed`, `surprise_bonus`, `mandatory_missed`, `team_chore_completed`, `points_gifted`, `help_requested`, `mood_logged`, `sick_day`, `raffle_won`, `pet_evolved` |
+| `event.taskmate_family_activity` | One for the family (friendly name `Family activity`). Fires for `family_goal_reached`, `season_champion`, `bounty_posted`, `scheduled_change_applied`, `raffle_drawn` |
+
+The state is the time of the latest event; the `event_type` attribute says which one, and the event's own data (child, chore, points and so on) is copied onto the entity as attributes. A gift shows on both children's entities, and a teamwork chore on every team member's.
+
+---
+
 ## Admin-Panel-Only Data (not entity attributes)
 
 Some v4.0.0 data is served to the [Admin Panel](Admin-Panel) over the websocket API rather than exposed as sensor attributes:
@@ -712,6 +739,8 @@ Some v4.0.0 data is served to the [Admin Panel](Admin-Panel) over the websocket 
 | **Auction bids** | websocket `taskmate/auctions/list` | (v6.0.0) A child only ever gets their own bid back. See [Chore Auctions](Chore-Auctions) |
 | **Recaps** | websocket `taskmate/recaps/list` + `/get` | (v6.0.0) Stored [recaps](Recaps) per child, read by the recap card |
 | **Kiosk PINs** | websocket `taskmate/kiosk/status` | (v6.0.0) Only whether a child has a PIN; PINs are stored hashed. See [Kiosk Mode](Kiosk-Mode) |
+| **Raffles** | websocket `taskmate/raffles/list` | (v7.0.0) Every raffle, including old ones, for the panel's **Raffles** tab. Cards read open and recent raffles from `sensor.taskmate_rewards` |
+| **Moods** | websocket `taskmate/reports/moods` | (v7.0.0) Each child's moods for the last 14 days (up to 90), for **Insights → Moods**. See [Mood Check-In](Mood-Check-In) |
 
 ---
  

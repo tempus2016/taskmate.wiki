@@ -42,6 +42,10 @@ You can add chores one at a time or in bulk (multiple chores with the same setti
 | **Timed Rate Points** | `10` | Points per rate window (timed chores only) |
 | **Timed Rate Minutes** | `5` | Rate window size in minutes (timed chores only) |
 | **Daily Cap (minutes)** | `0` | Max daily duration for timed chores. `0` = unlimited |
+| **Minutes (estimate)** | `0` | *(v7.0.0)* Roughly how long it takes, 0–600. Cards add these up into "About 25 min left". `0` = not set — see [Estimated Minutes](Estimated-Minutes) |
+| **Reference photo** | none | *(v7.0.0)* A picture of the job done well, shown next to the child's photo when you approve — see [Reference Photos](Reference-Photos) |
+| **Count in (unit)** | empty | *(v7.0.0)* Makes it a quantity chore ("pages", "laps"): the child says how many and **Points** become points per unit — see [Quantity Chores](Quantity-Chores) |
+| **Most per go** | `0` | *(v7.0.0)* Caps how many units one completion counts. `0` = no cap, and a parent approves each one |
 | **Bonus Subtasks** | none | Optional extra-credit tasks within this chore — see [Bonus Subtasks](Bonus-Subtasks) |
 | **Weather conditions** | none | Hide the chore in unsuitable weather — see [Weather-Aware Chores](Weather-Aware-Chores) |
 | **Scheduled changes** | none | Queue a field change for a future date — see [Scheduled Config Changes](Scheduled-Config-Changes) |
@@ -169,6 +173,24 @@ When **Open-ended (child describes it)** is on, tapping the chore opens a sheet 
 Use it as a single standing placeholder ("Something extra") for the helpful things that were never on the list. Leave its points at 0 and raise its daily limit.
 
 See [Open-Ended Chores](Open-Ended-Chores) for the full workflow.
+
+---
+
+## Estimated Minutes (v7.0.0)
+
+Give a chore a rough time in **Minutes (estimate)** and the child card shows a small `~10 mins` tag on it, plus "About 25 min left" for everything still to do today. Handy for "can I go out first?" conversations. The [Insights](Insights) fairness report also counts these minutes, so you can see who is putting in the time, not just the number of chores. See [Estimated Minutes](Estimated-Minutes).
+
+---
+
+## Reference Photo (v7.0.0)
+
+Upload a **Reference photo** of what the job looks like done well (a made bed, a clear table). When the child sends a photo as [proof](Photo-Proof), the approval shows the two side by side, so it's easy to compare. Uploaded and stored like a [chore picture](#chore-pictures-v510). See [Reference Photos](Reference-Photos).
+
+---
+
+## Quantity Chores (v7.0.0)
+
+For "read 20 pages" or "swim 10 lengths", type the unit in **Count in (unit)**. Tapping the chore then asks the child "How many pages?" and shows what that's worth; **Points** are paid per unit, with the difficulty multiplier on top. **Most per go** caps one completion. A chore with no cap always goes to a parent for approval, because the child picked the number. Quantity chores can't be finished from the kiosk, the chore board, the sticker chart or by voice, since those can't ask how many. See [Quantity Chores](Quantity-Chores).
 
 ---
 
@@ -386,4 +408,5 @@ To find a chore's ID: Developer Tools → States → `sensor.taskmate_overview` 
 - [Bounty Board](Bounty-Board) — one-off jobs at a fixed price, first to claim
 - [NFC / QR Tag Completion](NFC-Tag-Completion) — complete a chore by scanning a tag with the companion app
 - [Insights](Insights) — the friction report, for chores that never get done
+- [Estimated Minutes](Estimated-Minutes), [Reference Photos](Reference-Photos), [Quantity Chores](Quantity-Chores), [Auto-Approve](Auto-Approve), [Sick Days](Sick-Days) — v7.0.0 chore features
 - [Services](Services) — the full service reference
