@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Getting-Started/).
+
 This guide walks you through setting up TaskMate for the first time after installation.
 
 ![The Children tab after first setup](images/panel-children.png)

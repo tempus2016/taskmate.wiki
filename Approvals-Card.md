@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Approvals-Card/).
+
 The TaskMate Approvals Card shows every pending action that needs a parent's sign-off — completed chores waiting for approval and, from v3.0, reward claims waiting for approval.
 
 ## Adding the card

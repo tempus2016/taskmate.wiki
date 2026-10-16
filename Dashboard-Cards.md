@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Dashboard-Cards/).
+
 TaskMate includes 30 Lovelace cards. They are automatically registered as resources when the integration loads.
  
 All cards support a `header_color` config option — a hex colour for the card header background. Each card has its own vibrant default.

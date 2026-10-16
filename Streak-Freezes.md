@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Streak-Freezes/).
+
 A long streak is precious, and one forgotten day shouldn't wipe out weeks of effort. A **streak freeze** is a token a child holds in reserve: when they miss a day, a token is used up instead of the streak breaking.
 
 ![The streak card showing a child's streak and their two streak-freeze tokens](images/streak-freeze-card.png)

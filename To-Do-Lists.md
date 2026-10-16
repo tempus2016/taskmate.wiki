@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/To-Do-Lists/).
+
 TaskMate publishes each child's outstanding chores as a native Home Assistant **To-do list**, so you can see and tick off today's chores using HA's built-in To-do List card — and through any voice assistant — without the custom TaskMate cards.
 
 ![Each child's chores as a native Home Assistant to-do list](images/ha-todo-lists.png)

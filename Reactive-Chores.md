@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Reactive-Chores/).
+
 A reactive chore is one raised by an automation that must be done *now*: *"the washing machine finished — empty it within 30 minutes."* It carries a deadline, an optional speed bonus, and it disappears when the moment has passed.
 
 ![The Chores tab](images/panel-chores.png)

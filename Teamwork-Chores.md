@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Teamwork-Chores/).
+
 Some jobs are meant to be done together: washing the car, clearing the garden, carrying the shopping in. A **teamwork chore** only counts once a set number of children have joined it. Each child taps to join, and when the team is full, everyone gets the credit at once.
 
 ![A teamwork chore on a child card, showing one of two places filled and a Join button](images/teamwork-chore-card.png)

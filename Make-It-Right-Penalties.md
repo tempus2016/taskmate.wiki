@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Make-It-Right-Penalties/).
+
 Losing points teaches less than putting right whatever went wrong. A **make-it-right** penalty names a chore that repairs the damage. When you apply the penalty, the child gets an offer: do that chore within a few days and earn back some or all of the points. Left the bike out in the rain? Clean and oil it, and get half the points back.
 
 ![A make-it-right offer on the child card, with its chore ready to do](images/make-it-right-child-card.png)

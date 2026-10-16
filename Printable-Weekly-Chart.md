@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Printable-Weekly-Chart/).
+
 A fridge-ready A4 chore chart with a box to tick against every task. For the households where the paper chart on the fridge was never really the problem — the tracking was.
 
 ![The printable weekly chart](images/printable-weekly-chart.png)

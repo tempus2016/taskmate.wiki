@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Setup-Wizard/).
+
 The **setup wizard** gets a new family from an empty panel to a working chore chart in a few minutes. You add your children with an age or birthday, tick from chores suggested for their age, pick some starter rewards, and it creates the lot in one go, along with [ready-made dashboards](Ready-Made-Dashboards) for the kids, the parents or a wall tablet. You can run it again at any time to add more; it never deletes or changes anything you already have.
 
 ![Picking chores suggested for each child's age](images/wizard-chores.png)

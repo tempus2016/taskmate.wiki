@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Time-Locked-Rewards/).
+
 Some rewards only make sense at certain times. Film night belongs to Friday evening; an hour of screen time shouldn't be claimable at 6am on a school day. A time lock restricts *when* a reward can be claimed, without hiding it the rest of the week.
 
 Added in v5.6.0.

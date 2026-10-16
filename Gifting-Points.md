@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Gifting-Points/).
+
 Gifting lets one child hand some of their saved points to a sibling — a birthday treat, a thank-you, or chipping in toward a shared goal. It is **parent-controlled**: gifts are made by an admin from the Admin Panel, not by the children themselves.
 
 ![The Children tab](images/panel-children.png)

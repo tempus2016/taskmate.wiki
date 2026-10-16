@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Quantity-Chores/).
+
 Some jobs come in amounts, not just "done": read 20 pages, swim 10 lengths, practise for 15 minutes. A **quantity chore** asks the child how many they did, and pays the chore's points **per unit**. Reading 12 pages of a 1-point-per-page chore earns 12.
 
 ![How many pages? The quantity sheet on the child card](images/quantity-chore-sheet.png)

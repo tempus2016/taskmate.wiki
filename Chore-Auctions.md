@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Chore-Auctions/).
+
 Nobody wants to clean the bathroom. So let the children bid for it. A **chore auction** puts one day's occurrence of a chore up for sealed bids, where each child names the *fewest* points they'd do it for. The lowest bid wins the job at their price. The unpopular chore gets done, and the child who minds it least is the one who does it.
 
 ![The Chore Auction card, with a sealed bid in](images/auction-card.png)

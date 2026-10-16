@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Sensor-Reference/).
+
 TaskMate creates the following entities in Home Assistant.
 
 ![TaskMate entities in Developer Tools → States](images/dev-tools-states.png)

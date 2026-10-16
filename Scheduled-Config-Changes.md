@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Scheduled-Config-Changes/).
+
 Queue an edit to a chore that takes effect on a future date — *"from 1 September this chore is worth 20 points"*, *"from November it's disabled for the winter"*. Set it once, in the moment you thought of it, and forget it.
 
 ![The Chores tab](images/panel-chores.png)

@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Configuration-Entities/).
+
 A handful of TaskMate's most useful settings are also exposed as standard Home Assistant **number** and **select** entities. This lets you read or change them straight from the HA UI, or from an automation or script, without going through the [Admin Panel](Admin-Panel) or a service call.
 
 ![The Settings tab](images/panel-settings.png)

@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Two-Way-Calendar/).
+
 The per-child TaskMate calendars used to be read-only. Now you can **plan chores straight from Home Assistant's calendar**: add an event to create a one-off chore, drag a chore to another day, or delete a single day to skip it.
 
 ![Home Assistant's calendar showing a child's TaskMate calendar, with a chore created from the calendar open](images/two-way-calendar.png)

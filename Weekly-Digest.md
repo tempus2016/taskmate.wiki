@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Weekly-Digest/).
+
 The weekly digest is a Sunday-evening summary sent to parents recapping each child's week. It turns a week of activity into a single at-a-glance message.
 
 ![The Weekly card](images/card-weekly.png)

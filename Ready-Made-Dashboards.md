@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Ready-Made-Dashboards/).
+
 Don't want to build dashboards card by card? TaskMate can make a whole dashboard for each person in the house, filled in with your children, their colours and the right cards. It's saved once as an ordinary Home Assistant dashboard. After that it's yours: edit it, rearrange it, add your own cards, or delete it.
 
 ![The Ready-made dashboards section in Settings](images/panel-ready-made-dashboards.png)

@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Estimated-Minutes/).
+
 Give a chore a rough time ("about 10 minutes") and the child card shows it beside the chore and adds the day up: **About 30 min left**. Children find "half an hour of jobs" much easier to face than a list of seven things, and you get a fairer view of who's doing the work, because a 30-minute job and a 2-minute one no longer both count as "one chore".
 
 ![Minutes on the child card: ~5 mins per chore and About 30 min left](images/child-card-help-and-minutes.png)

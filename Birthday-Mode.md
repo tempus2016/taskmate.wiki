@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Birthday-Mode/).
+
 Give each child a birthday and TaskMate makes the day feel special: every chore pays extra, there's a birthday banner with confetti on their card, they earn a **Birthday** badge, and if you like, they get the day off chores altogether.
 
 ![A child card on the child's birthday, with the birthday banner and the Birthday badge](images/birthday-card.png)

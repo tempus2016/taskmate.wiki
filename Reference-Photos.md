@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Reference-Photos/).
+
 Is the bed made, or just "made"? Give a chore a **reference photo**: a picture of the job done properly. When the child sends their evidence photo, you see the two side by side as you approve, so judging it takes a glance. It also helps children: "done" means looking like the picture.
 
 ![The reference photo and the child's photo side by side](images/reference-photo-compare.png)

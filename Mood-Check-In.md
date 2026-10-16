@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Mood-Check-In/).
+
 At the end of the day, once their chores are done, the child card asks **How was your day?** The child taps one of five faces. It takes a second, and over a few weeks it shows you how the days have felt: a run of tough days is worth a chat. If you like, TaskMate can also send you a gentle push when a child says their day was sad or cross.
 
 ![The mood check-in on the child card, before and after the child answers](images/mood-check-in-child-card.png)

@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Repairs-and-Diagnostics/).
+
 TaskMate now uses two standard Home Assistant tools to help when something isn't working. **Repairs** tell you when part of your setup can't work any more (a phone removed from the Mobile App, a renamed entity, a chore left assigned to nobody) in the place Home Assistant users already check. The **diagnostics download** gives you a file to attach to a bug report that shows how TaskMate is configured without saying who your family are.
 
 ![TaskMate repairs in Settings → Repairs](images/repairs-list.png)

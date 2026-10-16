@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Quiet-Hours/).
+
 Quiet hours let you set a per-child do-not-disturb window. While a child's local time is inside their window, TaskMate suppresses **that child's** notifications — so you don't ping them during school or after bedtime. Parent notifications are never affected.
 
 ![Quiet hours are set per child in the Notifications tab](images/panel-notifications.png)

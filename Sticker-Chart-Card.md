@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Sticker-Chart-Card/).
+
 The fridge-door sticker chart, on a dashboard. Each of today's jobs is a big sticker for your child to tap, every point they've saved shows as a sticker of its own, and a row of blocks fills up towards the reward they're saving for. It's made for young children and a wall tablet: there's almost nothing to read, and every job is one tap.
 
 ![The Sticker Chart card](images/sticker-chart-card.png)

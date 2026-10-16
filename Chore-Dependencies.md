@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Chore-Dependencies/).
+
 Chore dependencies let you chain chores together so one only becomes available after others are finished. A chore with dependencies stays locked until **every** chore it depends on has been completed and approved **today** by the **same child** — then it unlocks for that child.
 
 ![The Chores tab, where dependencies are set](images/panel-chores.png)

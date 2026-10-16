@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Localization/).
+
 TaskMate supports multiple languages for both the configuration UI and the Lovelace dashboard cards.
 
 ![The Settings tab](images/panel-settings.png)

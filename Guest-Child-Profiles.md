@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Guest-Child-Profiles/).
+
 A visiting cousin gets a temporary child profile that expires on its own and stays out of the family leaderboard.
 
 ![Guests are ordinary children with an end date](images/panel-children.png)

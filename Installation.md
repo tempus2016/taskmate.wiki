@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Installation/).
+
 ## Via HACS (Recommended)
 
 ![TaskMate installed, shown on its Home Assistant integration page](images/ha-integration-entry.png)

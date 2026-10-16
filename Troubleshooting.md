@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Troubleshooting/).
+
 ## Cards Show "Custom element doesn't exist"
  
 The Lovelace resources haven't loaded yet.

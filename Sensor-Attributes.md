@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Sensor-Attributes/).
+
 TaskMate exposes one primary overview sensor and a set of per-child sensors. Automations, templates, and custom cards can read from these.
 
 ![TaskMate entity attributes in Developer Tools → States](images/dev-tools-states.png)

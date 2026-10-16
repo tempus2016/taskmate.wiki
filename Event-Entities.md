@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Event-Entities/).
+
 TaskMate has always fired `taskmate_*` events on Home Assistant's event bus for YAML automations. **Event entities** put the same moments where the UI can see them: one entity per child, plus one for the family. In the automation editor you can now pick "When Vaiha's activity has event type *Chore approved*" from a list, without writing any YAML or looking up event names. On a dashboard, the entity shows the latest thing that happened.
 
 ![A child's event entity, with its latest events](images/event-entity-more-info.png)

@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Penalties/).
+
 The Penalties card lets parents apply named point deductions to children for unwanted behaviour — consistently and in one tap.
 
 ![The Penalties tab](images/panel-penalties.png)

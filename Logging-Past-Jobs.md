@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Logging-Past-Jobs/).
+
 Sometimes a job gets done but nobody ticks it. The bed was made on Tuesday, but the tablet was flat. **Log a past job** lets you record it afterwards, on the day it was actually done, so your child still gets the points and the week's totals come out right.
 
 ![Logging a past job for a child from the admin panel](images/log-past-job-dialog.png)

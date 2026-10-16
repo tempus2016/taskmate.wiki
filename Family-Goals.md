@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Family-Goals/).
+
 A Family Goal is a single shared target the whole family works toward together. Instead of each child chasing their own rewards, everyone's points are added up against one combined target — *"when the family reaches 500 points between us, we have a movie night"*. It is co-operative rather than competitive, and it is **parent-controlled**.
 
 ![The Family Goal card](images/card-family-goal.png)

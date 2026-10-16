@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Reject-Reasons/).
+
 A rejected chore with no explanation just leaves a child confused. When you reject a chore or a reward claim, you can now say **why**, and the child sees the reason on their card: "Sent back: Not finished".
 
 ![The reject sheet on the approvals card, with quick-pick reasons and a text box](images/reject-reason-sheet.png)

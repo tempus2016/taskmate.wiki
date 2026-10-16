@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Sick-Days/).
+
 When a child is ill, one tap gives them a sick day. Their chores disappear for the day, their streak is frozen so it survives, and no mandatory chore counts as missed. Their card shows a gentle "rest up" banner instead of a to-do list. It works like a one-child, one-day [vacation](Vacation-Mode), with nothing to set up beforehand.
 
 ![A sick day on the child card](images/sick-day-child-card.png)

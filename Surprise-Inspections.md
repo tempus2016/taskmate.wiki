@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Surprise-Inspections/).
+
 "I tidied my room!" — but did they? A **surprise inspection** lets you spot-check a chore you've already approved. If it still looks good when you check, the child earns a bonus. If it doesn't, you can just note it, or send it back to be redone. No points are ever taken away, so inspections reward keeping things tidy rather than punishing a slip.
 
 ![Starting an inspection from recent activity](images/inspection-dialog.png)

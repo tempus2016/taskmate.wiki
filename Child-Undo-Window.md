@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Child-Undo-Window/).
+
 Children tap the wrong chore. Before, only a parent could undo it. With the **child undo window** switched on, a child can take back their own mistake: an **Undo** button appears on their card for a short while after they tick something off.
 
 ![A child card showing the "Undo Empty the dishwasher" button after a chore was ticked off](images/child-undo-card.png)

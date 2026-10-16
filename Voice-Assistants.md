@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Voice-Assistants/).
+
 TaskMate adds Home Assistant **conversation intents** so you can ask Assist — by voice or text — about your children's chores and points, and tick chores off.
 
 - *"How many chores does Malia have left?"*

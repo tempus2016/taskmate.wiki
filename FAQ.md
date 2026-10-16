@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/FAQ/).
+
 Common questions about TaskMate. If yours isn't answered here, please open an [issue](https://github.com/tempus2016/taskmate/issues).
 
 ## General

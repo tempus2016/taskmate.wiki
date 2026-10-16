@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Auto-Approve/).
+
 A parent on a 12-hour shift can't approve "Make bed" before the child wants to know whether it counted. With **auto-approve**, a chore that has waited for approval longer than a set number of hours approves itself at the points the child was promised, exactly as if you had tapped Approve.
 
 ![Auto-approve after (hours) in Settings](images/panel-settings-auto-approve.png)

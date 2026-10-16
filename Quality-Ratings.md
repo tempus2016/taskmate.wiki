@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Quality-Ratings/).
+
 Not every "done" is equal. A bedroom that's genuinely spotless deserves more than one where everything was shoved under the bed. With **quality ratings** on, you give each approved chore **1 to 3 stars**, and the points scale with the rating.
 
 ![The approvals card with a star picker on each pending chore, three stars picked on one](images/quality-rating-approvals.png)

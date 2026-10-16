@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Presence-Aware-Reminders/).
+
 There's no point telling a child to tidy their room while they're at football practice. Link a child to their phone or person entity and TaskMate **holds their reminders while they're out**, then sends a single friendly nudge when they get home:
 
 > 🏠 You're home, Mia — 3 chores left today.

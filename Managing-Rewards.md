@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Managing-Rewards/).
+
 Rewards are the things children earn points toward (movie night, an hour of screen time, a LEGO set…). They're created and edited from the Rewards tab of the TaskMate panel.
 
 ![The Rewards tab](images/panel-rewards.png)

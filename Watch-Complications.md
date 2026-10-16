@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Watch-Complications/).
+
 Put a child's chores on their wrist. TaskMate gives every child a small **watch sensor** ("3 left", "All done") and a **complete next chore** action, sized for Apple Watch complications and Wear OS complications and tiles. This page has copy-paste templates for both.
 
 ![The watch sensor's state and attributes in Home Assistant's Developer tools](images/watch-sensor-attributes.png)

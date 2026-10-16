@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Routine-Mode/).
+
 A guided, one-task-at-a-time flow for morning and bedtime routines.
 
 ![The Routine card](images/card-routine.png)

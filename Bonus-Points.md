@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Bonus-Points/).
+
 TaskMate has three bonus point systems on top of regular chore completion. All are configured in the **TaskMate** panel → **Settings**.
 
 ![Bonus settings](images/panel-settings.png)

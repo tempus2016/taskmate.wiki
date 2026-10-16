@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Pool-Mode-(Savings-Jars)/).
+
 > **Available in:** v3.0.0+
 > **Status:** Opt-in (per-reward or per-card)
 > **Breaking changes:** None

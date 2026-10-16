@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Visibility-Configuration-Guide/).
+
 Dynamic visibility lets a chore show or hide itself based on the state of any
 Home Assistant entity. This guide walks through configuring it end to end.
 

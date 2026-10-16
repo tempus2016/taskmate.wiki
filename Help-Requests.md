@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Help-Requests/).
+
 Sometimes a child can't finish a job: the bin is too heavy, the hoover won't start, they can't reach the shelf. Rather than giving up or leaving it, they tap **I'm stuck** on the chore. You get a push on your phone, and their card tells them help is on its way. Nothing is completed or skipped; the chore just waits until you've helped.
 
 ![I'm stuck and Help is on its way on the child card](images/child-card-help-and-minutes.png)

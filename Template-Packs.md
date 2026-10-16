@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Template-Packs/).
+
 Export your custom chore templates as a JSON pack, and import one somebody else made.
 
 ![The Templates tab](images/panel-templates.png)

@@ -1,3 +1,5 @@
+> **📖 The TaskMate docs have moved to [tempus2016.github.io/taskmate](https://tempus2016.github.io/taskmate/).** This wiki is no longer updated; [read this page on the new site](https://tempus2016.github.io/taskmate/Parent-Access/).
+
 Give a second parent day-to-day control of TaskMate **without** making them a Home Assistant administrator.
 
 ![Parents without admin rights are set in Settings](images/panel-settings.png)
