@@ -108,6 +108,8 @@ Bounties don't count towards the done/total ring, so the "all done" celebration 
 
 Type four digits and save. Leave the field blank to keep the current PIN, or turn on **Remove the kiosk PIN** to clear it.
 
+**What the PIN is for.** It keeps siblings out of each other's screen on a shared tablet. It is not an account: every tap still goes through the tablet's Home Assistant login, so what the tablet may do for each child is decided by that login and each child's [linked account](Children#child-fields), not by the PIN. Five wrong tries lock the pad for that child, longer each time; the lock is per device, so a wrong PIN typed on a phone elsewhere can't lock the tablet.
+
 - **PINs never go in the card's YAML.** They are stored hashed on the server, so they can't be read back, not even by you. If a child forgets theirs, just set a new one.
 - **Five wrong tries lock the pad.** The first lock lasts 30 seconds and each one after doubles, up to 15 minutes. A correct PIN clears the count.
 - A PIN only decides which sibling is holding the tablet. It is not a permission and unlocks nothing else.
